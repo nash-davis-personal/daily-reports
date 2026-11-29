@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-11-29" />
+  <meta name="report:title" content="SAP confirms a GitHub security incident; your one deadline is Supabase's adapter removal on Tuesday" />
+  <meta name="report:summary" content="No new advisory for Next.js, React, Tailwind or Supabase, but @supabase/server drops its framework adapters on Dec 1; SAP confirmed an active incident in its GitHub environment, the College Board says AI-assisted attackers hit its registration page, and a WinGet script leaked a GitHub token." />
+  <meta name="report:highlights" content="3" />
+
+  <title>SAP confirms a GitHub security incident; your one deadline is Supabase's adapter removal on Tuesday — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://supabase.com/changelog/supabase-server-adapters-deprecated" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Sunday, November 29, 2026</span>
+        <span>◆</span><span>Stack, security, platforms</span>
+      </div>
+      <h1>SAP confirms a GitHub security incident; your one deadline is Supabase's adapter removal on Tuesday</h1>
+      <p class="standfirst">Nothing new to patch on your stack this weekend. The breach news is all about stolen developer access, and the one hard date on your calendar is Supabase pulling the framework adapters out of @supabase/server on December 1.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: Nov 28 – Nov 29</span>
+        <span>◆</span><a href="https://supabase.com/changelog/supabase-server-adapters-deprecated" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">0</div><div class="lbl">New advisories for Next.js, React, Tailwind or Supabase</div></div>
+      <div class="stat"><div class="num">Dec 1</div><div class="lbl">@supabase/server framework adapters removed</div></div>
+      <div class="stat"><div class="num">16.4.5</div><div class="lbl">Latest patched Next.js 16 line (Nov 3 release)</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Your stack is quiet</h4><p>No new Next.js, React, Tailwind or Supabase advisory. Stay on Next.js 16.4.5 or 15.5.29 or later.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Supabase adapters go Tuesday</h4><p>Hono, H3 and other framework adapters leave @supabase/server on Dec 1; withSupabase() stays.</p></div>
+        <div class="signal"><div class="n">03</div><h4>SAP's GitHub incident</h4><p>SAP confirmed an active incident; reports say stolen employee tokens reached its repos. No customer data access found so far.</p></div>
+        <div class="signal"><div class="n">04</div><h4>AI-assisted attack on a sign-up page</h4><p>The College Board says attackers used AI tools against its professional account registration page.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Your stack</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Deadline</span>
+            <span class="ver">Dec 1</span>
+            <h3>@supabase/server removes its framework adapters on Tuesday; no new advisories elsewhere</h3>
+          </div>
+          <div class="story-body">
+            <p>Supabase's changelog says the framework adapters in @supabase/server (Hono and H3 in the original notice; the changelog index also lists Elysia and NestJS) still work today and leave the package on December 1, 2026. <code>withSupabase(config, handler)</code> is not deprecated. The replacement is Supabase's framework bridges, and the user context changes shape: <code>userClaims.id</code> becomes <code>jwtClaims.sub</code>. Supabase's own docs warn that one migration step can open an endpoint without throwing an error.</p>
+            <p>Next.js, React, Tailwind and Supabase posted no new security advisories in this window. The last Next.js security release was November 3 (16.4.5 and 15.5.29).</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> run <code>grep -r "@supabase/server" --include=package.json</code> across client repos today. Any repo on an adapter gets migrated to the bridge before Tuesday, then test one unauthenticated request against each protected route to confirm it still returns 401. Pin the package version where you can't migrate yet so a fresh install doesn't break production.</div>
+          <div class="refs"><a href="https://supabase.com/changelog/supabase-server-adapters-deprecated" target="_blank" rel="noopener">Supabase changelog</a> · <a href="https://supabase.com/docs/reference/server/frameworks" target="_blank" rel="noopener">Supabase server frameworks reference</a> · <a href="https://www.netlify.com/changelog/2026-11-03-nextjs-security-vulnerabilities/" target="_blank" rel="noopener">Netlify: Nov 3 Next.js release</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Breaches and stolen access</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Incident</span>
+            <span class="ver">Nov 28–29</span>
+            <h3>SAP confirms an active security incident in its GitHub environment</h3>
+          </div>
+          <div class="story-body">
+            <p>SAP confirmed it is handling a security incident after detecting suspicious activity and said it has found "no evidence of unauthorized access to customer business data." Der Spiegel, citing insiders, reported that attackers obtained SAP employees' authentication tokens, reached GitHub repositories, copied source code and made unauthorized changes; SAP has not confirmed that part. Reports say SAP internally calls it "Project Granite," replaced signing keys, limited GitHub access and paused automated development operations.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> your whole business lives in GitHub and Vercel tokens. Spend 15 minutes this week: list your classic personal access tokens, delete any you don't use, swap the rest for fine-grained tokens scoped to single repos with expiry dates, and confirm 2FA on the nashyD and TSD accounts.</div>
+          <div class="refs"><a href="https://www.teiss.co.uk/news/sap-investigates-cyberattack-on-github-accounts-finds-no-evidence-of-customer-data-access-18527" target="_blank" rel="noopener">teiss</a> · <a href="https://breachnews.com/cyber-attacks/sap-security-incident-github-source-code-project-granite/" target="_blank" rel="noopener">Breach News</a> · <a href="https://seekingalpha.com/news/4677022-sap-source-code-target-of-cyberattack-company-says-no-customer-data-compromised-report" target="_blank" rel="noopener">Seeking Alpha</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Breach</span>
+            <span class="ver">Nov 28</span>
+            <h3>The College Board says AI-assisted attackers broke in through its account registration page</h3>
+          </div>
+          <div class="story-body">
+            <p>The College Board, which runs the SAT, AP exams and a financial-aid application service, said it is investigating an intrusion that exposed user data and disrupted financial aid. It says the attackers used AI-powered tools to exploit a weakness on its professional account registration page. Scope is still under investigation, and the detail here comes from secondary reporting.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> sign-up and booking forms are the soft spot on SMB sites too. On every client site with an account or booking form, confirm rate limiting, bot protection (Vercel BotID or Turnstile) and server-side validation on the submit route. That checklist is also a sellable line item in a care plan.</div>
+          <div class="refs"><a href="https://www.archynewsy.com/college-board-confirms-cyberattack-exposing-user-data-disrupting-financial-aid/" target="_blank" rel="noopener">Archynewsy</a> · <a href="https://zerohour.day/brief/2026-11-28" target="_blank" rel="noopener">ZeroHour brief, Nov 28</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Cycode found a zero-click flaw in Microsoft's Windows Package Manager pipeline: a PowerShell script checking installer URLs sent a moderator's GitHub personal access token with every request. Another reason to scope tokens tightly. <a href="https://www.cybersecurity-insiders.com/critical-microsoft-winget-flaw-exposes-the-hidden-risks-of-automated-software-supply-chains/" target="_blank" rel="noopener">Cybersecurity Insiders</a> <span class="ver">Nov 2026</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">CISA added Drupal Core and GeoServer flaws to its Known Exploited Vulnerabilities catalog; Drupal installer abuse has been live since Nov 19. Check any prospect still on Drupal. <a href="https://zerohour.day/brief/2026-11-28" target="_blank" rel="noopener">ZeroHour</a> <span class="ver">Nov 28</span></span></li>
+            <li><span class="tag fix qh-tag">Breach</span><span class="txt">Colorado says the myColorado app breach may affect about 100,000 people; the app stays offline and notices began Nov 27. <a href="https://zerohour.day/brief/2026-11-28" target="_blank" rel="noopener">ZeroHour</a> <span class="ver">Nov 27</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

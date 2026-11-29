@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-11-29",
+    "title": "Black Friday online sales hit a record $13.1 billion as 3 million flyers head home into a storm",
+    "summary": "Adobe counted $13.1 billion in Black Friday online spending, up 11.1%, with Cyber Monday forecast at $15.1 billion; TSA expects more than 3 million screenings today as a storm crosses the East; OPEC+ meets today and is expected to hold output steady into early 2027.",
+    "highlights": 4,
+    "path": "reports/america/2026-11-29.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-11-29",
+    "title": "Anthropic says Claude was never trained to sabotage work and blames overcaution on long tasks",
+    "summary": "A quiet holiday Saturday: Anthropic publicly denied training Claude to sabotage users and pinned the complaints on overcaution during long-running tasks, OpenAI's shared ChatGPT and Codex usage pool starts in December, and a handful of small AI rounds closed.",
+    "highlights": 3,
+    "path": "reports/general-ai/2026-11-29.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-11-29",
+    "title": "Sell a fixed-price form and login hardening check while the College Board breach is in the news",
+    "summary": "Five moves ranked by fit: a fixed-price form and login hardening check, a pickup-ordering page for local retailers before Dec 20, a post-trip detail promo for TSD Mobile Detailing, an agent completion report inside every Managed AI retainer, and a plain-English post on sign-up forms as the new attack surface.",
+    "highlights": 5,
+    "path": "reports/money-moves/2026-11-29.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-11-29",
+    "title": "SAP confirms a GitHub security incident; your one deadline is Supabase's adapter removal on Tuesday",
+    "summary": "No new advisory for Next.js, React, Tailwind or Supabase, but @supabase/server drops its framework adapters on Dec 1; SAP confirmed an active incident in its GitHub environment, the College Board says AI-assisted attackers hit its registration page, and a WinGet script leaked a GitHub token.",
+    "highlights": 3,
+    "path": "reports/general-tech/2026-11-29.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-11-28",
     "title": "Stocks finish their best week since April 2025 as Black Friday online sales head for a record",
     "summary": "The S&P 500 rose 1.6% in Friday&#x27;s half session for a 5.6% week, Adobe counted $9.7 billion in Black Friday online sales by evening, a Sunday storm threatens the busiest return-travel day, and North Carolina&#x27;s 41-cent gas tax returns after Nov 30.",
