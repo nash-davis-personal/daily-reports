@@ -10,6 +10,16 @@
     "path": "reports/america/2026-11-30.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-11-30",
+    "title": "Fifth quiet day: no Claude Code release after 2.1.332, this Mac still on 2.1.316, marketplace date arrives with no release behind it",
+    "summary": "No Claude Code release shipped after 2.1.332 (November 25) for a fifth day running; the November 30 marketplace auto-update date arrived with no new release carrying it, and this Mac is still on 2.1.316.",
+    "highlights": 2,
+    "path": "reports/claude-changelog/2026-11-30.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",
