@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-11-30",
+    "title": "TSD Daily — Monday, November 30, 2026",
+    "summary": "An unconfirmed AI encryption rumor, AI assistants driving Cyber Monday shoppers, Supabase's adapter deadline and Amazon's plan to sell Trainium chips, futures up ahead of Friday's jobs report, and an AI-shopper readiness check as today's best money move.",
+    "file": "audio/2026-11-30.mp3",
+    "durationSec": 348,
+    "bytes": 4176333
+  },
+  {
     "date": "2026-11-29",
     "title": "TSD Daily — Sunday, November 29, 2026",
     "summary": "Anthropic explains Claude's overcaution on long tasks, Supabase's Dec 1 adapter deadline and two access-driven breaches, a record $13.1B Black Friday online, and a fixed-price form hardening check as today's best money move.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-08-06.mp3",
     "durationSec": 381,
     "bytes": 4570605
-  },
-  {
-    "date": "2026-08-05",
-    "title": "TSD Daily — Wednesday, August 5, 2026",
-    "summary": "A federal appeals court cleared Perplexity's shopping agent to browse Amazon on the theory that the user does the accessing, Britain published what an unsupervised agent did over four days on the open internet, an actively exploited RMM bypass needs patching, and the Dow closed above 54,000 on cheaper oil.",
-    "file": "audio/2026-08-05.mp3",
-    "durationSec": 401,
-    "bytes": 4808781
   }
 ]
