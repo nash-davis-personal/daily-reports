@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-11-30",
+    "title": "Stock futures rise after the best week since April 2025; OPEC+ puts off its 2027 decision until June",
+    "summary": "Futures are higher after a 5.6% week for the S&P 500, with the November jobs report due Friday and the Fed on Dec 9; OPEC+ deferred its 2027 output decision to June 6; Adobe forecasts a record $15.1 billion Cyber Monday; storms delayed more than 6,200 flights on the busiest return day.",
+    "highlights": 5,
+    "path": "reports/america/2026-11-30.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-11-30",
+    "title": "Cryptographers form a review group as AI code-breaking rumors spread, with nothing confirmed",
+    "summary": "A 21-member cryptography review group launched amid unconfirmed rumors of an AI encryption break; Mistral put Managed Agents into public preview; Adobe expects AI-referred shopping traffic up 88% on Cyber Monday; a Commerce rule closes the overseas data-center route to Nvidia chips for Chinese labs.",
+    "highlights": 4,
+    "path": "reports/general-ai/2026-11-30.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-11-30",
+    "title": "AI assistants are sending stores their best buyers today; sell the check that makes a client's shop readable to them",
+    "summary": "Five moves ranked by fit: an AI-shopper readiness check for retail clients, an AI-visibility snapshot as an outbound opener, a starter-site push to the South End Shop Small vendors, a plain-English post on the encryption rumor, and an owned-code rescue for apps on a closing vibe-coding platform.",
+    "highlights": 5,
+    "path": "reports/money-moves/2026-11-30.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-11-30",
+    "title": "AWS re:Invent opens as Amazon prepares to sell Trainium chips outside its cloud; no new advisory on your stack",
+    "summary": "No new advisory for Next.js, React, Tailwind or Supabase, with the @supabase/server adapter removal due Dec 1 and Next.js 16.5 at release candidate; Amazon plans outside Trainium sales by late 2027; re:Invent opens with Sam Altman on the keynote list; Jensen Huang faces hearings Dec 1 and Dec 3.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-11-30.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-11-29",
     "title": "Black Friday online sales hit a record $13.1 billion as 3 million flyers head home into a storm",
     "summary": "Adobe counted $13.1 billion in Black Friday online spending, up 11.1%, with Cyber Monday forecast at $15.1 billion; TSA expects more than 3 million screenings today as a storm crosses the East; OPEC+ meets today and is expected to hold output steady into early 2027.",

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-11-30" />
+  <meta name="report:title" content="AWS re:Invent opens as Amazon prepares to sell Trainium chips outside its cloud; no new advisory on your stack" />
+  <meta name="report:summary" content="No new advisory for Next.js, React, Tailwind or Supabase, with the @supabase/server adapter removal due Dec 1 and Next.js 16.5 at release candidate; Amazon plans outside Trainium sales by late 2027; re:Invent opens with Sam Altman on the keynote list; Jensen Huang faces hearings Dec 1 and Dec 3." />
+  <meta name="report:highlights" content="5" />
+
+  <title>AWS re:Invent opens as Amazon prepares to sell Trainium chips outside its cloud; no new advisory on your stack — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Monday, November 30, 2026</span>
+        <span>◆</span><span>Stack check, chips, re:Invent</span>
+      </div>
+      <h1>AWS re:Invent opens as Amazon prepares to sell Trainium chips outside its own cloud. Your stack has no new advisory.</h1>
+      <p class="standfirst">Nothing new to patch this morning. The one deadline is Supabase removing its framework adapters tomorrow, and the week's industry news will come out of Las Vegas and two congressional hearing rooms.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: Nov 29 – Nov 30</span>
+        <span>◆</span><a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">0</div><div class="lbl">New advisories on your stack since Nov 3</div></div>
+      <div class="stat"><div class="num">Dec 1</div><div class="lbl">@supabase/server framework adapters removed</div></div>
+      <div class="stat"><div class="num">Late 2027</div><div class="lbl">Amazon's target for first outside Trainium shipments</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Your stack is quiet</h4><p>No new Next.js, React, Tailwind or Supabase advisory. Stay on Next 16.4.5 or later.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Supabase adapters go tomorrow</h4><p>Framework adapters leave @supabase/server on Dec 1. Move to withSupabase() today.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Next.js 16.5 is at RC</h4><p>v16.5.0-rc.0 was tagged Nov 28. Keep it out of client production.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Amazon will sell its chips</h4><p>Trainium systems for outside data centers, first shipments targeted for late 2027.</p></div>
+        <div class="signal"><div class="n">05</div><h4>re:Invent starts today</h4><p>Keynote Tuesday 11:30 a.m. ET with Sam Altman listed. Watch agent hosting prices.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Your stack</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Stack check</span>
+            <span class="ver">Nov 30</span>
+            <h3>No new advisory for Next.js, React, Tailwind or Supabase; the Supabase adapter removal lands tomorrow</h3>
+          </div>
+          <div class="story-body"><p>The newest entries on the Next.js advisory page are still the seven published Nov 3, all rated moderate on that page, and the two critical remote-code-execution advisories from Oct 14 sit below them. Nothing new was published over the holiday weekend. I found no new advisory for React, Tailwind or Supabase either.</p><p>Two dates matter. Supabase removes the framework adapters (Hono, H3 and others) from <code>@supabase/server</code> tomorrow, Dec 1, as covered in yesterday's brief. And Next.js tagged <code>v16.5.0-rc.0</code> on Nov 28, so a 16.5 stable release is probably close.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Patch instruction: every client app should be on Next.js 16.4.5 or later on the 16 line, or 15.5.29 or later on the 15 line. Run <code>npm view next version</code> and <code>npm ls next</code> in each repo. Today, grep each repo for adapter imports from <code>@supabase/server</code> and move them to <code>withSupabase()</code> before tomorrow. Keep the 16.5 release candidate out of client production.</div>
+          <div class="refs"><a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">Next.js security advisories</a> · <a href="https://github.com/vercel/next.js/releases" target="_blank" rel="noopener">Next.js releases</a> · <a href="https://supabase.com/changelog/supabase-server-adapters-deprecated" target="_blank" rel="noopener">Supabase changelog</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Chips and cloud</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Chips</span>
+            <span class="ver">Nov 29–30</span>
+            <h3>Amazon prepares to sell Trainium AI chips outside AWS, with first shipments targeted for late 2027</h3>
+          </div>
+          <div class="story-body"><p>Bloomberg reported, and Dataconomy and TrendForce relayed, that Amazon is testing Trainium in data centers AWS did not build and is working on compatibility with third-party networking gear. It plans to sell ready-to-use Trainium systems first. Peter DeSantis, who runs the custom silicon effort, rehired former AWS sales executive Mike Clayville to build the sales plan.</p><p>The limit is manufacturing. DeSantis said external volume depends on how much capacity Amazon gets from TSMC, and Andy Jassy said the company will decide each year how to split supply between outside buyers and its own cloud. SemiAnalysis estimates Trainium3 costs under half the price of a comparable Nvidia system up front, with the advantage narrowing to about 14% once operating costs are counted. Those are modeled estimates.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> A second serious seller of AI chips pushes inference prices down over the next two years, which helps every AI product you run on per-token billing. Nothing to do now. Keep your AI retainers priced on outcomes so falling model costs widen your margin.</div>
+          <div class="refs"><a href="https://dataconomy.com/2026/11/30/amazon-plans-to-sell-trainium-ai-chips-externally-by-late/" target="_blank" rel="noopener">Dataconomy, Nov 30</a> · <a href="https://www.trendforce.com/news/2026/11/30/news-amazon-reportedly-pushes-direct-ai-chip-sales-to-rival-nvidia-tsmc-3nm-capacity-could-pose-a-challenge/" target="_blank" rel="noopener">TrendForce, Nov 30</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Event</span>
+            <span class="ver">Nov 30 – Dec 4</span>
+            <h3>AWS re:Invent opens today; Sam Altman is listed for tomorrow's keynote</h3>
+          </div>
+          <div class="story-body"><p>The fifteenth re:Invent runs in Las Vegas through Friday with more than 2,200 sessions. CEO Matt Garman's keynote is Tuesday at 11:30 a.m. ET, and AWS lists Sam Altman, Peter DeSantis and DoorDash CEO Tony Xu as speakers. AWS has not said what Altman will cover. OpenAI has agreed to use about 2 gigawatts of Trainium capacity.</p><p>Early news: Techmeme's front page this morning leads with a GeekWire report that AWS is launching AI-native documents, spreadsheets and slides inside AWS Quick, in preview across December and January. I could not open the GeekWire story to confirm details. TechTimes also reported earlier this month that the new AgentCore runtime charges 79% more per GB-hour of memory.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Watch Tuesday's keynote for agent hosting prices and anything that undercuts Vercel or Supabase on a feature you use. No action until something actually ships with a price.</div>
+          <div class="refs"><a href="https://www.techtimes.com/articles/331811/20261130/aws-reinvent-2026-starts-monday-sam-altman-joins-ceo-keynote-openai-holds-2-gw-aws-chip-deal.htm" target="_blank" rel="noopener">TechTimes, Nov 30</a> · <a href="https://www.techmeme.com/" target="_blank" rel="noopener">Techmeme, Nov 30</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Chips</span>
+            <span class="ver">Dec 1 and Dec 3</span>
+            <h3>Nvidia's Jensen Huang faces congressional hearings this week</h3>
+          </div>
+          <div class="story-body"><p>Per a CNBC report summarized by ByteBrief, Huang is due before House committees on Dec 1 and a Senate Banking Committee hearing on Dec 3, after the board reinstated him as CEO on Nov 23. The hearings concern export-rule compliance. Korean outlet Sedaily reports he was dropped from the Dec 1 GTC DC keynote lineup. Separately, Economic Times reported that restricted Nvidia chips turned up at a Shanghai data center.</p><p>I read these through secondary summaries, so check the primary reports before repeating specifics.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> No effect on your work this week. It matters for GPU supply and for anyone watching chip stocks, which have swung hard on each Nvidia headline this month.</div>
+          <div class="refs"><a href="https://bytebrief.ai/brief/2026-11-28" target="_blank" rel="noopener">ByteBrief, Nov 28</a> · <a href="https://en.sedaily.com/world/2026/11/29/nvidias-huang-drops-off-gtc-dc-keynote-lineup" target="_blank" rel="noopener">Sedaily, Nov 29</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Quick hits</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag fix qh-tag">Security</span><span class="txt">Reuters reported on Nov 27 that hackers breached Cloud One, the U.S. Air Force's main cloud platform, during system upgrades, according to <a href="https://bytebrief.ai/brief/2026-11-28" target="_blank" rel="noopener">a ByteBrief summary</a>. I could not open the Reuters page.</span></li>
+            <li><span class="tag fix qh-tag">Security</span><span class="txt">The UK Department for Work and Pensions confirmed a serious cyber incident on Nov 27 that took services offline; a minister said no personal data was compromised. Reuters via <a href="https://bytebrief.ai/brief/2026-11-28" target="_blank" rel="noopener">ByteBrief</a>.</span></li>
+            <li><span class="tag breaking qh-tag">Platform</span><span class="txt">Google will publicly show Android developers' phone numbers and addresses from March 1, 2027, and developers must declare trader status by Feb 1, 2027, per Engadget via <a href="https://bytebrief.ai/brief/2026-11-28" target="_blank" rel="noopener">ByteBrief</a>. Relevant to anyone publishing a Play Store app from a home address.</span></li>
+            <li><span class="tag improve qh-tag">Startups</span><span class="txt">TechCrunch reports that Rocket, an Indian vibe-coding startup, will shut down on Dec 31, per a headline on <a href="https://www.techmeme.com/" target="_blank" rel="noopener">Techmeme</a>. I have not read the article itself.</span></li>
+            <li><span class="tag new qh-tag">Space</span><span class="txt">A Cygnus XL cargo craft launched to the space station on a Falcon 9 at 10:47 a.m. EST Sunday with about 11,000 pounds of cargo. <a href="https://www.nasa.gov/blogs/spacestation/" target="_blank" rel="noopener">NASA</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
