@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-01" />
+  <meta name="report:title" content="No new advisory on your stack, but Supabase's adapter removal date is today and it can leave endpoints open" />
+  <meta name="report:summary" content="No new advisory for Next.js, React, Tailwind, Vercel or Supabase; the @supabase/server adapter removal is dated today with a warning that migrated endpoints can end up open; Next.js 16.5 is at rc.1; AWS relaunched Amplify with a free tier; a report says the White House is weighing a Nvidia stake as Jensen Huang testifies; Premise Health reported a 2.76 million-person insider breach." />
+  <meta name="report:highlights" content="6" />
+  <title>No new advisory on your stack, but Supabase's adapter removal date is today and it can leave endpoints open — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://supabase.com/changelog/supabase-server-adapters-deprecated" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Tuesday, December 1, 2026</span>
+        <span>◆</span><span>Since the Nov 30 edition</span>
+      </div>
+      <h1>No new advisory on your stack, but Supabase's adapter removal date is today and it can leave endpoints open</h1>
+      <p class="standfirst">Nothing new to patch. One thing to grep for: Supabase's server adapters are scheduled to go today, and the replacement handles failed auth differently. Elsewhere, AWS came for the Vercel-plus-Supabase bundle and Nvidia's CEO starts a week under oath.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: Nov 30 to the morning of Dec 1</span>
+        <span>◆</span><a href="https://supabase.com/changelog/supabase-server-adapters-deprecated" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">0</div><div class="lbl">New security advisories found for Next.js, React, Tailwind, Vercel or Supabase</div></div>
+      <div class="stat"><div class="num">rc.1</div><div class="lbl">Next.js 16.5 release candidate, dated Nov 30</div></div>
+      <div class="stat"><div class="num">2.76M</div><div class="lbl">People affected in the Premise Health insider breach</div></div>
+      
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Stack is quiet</h4><p>No new advisory. Stay on Next.js 16.4.x until 16.5 goes stable.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Supabase adapters go today</h4><p>Hono, H3, Elysia and Nest adapters are due out. Migrated endpoints can end up open.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Amplify relaunched</h4><p>AWS now bundles hosting, database and sign-in with a free tier.</p></div>
+        <div class="signal"><div class="n">04</div><h4>A Nvidia stake, floated</h4><p>Semafor says the White House is serious. Nothing formal exists.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Huang under oath</h4><p>Closed House interview today, public Senate hearing Thursday.</p></div>
+        <div class="signal"><div class="n">06</div><h4>Insider breach</h4><p>Premise Health: 2.76 million people, no hacking involved.</p></div>
+        
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Your stack</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Deadline today</span>
+            <span class="ver">Dec 1</span>
+            <h3>No new advisory on your stack; the Supabase adapter removal date is today</h3>
+          </div>
+          <div class="story-body"><p>A search this morning found no new security advisory for Next.js, React, Tailwind, Vercel or Supabase since the November Next.js security release (next@16.4.5). Next.js 16.5.0-rc.1 is dated Nov 30 on release trackers, two days after rc.0, so stable 16.5 is close. A canary from the same day caps upstream image cache ages in next/image.</p><p>Today is the date Supabase set for removing the four framework adapters inside @supabase/server: Hono, H3, Elysia and NestJS. A docs pull request ties the removal to a 2.0.0 release of the package, and this search could not confirm that 2.0.0 has shipped. withSupabase and the @supabase/server/middleware entries are not affected.</p><p>The part that matters is a behavior change. The old adapters both verified credentials and rejected the request when they were missing. The replacement bridges answer auth failures differently, and Supabase's own reference warns that a migrated endpoint can end up open without throwing an error.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Run <code>grep -r "@supabase/server/adapters" .</code> across every TSD and client repo today. Next.js apps using withSupabase need nothing. If anything on Hono, H3, Elysia or Nest turns up, pin @supabase/server below 2.0.0 until you migrate, and after migrating hit each endpoint with no token and confirm it returns 401. Hold Next.js at 16.4.x until 16.5 is stable.</div>
+          <div class="refs"><a href="https://supabase.com/changelog/supabase-server-adapters-deprecated" target="_blank" rel="noopener">Supabase changelog</a> <a href="https://github.com/orgs/supabase/discussions/51280" target="_blank" rel="noopener">Supabase discussion #51280</a> <a href="https://github.com/supabase/supabase/pull/54020" target="_blank" rel="noopener">Docs PR #54020</a> <a href="https://github.com/vercel/next.js/releases" target="_blank" rel="noopener">Next.js releases</a> <a href="https://nextjs.org/blog/november-2026-security-release" target="_blank" rel="noopener">November security release</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Platform</span>
+            <span class="ver">Nov 30</span>
+            <h3>AWS rebuilds Amplify into hosting, database and sign-in with a free tier</h3>
+          </div>
+          <div class="story-body"><p>At the re:Invent developer keynote AWS relaunched Amplify as one product covering hosting, a database and authentication, with a free tier. That is the same bundle Vercel plus Supabase gives you. Reports disagree on whether it is generally available today, and the one price in circulation ($20 a month for paid plans) comes from a single outlet with a currency error next to it, so check AWS's pricing page.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> No reason to move. Your stack is built, deployed and known. The relevance is competitive: AWS is now pitching idea-to-app to the same solo builders and small agencies. If a prospect's nephew says "just use Amplify," the answer is ownership and a guarantee, the two things a free tier does not include.</div>
+          <div class="refs"><a href="https://tbreak.com/aws-reinvent-2026-amplify-kiro-crews-project-c2/" target="_blank" rel="noopener">tbreak</a> <a href="https://techbytes.app/posts/aws-builds-new-paths-from-idea-to-app-for-developers/" target="_blank" rel="noopener">TechBytes</a> <a href="https://dev.to/pmamidala/aws-reinvent-2026-developer-keynote-amplify-shared-kiro-crews-and-project-c2-plus-what-readers-4jh" target="_blank" rel="noopener">DEV Community</a></div>
+        </article>
+
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Chips and Washington</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Nvidia</span>
+            <span class="ver">Dec 1</span>
+            <h3>Report: the White House is weighing a government stake in Nvidia as Huang testifies</h3>
+          </div>
+          <div class="story-body"><p>Semafor reported this morning, citing senior White House officials, that President Trump has privately floated a U.S. government equity stake in Nvidia and that aides say to take it seriously. He has not raised it with the company and no size, price or structure exists. One outlet's arithmetic puts a 9.9% stake at about $364 billion at Monday's close. Nvidia shares rose in premarket trading.</p><p>Jensen Huang's week on Capitol Hill starts today with a closed-door transcribed interview with House members, followed by a public Senate Banking Committee hearing Thursday on export controls where he is the only witness. On Monday Nvidia said it will require cloud providers outside the U.S. to run its Fleet Intelligence software so GPU identity and location can be verified for export audits. The tool covers more than 100,000 data center GPUs. Nvidia gave no start date and no penalty for declining.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Nothing to do. This is the supply side of every model you rent, and the week's testimony can move GPU export rules, which feeds into compute prices over quarters. Read Thursday's public hearing coverage, skip the rest.</div>
+          <div class="refs"><a href="https://semafor.com/article/12/01/2026/trump-serious-about-nvidia-stake-as-white-house-monitors-huang" target="_blank" rel="noopener">Semafor</a> <a href="https://www.cnbc.com/2026/12/01/jensen-huang-congress-nvidia-china.html" target="_blank" rel="noopener">CNBC</a> <a href="https://www.kpcw.org/npr-news/2026-12-01/nvidia-ceo-jensen-huangs-week-on-capitol-hill-kicks-off-with-closed-door-hearing" target="_blank" rel="noopener">NPR</a> <a href="https://convergedigest.com/nvidia-fleet-intelligence-gpu-location-neoclouds/" target="_blank" rel="noopener">Converge Digest on Fleet Intelligence</a></div>
+        </article>
+
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Security</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Breaches</span>
+            <span class="ver">Late Nov</span>
+            <h3>A 2.76 million-person health breach with no hacker, and a phone system under active attack</h3>
+          </div>
+          <div class="story-body"><p>Premise Health told regulators that 2,760,238 people were affected by an incident it attributes to an employee. The company says no hacking or ransomware was involved, the employee was fired and law enforcement was told. 1Password disclosed on Nov 25 that an attacker got in through one employee's corporate GitHub account; it began investigating Nov 19.</p><p>On the vulnerability side, Accenture's Apex Labs says attackers exploited several Mitel MiCollab flaws as zero-days in a data theft campaign, and CISA added five MiCollab flaws to its Known Exploited Vulnerabilities list. Separately, an unpatched Cacti zero-day with a public proof of concept allows remote code execution. These come from a roundup with some inconsistent dates, so confirm against the primary advisories.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Two takeaways. First, the biggest breach of the week was an insider with access, which is the argument for per-person logins and row-level security on every client Supabase project, with no shared admin password. Second, Mitel MiCollab is a small-business phone system. If a prospect runs one, their phones are a live security problem this week, and that is a fair reason to talk about what answers their calls.</div>
+          <div class="refs"><a href="https://strobes.co/blog/top-data-breaches-november-2026" target="_blank" rel="noopener">Strobes roundup</a> <a href="https://threatbeat.com/cyber-briefing/cyber-briefing-november-30-2026/" target="_blank" rel="noopener">Threat Beat, Nov 30</a> <a href="https://www.securityweek.com/" target="_blank" rel="noopener">SecurityWeek</a></div>
+        </article>
+
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Quick hits</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag new qh-tag">Today</span><span class="txt">AWS CEO Matt Garman's re:Invent keynote runs 11:30 a.m. to about 1:45 p.m. ET with Sam Altman listed. Infrastructure, inference and agent launches expected. <a href="https://aws.amazon.com/events/reinvent/sessions/keynotes/" target="_blank" rel="noopener">AWS</a></span></li>
+            <li><span class="tag new qh-tag">Space</span><span class="txt">India's Astrobase raised a $75 million Series A led by Peak XV to build reusable rockets, targeting a first orbital launch in 2029. <a href="https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets" target="_blank" rel="noopener">TechCrunch</a></span></li>
+            <li><span class="tag improve qh-tag">Apple</span><span class="txt">Apple filed an amended complaint alleging former executive Tang Tan cloned confidential files to a personal MacBook Air before leaving in 2024, the other half of the OpenAI countersuit in today's AI brief. <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-1-2026/" target="_blank" rel="noopener">The Neuron</a></span></li>
+            <li><span class="tag fix qh-tag">Next.js 15</span><span class="txt">Reminder: Next.js 15 gets security releases through Jan 31, 2027. Any client site still on 15 needs a 16 upgrade scheduled before then. <a href="https://wppoland.com/en/nextjs-15-end-of-support/" target="_blank" rel="noopener">WPPoland summary</a></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
