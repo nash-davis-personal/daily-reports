@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-01" />
+  <meta name="report:title" content="2.1.333 ends the quiet stretch: REVIEW.md for code review, a stricter tool-list flag, and a long list of hang fixes for unattended runs" />
+  <meta name="report:summary" content="Claude Code 2.1.333 (November 30) adds REVIEW.md support to /code-review, lets Claude stop one workflow agent while the rest continue, tightens how --allowedTools and --tools parse lists, and fixes several 5 to 10 minute hangs that hit scheduled and headless runs." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.333 ends the quiet stretch: REVIEW.md for code review, a stricter tool-list flag, and a long list of hang fixes for unattended runs — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Tuesday, December 1, 2026</span>
+        <span>◆</span><span>1 release: 2.1.333</span>
+      </div>
+      <h1>2.1.333 ends the quiet stretch: REVIEW.md for code review, a stricter tool-list flag, and a long list of hang fixes for unattended runs</h1>
+      <p class="standfirst">One release landed on November 30 after five quiet days, and it is a large one: 53 additions, 20 changes, 32 improvements and 163 bug fixes. Most of the additions are plugin ("mod") API surface; the parts that touch TSD's daily work are the code review file, one flag change that can stop a scripted launch, and fixes for hangs in scheduled runs.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers releases after 2.1.332 (November 25)</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">1</div><div class="lbl">New release (2.1.333)</div></div>
+      <div class="stat"><div class="num">163</div><div class="lbl">Bug fixes in it</div></div>
+      <div class="stat"><div class="num">2.1.316</div><div class="lbl">Version on this Mac</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>/code-review reads a REVIEW.md</h4><p>Local reviews now follow the root REVIEW.md on the repo's default branch. Review standards can live in each client repo.</p></div>
+        <div class="signal"><div class="n">02</div><h4>--allowedTools and --tools got stricter</h4><p>Some lists passed as several values now stop the launch. The fix is one quoted, comma-separated value.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Ten-minute hangs cut down</h4><p>Slow <code>git status</code>, unanswered token counts, silent HTTP MCP servers and stdin-reading <code>!</code> commands no longer stall a run for 5 to 10 minutes.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Compaction stops re-attaching files</h4><p>Uploaded files, downloads and saved tool results are no longer re-attached after compaction. Claude re-reads them when needed.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Workflows: stop one agent, keep the rest</h4><p>Claude can now stop a single running workflow agent while the others continue. Messaging a running agent no longer spawns a second copy.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Review and orchestration</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.333</span>
+            <h3>REVIEW.md support in /code-review</h3>
+          </div>
+          <div class="story-body">
+            <p>The changelog line: "Added REVIEW.md support to <code>/code-review</code>: local reviews now follow the root REVIEW.md on your repository's default branch." The file has to sit at the repo root and be on the default branch, so a REVIEW.md that only exists on a feature branch is not the one a review follows. The changelog doesn't describe a format for the file.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Add a short REVIEW.md to the Bisque, Studio C and Sonderwerks repos and merge it to main. Put the checks that keep recurring in it: the <code>proxy.ts</code> pattern stays, Supabase RLS on every new table, no secrets in client bundles, Vercel scope rules. Each review then applies the same list without it being retyped in the prompt.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.333, Added</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Feature</span>
+            <span class="ver">2.1.333</span>
+            <h3>Stop one workflow agent while the others keep running</h3>
+          </div>
+          <div class="story-body">
+            <p>Claude can now stop a single running agent of a workflow and leave the rest going. Three related fixes shipped with it: messaging a running workflow agent used to start a second copy of it outside the workflow, a workflow script logging in a tight loop could use gigabytes of memory, and SendMessage gave Claude wrong information about when a busy teammate reads a message.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Multi-agent runs waste fewer tokens when one agent goes off course, since the whole workflow no longer has to be cancelled to kill it. That applies to any fan-out run, review workflows included.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.333, Added and bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Scheduled and headless runs</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Breaking</span>
+            <span class="ver">2.1.333</span>
+            <h3>--allowedTools and --tools stop the launch on some multi-value lists</h3>
+          </div>
+          <div class="story-body">
+            <p>The note reads: "Changed <code>--allowedTools</code> and <code>--tools</code> to stop the launch on some lists given as several values; put the list in one value, such as <code>--allowedTools "Read,Edit,Write"</code>." The changelog doesn't say which lists trip it, so any script that passes tools as separate space-delimited arguments is a candidate.</p>
+            <p>This run checked <code>~/.claude/scheduled-tasks</code>, <code>~/Library/LaunchAgents</code> and <code>nash-os/bin</code>. The only use found is <code>--tools ""</code> in two Nash OS files, which is already a single value. Client repos and the desk Mac were not checked.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Nothing found that breaks on this Mac. Before updating the desk Mac, grep its scripts and any CI config for <code>--allowedTools</code> or <code>--tools</code> followed by more than one value, and collapse each into one quoted comma list.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.333, Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.333</span>
+            <h3>The long hangs in unattended runs got shorter limits</h3>
+          </div>
+          <div class="story-body">
+            <p>Several fixes target runs that sat silent for minutes. A slow or stalled <code>git status</code> held the first prompt, subagents and <code>-p</code> for up to 10 minutes; Claude now continues after 30 seconds. Reading a large file, large MCP results, <code>@</code> mentions and <code>/context</code> could hang 10 minutes or more when the token count request got no answer. Calls to HTTP MCP servers with no GET stream could hang up to 5 minutes after the stream closed without an answer. <code>!</code> commands in cloud and headless sessions hung ten minutes when the command read standard input.</p>
+            <p>Also fixed: <code>claude -p</code> losing the end of its piped output when the reader lagged, an <code>asyncRewake</code> hook waking Claude in an endless loop (now capped at 8 in a row), and idle background sessions that were never retired and left processes running for days. SDK sessions now end background commands, monitors and wakeups once the host is gone and no subagent runs.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> These are the failure modes of the daily scout tasks, the Nash OS lanes and anything piped from <code>claude -p</code>. The terminal CLI on this Mac still reports 2.1.316, so none of it applies yet. Run <code>claude update</code>, then check Activity Monitor for leftover <code>claude</code> processes from old background sessions.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.333, Changed and bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Context and extensions</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Change</span>
+            <span class="ver">2.1.333</span>
+            <h3>Compaction no longer re-attaches files and saved tool results</h3>
+          </div>
+          <div class="story-body">
+            <p>After a compaction, uploaded files, downloads and saved tool results used to be attached again. They are now left out, and Claude reads them again when it needs them. A related fix: tool descriptions sent to the model went stale after a mode or settings change and now refresh when the main conversation compacts and on <code>/clear</code>.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Long build sessions should hold more working room after each compaction. The trade is that Claude may not have a reference file in view after one. If a brand guide, script or client PDF matters late in a long session, name the file path again in the prompt.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.333, Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Feature</span>
+            <span class="ver">2.1.333</span>
+            <h3>Mods API grows by about 40 additions; UI extras become built-in plugins</h3>
+          </div>
+          <div class="story-body">
+            <p>Most of the Added list is API for mods, the plugins that change Claude Code's own interface and behavior. The pieces with practical use: <code>$.model.stream</code> and JSON <code>schema</code> replies on <code>$.model.complete</code>, traits on registered tools (read-only, destructive, concurrency-safe), <code>$.http.stream</code>, file remove/rename/copy with compare-and-set, <code>$.session.load</code> to resume, clear, branch or rewind between turns, an <code>Ask</code> render site to explain a permission prompt, and <code>$.session.waitUntil</code> so <code>claude -p</code> waits up to 30 seconds at exit for a mod's work.</p>
+            <p>The terminal progress bar, <code>/radio</code>, <code>/stickers</code>, spinner tips and verbs, example prompts and the tab title's busy mark are now built-in plugins that can be switched off in <code>/plugin</code>, which gains a Built-in tab. One break for mod authors: <code>/compact</code> output now reaches <code>session.append</code> by door <code>compaction</code>, which breaks mods that matched it on door <code>command</code>.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> No action unless you build a mod. If the TSDPL or Nash OS status surfaces ever move inside Claude Code, the API now covers persistent state, streaming model calls and custom panes. For a quieter terminal today, open <code>/plugin</code>, go to Built-in, and turn off the tips and example prompts.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.333, Added and Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Carry-over</span>
+            <span class="ver">2.1.331 → 2.1.333</span>
+            <h3>Managed marketplace auto-update is still not listed</h3>
+          </div>
+          <div class="story-body">
+            <p>2.1.331 said managed <code>extraKnownMarketplaces</code> would auto-update by default "in a future release, on or after November 30, 2026." 2.1.333 is dated November 30 and its notes don't list that change. Two marketplace fixes did ship: adds and updates no longer fail or leave a marketplace incomplete when two sessions download it at once, and a plugin skill name no longer runs a different skill between sessions when two skill folders share a name (<code>/plugin</code> now warns and names the folders).</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Keep watching the next release for the auto-update switch. The duplicate-skill-name fix is worth a look now: after updating, open <code>/plugin</code> and see whether it warns about any of your skill folders.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.331 and 2.1.333</a> · <a href="2026-11-24.html">November 24 briefing</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Desktop Code tab: a session no longer returns to a worktree it was moved out of after a restart; @-mentions attach the right file after Claude changes folder; the plan survives Rewind in plan mode; a notice appears when a background command or agent finishes while Claude is idle. <span class="ver">2.1.333</span></span></li>
+            <li><span class="tag improve qh-tag">Change</span><span class="txt">macOS: Claude's <code>find</code> and <code>grep</code>, and Grep and Glob in the desktop Code tab, skip <code>~/Library/Containers</code> and <code>~/Library/Group Containers</code> when searching from above them. <span class="ver">2.1.333</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>/rewind</code> no longer deletes a file that was missing when an edit of it failed and was later put back. <span class="ver">2.1.333</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">A subagent's own MCP server no longer gets the tool descriptions of another MCP server with the same name. <span class="ver">2.1.333</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Pull requests opened with a multi-line or <code>--input</code> <code>gh api</code> call are now counted and linked to the session. <span class="ver">2.1.333</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">A remote MCP tool no longer runs twice when a session moves to the background while a background subagent waits for its task. <span class="ver">2.1.333</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Most prompts typed while Claude was working are no longer lost from history when Claude Code exits before sending them. <span class="ver">2.1.333</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Memory no longer grows without bound when a hook in <code>claude -p</code>, an MCP server or a language server prints large output without pause. <span class="ver">2.1.333</span></span></li>
+            <li><span class="tag improve qh-tag">Improve</span><span class="txt">Artifact asset uploads accept files up to 32 MiB, up from 20 MiB. File diffs compute faster, most of all for large rewrites. <span class="ver">2.1.333</span></span></li>
+            <li><span class="tag improve qh-tag">Improve</span><span class="txt">When the API refuses images for their size, only those images are removed and they stay removed on later turns. <span class="ver">2.1.333</span></span></li>
+            <li><span class="tag feature qh-tag">Feature</span><span class="txt"><code>claude plugin validate</code> gains a <code>Runs</code> list of the commands and servers a plugin's or marketplace's files name. Useful before installing a third-party plugin. <span class="ver">2.1.333</span></span></li>
+            <li><span class="tag improve qh-tag">VS Code</span><span class="txt">A <code>claudeCode.newLook</code> setting to try a new panel look, a note when a fallback model answers, and roughly 60 panel fixes including the 5-second freeze on each large edit. <span class="ver">2.1.333</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
