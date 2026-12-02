@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-02.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-02",
+    "title": "2.1.334 moves auto-compact to about 400K on 1M models, headless runs included, and fixes a worktree bug that dropped unpushed commits",
+    "summary": "Claude Code 2.1.334 (December 1) changes the auto-compact default to near 400K on most 1M models including -p and SDK runs, adds folder-level REVIEW.md, fixes worktrees dropping unpushed commits, and gives cloud scheduled tasks one-time and custom cron options.",
+    "highlights": 5,
+    "path": "reports/claude-changelog/2026-12-02.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",

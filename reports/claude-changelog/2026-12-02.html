@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-02" />
+  <meta name="report:title" content="2.1.334 moves auto-compact to about 400K on 1M models, headless runs included, and fixes a worktree bug that dropped unpushed commits" />
+  <meta name="report:summary" content="Claude Code 2.1.334 (December 1) changes the auto-compact default to near 400K on most 1M models including -p and SDK runs, adds folder-level REVIEW.md, fixes worktrees dropping unpushed commits, and gives cloud scheduled tasks one-time and custom cron options." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.334 moves auto-compact to about 400K on 1M models, headless runs included, and fixes a worktree bug that dropped unpushed commits — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Wednesday, December 2, 2026</span>
+        <span>◆</span><span>1 release: 2.1.334</span>
+      </div>
+      <h1>2.1.334 moves auto-compact to about 400K on 1M models, headless runs included, and fixes a worktree bug that dropped unpushed commits</h1>
+      <p class="standfirst">One release landed since yesterday's briefing: 2.1.334, dated December 1. The parts that touch TSD work are the new auto-compact default, folder-level REVIEW.md, a set of worktree fixes, and cloud scheduled tasks that can run once or on a custom cron.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: after the December 1 briefing (which covered 2.1.333)</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">1</div><div class="lbl">Release in the window</div></div>
+      <div class="stat"><div class="num">201</div><div class="lbl">Bug fixes listed</div></div>
+      <div class="stat"><div class="num">34</div><div class="lbl">Improvements listed</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Auto-compact now fires near 400K on most 1M models</h4><p>Applies to <code>-p</code> and SDK runs too. Rolling out; a new row in <code>/config</code> shows and changes the size.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Resuming a worktree could drop an unpushed commit</h4><p>Fixed, along with worktrees starting from the wrong branch after Claude moved to another repo.</p></div>
+        <div class="signal"><div class="n">03</div><h4>REVIEW.md now works per folder</h4><p>Local <code>/code-review</code> follows REVIEW.md files in folders above a committed change.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Cloud scheduled tasks: one-time and custom cron</h4><p>The task list also says when the last run failed, didn't run or needs input.</p></div>
+        <div class="signal"><div class="n">05</div><h4>The account email check now covers your git email</h4><p>It refuses your git email as a client's identity. Worth one test on a Bisque commit.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Long sessions and unattended runs</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Changed</span>
+            <span class="ver">2.1.334 · Dec 1</span>
+            <h3>Auto-compact's per-model auto setting moves to near 400K on most current 1M models</h3>
+          </div>
+          <div class="story-body">
+            <p>The changelog says the change covers <code>-p</code> and SDK runs as well as interactive sessions. It is rolling out, and is already on for third-party providers or with telemetry off. A new "Auto-compact window" row in <code>/config</code> shows the size that <code>/autocompact</code> sets and lets you change it.</p>
+            <p>Two related fixes shipped with it: needless auto-compaction (or a false "Prompt is too long" error) after a response hit the output token limit before writing any text, and <code>/compact</code> sometimes keeping the model's draft notes ahead of the conversation summary.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Long build sessions and the scheduled <code>-p</code> jobs will summarize earlier than they did when they ran to the full 1M window. If a long Bisque or Sonderwerks session starts forgetting early decisions, open <code>/config</code> and check the Auto-compact window row before blaming the model. Leave it alone otherwise.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.334, Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Feature</span>
+            <span class="ver">2.1.334 · Dec 1</span>
+            <h3>Cloud scheduled tasks can run once or on a custom cron, and report why a run failed</h3>
+          </div>
+          <div class="story-body">
+            <p>The New scheduled task dialog on Claude Code on the web gains One-time and Custom in its frequency menu. The task list can now say a cloud task's last run failed, didn't run or needs input, and History can say why a run failed. Most cloud runs link back to their task.</p>
+            <p>One fix matters for reliability: scheduled tasks sometimes skipped a run when a saved GitHub token expired just as the run was due. The token is now renewed and checked again. Locally, tasks with a cron step over 59 minutes or 23 hours were listed with an interval they do not run at; that listing is fixed.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> The daily scouts run on this Mac, so a closed lid means a missed run. A cloud task with a custom cron is now a workable home for jobs that only need a repo, like this briefing. Worth a 20-minute trial on one scout before moving any of them.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.334, Added and bug fixes (Claude Code on the web)</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Git safety and review</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.334 · Dec 1</span>
+            <h3>Worktree fixes: a dropped unpushed commit, wrong starting branch, and a hang on exit</h3>
+          </div>
+          <div class="story-body">
+            <p>Four fixes in one area. Resuming an unchanged worktree could drop an unpushed commit that only its branch still had. Worktrees could start from the wrong branch or local HEAD after Claude moved into another repository, and with <code>--worktree</code> in some bare repositories whose default branch isn't <code>main</code>. Claude Code could hang after the worktree exit question when a later step failed. A running workflow's progress was not saved after the session moved to another folder or worktree.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Update before the next session that uses worktrees or parallel agents on a client repo. The dropped-commit bug is the kind that costs an afternoon and leaves no error. Until every Mac is on 2.1.334, push worktree branches before resuming them.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.334, bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Feature</span>
+            <span class="ver">2.1.334 · Dec 1</span>
+            <h3>Folder-level REVIEW.md for /code-review</h3>
+          </div>
+          <div class="story-body">
+            <p>Yesterday's release added REVIEW.md. This one extends it: local reviews also follow REVIEW.md files in folders above a committed change. So a repo can carry one set of review rules at the root and tighter ones inside a specific folder.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Put the house rules in a root REVIEW.md (the <code>proxy.ts</code> pattern on Next 16, no <code>middleware.ts</code>), then add a short one in the folders where mistakes cost money: Supabase migrations, checkout and booking routes on Bisque and Studio C. Ten minutes per repo, and every <code>/code-review</code> after that checks them.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.334, Added</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Improved</span>
+            <span class="ver">2.1.334 · Dec 1</span>
+            <h3>The account email check now refuses your git email as a client's identity</h3>
+          </div>
+          <div class="story-body">
+            <p>The changelog line in full: the check "now also refuses your git email as a client's identity, and runs with an API key, Bedrock or Google Cloud's Agent Platform; disable the Privacy plugin to stop it." The entry does not spell out which actions count as using an email as a client's identity, so the practical reach is unclear from the source alone.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Bisque commits author as the TSD Ventures address through the <code>includeIf</code> config. If a session refuses or warns on a Bisque commit after updating, this check is the first suspect. Test one commit there before a deadline day; the off switch is disabling the Privacy plugin.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.334, improvements</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag improve qh-tag">Changed</span><span class="txt">Grep applies fewer ignore files in some sessions, so searches can show files that used to be hidden. Expect a few more hits from build output or vendored folders. <span class="ver">2.1.334</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt"><code>/model</code> gets a search box when the list has more than 25 models, matching names and model IDs. <span class="ver">2.1.334</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">MCP servers that ask for a zero retry delay and keep closing their event stream no longer cause high CPU, and memory no longer grows on each reconnect. Relevant with this many connectors loaded. <span class="ver">2.1.334</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Several Skill calls in one reply no longer each re-send the agent list and MCP server instructions. <span class="ver">2.1.334</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>/cd</code> now loads the new folder's CLAUDE.md after entering and leaving a worktree. <span class="ver">2.1.334</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Nested braces in a rule's or skill's <code>paths</code> (such as <code>src/{a,b/{c,d}}/*.ts</code>) expanded wrongly, so some files never matched. <span class="ver">2.1.334</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Subagents in Code Mode failed again in 2.1.333 with "Agent stalled" when a script ran for more than 10 minutes. Fixed. <span class="ver">2.1.334</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">A plugin's SessionStart hook was skipped in terminal and background sessions when the plugin finished loading after the session started. <span class="ver">2.1.334</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Wrong line numbers after the first change in the snippet Claude is given when a file it read changes on disk. <span class="ver">2.1.334</span></span></li>
+            <li><span class="tag improve qh-tag">Changed</span><span class="txt">Archiving a working, connected Remote Control session from its menu now asks first, and says the session may keep running on your computer. <span class="ver">2.1.334</span></span></li>
+            <li><span class="tag improve qh-tag">VS Code</span><span class="txt">A long list for the extension's new look: Try again on failed replies, Mermaid diagrams, a changed-line count with "Review Session Changes", and diffs opening beside the conversation. Skip unless you work in the VS Code panel. <span class="ver">2.1.334</span></span></li>
+            <li><span class="tag improve qh-tag">Skip</span><span class="txt">Gateway, self-hosted runner, Bedrock and Claude Tag admin changes make up much of the rest. None of it touches a solo setup. <span class="ver">2.1.334</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
