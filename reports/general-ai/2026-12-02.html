@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="report:source" content="general-ai" />
+  <meta name="report:source-label" content="General AI" />
+  <meta name="report:source-color" content="#a78bfa" />
+  <meta name="report:date" content="2026-12-02" />
+  <meta name="report:title" content="Amazon ships an open-weight agent model at $1 and $3 per million tokens, and it is already on Vercel" />
+  <meta name="report:summary" content="At re:Invent, Amazon released Ergo, its first in-house open-weight model, plus agent guardrails and Bedrock spend caps; OpenAI put its security models on AWS while a report says it trimmed its funding round; Claude got an Apple Watch app; DeepMind opened a cell-response model." />
+  <meta name="report:highlights" content="6" />
+  <title>Amazon ships an open-weight agent model at $1 and $3 per million tokens, and it is already on Vercel — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://itwire.com/business-it-news/data/aws-re-invent-2026-matt-garmans-keynote-takes-on-trust-cost-and-security-to-get-ai-agents-out-of-the-pilot-phase" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#a78bfa"><span class="dot"></span>General AI</span>
+        <span>◆</span><span>Wednesday, December 2, 2026</span>
+        <span>◆</span><span>Since the Dec 1 edition</span>
+      </div>
+      <h1>Amazon ships an open-weight agent model at $1 and $3 per million tokens, and it is already on Vercel</h1>
+      <p class="standfirst">Amazon used its biggest stage to sell cheap, open agent models and the controls that keep agents in bounds. The model is reachable from your stack today; the controls are previews you can imitate in a few lines of your own code.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: Dec 1 to the morning of Dec 2</span>
+        <span>◆</span><a href="https://itwire.com/business-it-news/data/aws-re-invent-2026-matt-garmans-keynote-takes-on-trust-cost-and-security-to-get-ai-agents-out-of-the-pilot-phase" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">$1 / $3</div><div class="lbl">Ergo's Bedrock price per million input and output tokens</div></div>
+      <div class="stat"><div class="num">65.4 vs 85.3</div><div class="lbl">Ergo against Anthropic's newest closed model on Amazon's own coding benchmark</div></div>
+      <div class="stat"><div class="num">$20B</div><div class="lbl">OpenAI's reported new round target, down from $30B</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Ergo is open and cheap</h4><p>Amazon's first in-house open-weight model. On Bedrock and Vercel AI Gateway now.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Still well behind Claude</h4><p>Twenty points lower on Amazon's own coding test. The pitch is cost.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Rules agents cannot edit</h4><p>AWS Greenlight enforces limits outside the agent. Preview.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Dollar caps on model spend</h4><p>Bedrock Gateway stops requests at a budget. Gated preview.</p></div>
+        <div class="signal"><div class="n">05</div><h4>OpenAI trims its round</h4><p>FT: $20B at $1.25T, down from $30B at $1.4T. Reported, secondhand.</p></div>
+        <div class="signal"><div class="n">06</div><h4>Claude on the wrist</h4><p>Native Apple Watch app, voice first, free plan included.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> AWS re:Invent</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Open weights</span>
+            <span class="ver">Dec 1</span>
+            <h3>Amazon releases Ergo, an open-weight agent model priced at $1 in and $3 out</h3>
+          </div>
+          <div class="story-body"><p>Matt Garman's keynote Tuesday led with Amazon Ergo, the first open-weight model Amazon built in-house. It is aimed at agentic coding and knowledge work. iTWire reports 1.1 trillion total parameters in a mixture-of-experts design with 55 billion active per token, weights on Hugging Face, and a license that allows commercial use, fine-tuning and redistribution. Companies selling it as a hosted model need a separate deal once they pass $20 million a year in revenue. On Bedrock it costs $1 per million input tokens and $3 per million output.</p><p>Every benchmark so far is Amazon's own. On its internal software benchmark Ergo scored 65.4, against 85.3 for Anthropic's newest closed model and 80.8 for OpenAI's. Amazon's pitch is cost: it says Ergo finished a held-back task set 3.5 times as fast as Claude Opus 5.5 at one-tenth of the cost. An AWS executive conceded on stage that Moonshot's Kimi K3.1 Pro beats it on some public tests. Vercel added Ergo 1.0 to AI Gateway the same day.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> This is a cheap second tier you can reach today without touching AWS, because it is already on Vercel's AI Gateway. Claude stays the brain for Front Desk and Concierge. The test worth running is narrow: route the easy, high-volume turns (hours, directions, order status) to Ergo and compare answers against your saved Concierge transcripts. Twenty points behind on a coding benchmark says little about FAQ answers, so measure it on your own data before changing anything a client sees.</div>
+          <div class="refs"><a href="https://itwire.com/business-it-news/data/aws-re-invent-2026-matt-garmans-keynote-takes-on-trust-cost-and-security-to-get-ai-agents-out-of-the-pilot-phase" target="_blank" rel="noopener">iTWire</a> <a href="https://tbreak.com/aws-reinvent-2026-keynote-announcements-matt-garman/" target="_blank" rel="noopener">tbreak</a> <a href="https://www.itpro.com/it-infrastructure/live/aws-re-invent-2026-all-the-news-updates-and-announcements-from-the-day-one-keynote" target="_blank" rel="noopener">ITPro live blog</a> <a href="https://vercel.com/changelog" target="_blank" rel="noopener">Vercel changelog</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Agent controls</span>
+            <span class="ver">Dec 1</span>
+            <h3>AWS adds rules an agent cannot change, per-agent identities, and dollar caps on model spend</h3>
+          </div>
+          <div class="story-body"><p>Three launches target the reasons agents stall in pilots. AWS Greenlight, in preview, turns plain-language rules into deterministic checks enforced outside the agent, so the agent cannot edit or argue its way past them. Delta Air Lines is an early user. IAM for agents gives each agent its own identity built on a customer's existing roles, with access that ends when the task ends.</p><p>Amazon Bedrock Gateway, in gated preview, sets dollar spend caps per user, group or role and stops requests before they reach a model once the cap is hit. Its smart routing picks a model per request by difficulty and works with Anthropic and OpenAI models only. AWS claims 40 to 50 percent lower cost at similar quality, and monday.com reported 57 percent on its own benchmark. No pricing or regions were given for either product.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> You cannot use these yet, and you do not need AWS to copy the two ideas clients will ask about. One: a hard monthly dollar cap per client on Front Desk and Concierge, enforced in your own code before the model call. Two: a short written list of things the agent can never do (quote a price it was not given, book outside business hours, promise a refund), checked in code after the model answers. Both belong on the one-page spec you hand an owner.</div>
+          <div class="refs"><a href="https://tbreak.com/aws-reinvent-2026-keynote-announcements-matt-garman/" target="_blank" rel="noopener">tbreak</a> <a href="https://itwire.com/business-it-news/data/aws-re-invent-2026-matt-garmans-keynote-takes-on-trust-cost-and-security-to-get-ai-agents-out-of-the-pilot-phase" target="_blank" rel="noopener">iTWire</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Partnership</span>
+            <span class="ver">Dec 1</span>
+            <h3>OpenAI puts its security models on Bedrock and funds $25 million in credits</h3>
+          </div>
+          <div class="story-body"><p>Sam Altman joined Garman on stage. OpenAI's own post says GPT-6 Cyber is available to eligible AWS customers through its Daybreak program, GPT-6.2 Cyber is coming to Bedrock, and Codex is available on Bedrock. OpenAI is funding up to $25 million in AWS credits, $50,000 per eligible customer, expiring March 31, 2027. Bedrock Managed Agents for OpenAI is in public preview, and the two companies are starting a joint engineering program that deploys OpenAI models inside customer AWS accounts.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Nothing to act on. The credits are for essential-services organizations, which TSD's clients are not. The takeaway is that every major model is now sold through every major cloud, so choosing Claude for a client build no longer locks that client to one vendor's hosting.</div>
+          <div class="refs"><a href="https://openai.com/index/openai-aws-reinvent-2026" target="_blank" rel="noopener">OpenAI</a> <a href="https://tbreak.com/aws-reinvent-2026-keynote-announcements-matt-garman/" target="_blank" rel="noopener">tbreak</a> <a href="https://www.itpro.com/it-infrastructure/live/aws-re-invent-2026-all-the-news-updates-and-announcements-from-the-day-one-keynote" target="_blank" rel="noopener">ITPro live blog</a></div>
+        </article>
+
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Frontier labs</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Funding</span>
+            <span class="ver">Reported Dec 1</span>
+            <h3>Report: OpenAI trims its funding round to $20 billion at a $1.25 trillion valuation</h3>
+          </div>
+          <div class="story-body"><p>The Financial Times reports OpenAI cut its target from $30 billion at a valuation of at least $1.4 trillion to as much as $20 billion at $1.25 trillion, and extended the deadline for investors. The report says investors are uneasy about the valuation and how much cash the company needs, and that OpenAI lost about $13.5 billion last quarter including stock compensation, against $567 million at Anthropic. OpenAI told the FT its annualized revenue grew more than 70 percent in the third quarter and that it has 1.2 billion weekly users.</p><p>This reached the briefing secondhand: the FT article is paywalled and was read through a summary of The Decoder's write-up. Treat the figures as reported.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> It is one more reason to keep TSD's products model-agnostic at the code level. If the best-funded lab has to shave its round, API prices and free tiers across the industry are a business decision that can move. Keep the model name in one config value per product.</div>
+          <div class="refs"><a href="https://ai.info/daily/2026-12-02" target="_blank" rel="noopener">AI.info daily</a> <a href="https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26" target="_blank" rel="noopener">Financial Times (paywalled, not read directly)</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Product</span>
+            <span class="ver">Dec 1</span>
+            <h3>Claude gets a native Apple Watch app, voice first, on every plan</h3>
+          </div>
+          <div class="story-body"><p>Anthropic launched a dedicated Claude app for Apple Watch on Tuesday. It is used by voice, and the screen shows whether Claude is listening, thinking or talking. Users can change model speed, language and voice, and Claude can reach reminders, calendar and location with settings to turn each off. Anthropic says it is available on all plans including free. It needs watchOS 26 and a paired iPhone with the latest Claude app.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Useful for you personally: quick capture and questions without pulling out a phone on a client site. The business read is that talking to an AI is becoming a normal habit for regular people, which makes an AI answering a shop's phone an easier sell every month.</div>
+          <div class="refs"><a href="https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/" target="_blank" rel="noopener">TechCrunch</a></div>
+        </article>
+
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Science</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Open model</span>
+            <span class="ver">Dec 1</span>
+            <h3>Google DeepMind releases CellGemma, an open model that predicts how cells respond to drugs</h3>
+          </div>
+          <div class="story-body"><p>CellGemma predicts how human cells react to drugs, signaling proteins and CRISPR edits. It is built on Gemma 4, trained on more than 564 million cell states, licensed Apache 2.0, and small enough to run on one modern workstation GPU. DeepMind says it was the only model to beat a simple population-average prediction across all 32 of its gene-activity tests. In a lab test the company reports, it pointed to drugs that made thyroid cancer cell lines vulnerable to CAR T cells. That result is in cell lines and has not been tested in patients.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> No TSD angle. It is on the list because a cancer-research model that runs on a single desktop GPU under a permissive license is a real step, and the claims are the company's own until outside labs repeat them.</div>
+          <div class="refs"><a href="https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/" target="_blank" rel="noopener">DeepMind blog (linked by the source, not read directly)</a> <a href="https://ai.info/daily/2026-12-02" target="_blank" rel="noopener">AI.info daily</a></div>
+        </article>
+
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Quick hits</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag new qh-tag">Hardware</span><span class="txt">Nvidia says it built an AI system for orbit, Kyber Galaxy, with 72 Rubin GPUs and 32 Vera CPUs in a box about a third the size of its ground rack. It is set to launch next year with SpaceX. No cost given. <a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html" target="_blank" rel="noopener">CNBC</a></span></li>
+            <li><span class="tag breaking qh-tag">Security</span><span class="txt">Canada says it may take some public web systems offline after finding intruders in several departments' networks. Its CIO's office says AI hacking tools were used. A system that issues export permits was affected. <a href="https://techcrunch.com/2026/12/01/canada-may-take-some-public-services-offline-following-ai-powered-hacks-on-government-departments/" target="_blank" rel="noopener">TechCrunch</a></span></li>
+            <li><span class="tag new qh-tag">Funding</span><span class="txt">Eon, an AI data startup, raised $250 million at a $7 billion valuation. Khosla Ventures filed to raise more than $6 billion across three funds. <a href="https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/" target="_blank" rel="noopener">TechCrunch</a> <a href="https://techcrunch.com/2026/12/01/khosla-ventures-files-to-raise-more-than-6b-across-three-new-funds/" target="_blank" rel="noopener">TechCrunch</a></span></li>
+            <li><span class="tag new qh-tag">Devices</span><span class="txt">Meta's Muse Charm, a stopwatch-sized $299 device you talk to, went on sale Tuesday. <a href="https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/" target="_blank" rel="noopener">TechCrunch</a></span></li>
+            <li><span class="tag improve qh-tag">Single source</span><span class="txt">The UK AI Security Institute reportedly found GPT-6 Astra and GPT-6.2 Astra completed every uninterrupted run of its hardest cyber range with safeguards off. One aggregator only. <a href="https://ai.info/daily/2026-12-02" target="_blank" rel="noopener">AI.info daily</a></span></li>
+            <li><span class="tag improve qh-tag">Policy</span><span class="txt">California Gov. Gavin Newsom said Dec 1 he will sign an AI safety executive order next week. No text yet. <a href="https://explainx.ai/catch-up-on-ai/2026-12-02" target="_blank" rel="noopener">explainx</a></span></li>
+            <li><span class="tag fix qh-tag">Not confirmed</span><span class="txt">Several aggregators say OpenAI's Codex can now drive a browser and desktop in Codex Cloud. OpenAI's changelog shows a Dec 2 CLI release (0.173.0) with terminal and Markdown changes, and the browser claim could not be matched to a primary source.</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

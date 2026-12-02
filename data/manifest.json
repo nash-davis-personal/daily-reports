@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-02",
+    "title": "Warren Buffett dies at 96; the 10-year yield tops 5% as stocks rise and a storm floods Southern California",
+    "summary": "Berkshire Hathaway announced Warren Buffett's death at 96; stocks rose while the 10-year Treasury yield moved above 5%; factory and job-openings data came in strong ahead of a Dec 9 Fed decision; Cyber Monday set a $15.6 billion record; an atmospheric river flooded Southern California; an engineering firm plans 262 Charlotte jobs.",
+    "highlights": 6,
+    "path": "reports/america/2026-12-02.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-02",
+    "title": "Amazon ships an open-weight agent model at $1 and $3 per million tokens, and it is already on Vercel",
+    "summary": "At re:Invent, Amazon released Ergo, its first in-house open-weight model, plus agent guardrails and Bedrock spend caps; OpenAI put its security models on AWS while a report says it trimmed its funding round; Claude got an Apple Watch app; DeepMind opened a cell-response model.",
+    "highlights": 6,
+    "path": "reports/general-ai/2026-12-02.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-02",
+    "title": "Next.js has a patch day on Dec 15; sell every client a care plan with that date on it",
+    "summary": "Five moves ranked by fit: a monthly site care plan anchored to the Dec 15 Next.js security release, an AI-shopper readiness check for retail clients after Adobe's 91% jump in AI referrals, a fixed-price repo security scan, a cost test of Amazon's Ergo on Concierge traffic, and a 60-second Front Desk demo video.",
+    "highlights": 5,
+    "path": "reports/money-moves/2026-12-02.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-02",
+    "title": "Next.js sets a Dec 15 security release with eight high-severity fixes; 16.5.0 is due any hour",
+    "summary": "Vercel pre-announced a Dec 15 Next.js security release (eight high, one medium, one low) landing on the 16.5 line; Vercel shipped Deep Scans and an egress firewall beta; Nvidia's CEO testified to House panels; Google fixed an Authenticator crash that locked out iPhone users; Canada reported intrusions using AI hacking tools.",
+    "highlights": 6,
+    "path": "reports/general-tech/2026-12-02.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-01",
     "title": "Stocks rise but November ends as a third straight losing month; a factory survey and Nvidia testimony come today",
     "summary": "The S&P 500 rose 0.65% Monday and still fell about 3% for November; the ISM factory survey is due today, jobs Friday and a Fed meeting Dec 8-9 priced for a rate increase; a report says the government is weighing a Nvidia stake; Cyber Monday ran 8.7% ahead by 5 p.m.; storm outages are nearly cleared; H Mart plans a Charlotte store.",

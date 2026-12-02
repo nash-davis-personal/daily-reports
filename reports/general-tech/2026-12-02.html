@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-02" />
+  <meta name="report:title" content="Next.js sets a Dec 15 security release with eight high-severity fixes; 16.5.0 is due any hour" />
+  <meta name="report:summary" content="Vercel pre-announced a Dec 15 Next.js security release (eight high, one medium, one low) landing on the 16.5 line; Vercel shipped Deep Scans and an egress firewall beta; Nvidia's CEO testified to House panels; Google fixed an Authenticator crash that locked out iPhone users; Canada reported intrusions using AI hacking tools." />
+  <meta name="report:highlights" content="6" />
+  <title>Next.js sets a Dec 15 security release with eight high-severity fixes; 16.5.0 is due any hour — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Wednesday, December 2, 2026</span>
+        <span>◆</span><span>Since the Dec 1 edition</span>
+      </div>
+      <h1>Next.js sets a Dec 15 security release with eight high-severity fixes; 16.5.0 is due any hour</h1>
+      <p class="standfirst">There is a patch day on the calendar and two weeks to get ready for it. Details of the bugs stay private until December 15, so the work this week is inventory and a test upgrade to 16.5.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: Dec 1 to the morning of Dec 2</span>
+        <span>◆</span><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">Dec 15</div><div class="lbl">Next.js security release date, announced with two weeks' notice</div></div>
+      <div class="stat"><div class="num">8 high</div><div class="lbl">High-severity Next.js issues in the release, plus one medium and one low</div></div>
+      <div class="stat"><div class="num">rc.6</div><div class="lbl">Latest Next.js 16.5 pre-release on GitHub this morning; no final tag yet</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Patch day is Dec 15</h4><p>Eight high-severity Next.js fixes. No details or CVEs until then.</p></div>
+        <div class="signal"><div class="n">02</div><h4>16.5 first</h4><p>The fixes ship on 16.5.x. Final 16.5.0 was expected today; rc.6 is up.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Vercel Deep Scans</h4><p>Scan a whole repo's default branch on demand. Egress firewall in beta.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Supabase adapters</h4><p>The Dec 1 removal date passed. No changelog entry confirms it shipped.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Huang on the Hill</h4><p>Closed-door House testimony Tuesday. Senate Banking on Thursday.</p></div>
+        <div class="signal"><div class="n">06</div><h4>Authenticator crash</h4><p>Google's 5.2.2 locked some iPhone users out. Update to 5.2.3.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Your stack</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Patch date</span>
+            <span class="ver">Dec 15</span>
+            <h3>Next.js schedules a security release for Dec 15: eight high-severity fixes, shipping on 16.5</h3>
+          </div>
+          <div class="story-body"><p>Vercel gave two weeks' notice on Tuesday, double its usual one. The December 15 release covers eight high, one medium and one low severity issue in Next.js, plus one medium issue in Vercel's own Next.js integration. No CVE numbers or affected versions are public yet. Full advisories and upgrade steps come with the release.</p><p>The fixes will land on the 16.5.x line. The post says Next.js 16.5.0 was expected today, Wednesday. As of this morning GitHub shows release candidates through rc.6, published today, and no final tag. The longer notice exists so teams can test the minor upgrade before the patch arrives. There is no advisory to act on until the 15th.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Put December 15 on the calendar as patch day for every client site. This week: list each client repo with its current Next version, and move one low-risk site to 16.5 as soon as the final tag lands so you find the upgrade problems before the deadline. On the 15th, read the advisories, bump every site to the patched 16.5.x, redeploy, and send each client a two-line note that it is done. Any site still on Next 15 needs a decision now, because the patch is described for 16.5.</div>
+          <div class="refs"><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Next.js blog</a> <a href="https://nextjs.org/blog/security" target="_blank" rel="noopener">Next.js security index</a> <a href="https://github.com/vercel/next.js/releases" target="_blank" rel="noopener">GitHub releases</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Vercel</span>
+            <span class="ver">Dec 1</span>
+            <h3>Vercel ships seven changes in a day: on-demand repo security scans, an egress firewall beta, CI for public repos</h3>
+          </div>
+          <div class="story-body"><p>The two that matter for client work: Security Review now supports Deep Scans, which scan the full default branch of a GitHub repo on demand, and Vercel Egress Firewall entered private beta behind a waitlist. An egress firewall limits where your deployed code is allowed to send data, which is the control that contains a stolen-token or bad-dependency incident.</p><p>Also on Dec 1: Vercel CI now runs on public GitHub repos with maintainer approval for fork pull requests, domains get an overview page with guided setup and traffic charts, AI Gateway lets bring-your-own-key teams use their own keys for fallback, and GLM 5.4 and Amazon's Ergo 1.0 joined the Gateway. On Nov 30, Vercel Board gained bring-your-own-backend, Postgres first.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Run a Deep Scan on each client repo this week and keep the output. It is a free second opinion before the Dec 15 patch, and a dated scan report is something an owner will pay for. Join the Egress Firewall waitlist from the TSD team account. Confirm which Vercel plan Deep Scans need before promising one to a client.</div>
+          <div class="refs"><a href="https://vercel.com/changelog" target="_blank" rel="noopener">Vercel changelog</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Supabase</span>
+            <span class="ver">Dec 1</span>
+            <h3>Supabase: Kotlin SDK moves to a new package name; the adapter removal date has passed</h3>
+          </div>
+          <div class="story-body"><p>Supabase published the first official Kotlin SDK alpha, supabase-kt v4, which moves to the io.supabase Maven group and package name. It is marked breaking, and nothing changes until you upgrade. On Nov 27 the Data API got ES256 JWT verification that Supabase says is about nine times faster.</p><p>The removal date for the Hono, H3, Elysia and NestJS adapters in @supabase/server was December 1. The changelog has no entry confirming the removal shipped, so the state of the package is unverified this morning.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> The Kotlin change does not touch TSD. The adapter check from yesterday's edition still stands: grep client repos for @supabase/server adapter imports before the next dependency update, because an endpoint that loses its auth wrapper fails open. If you ever sign Supabase JWTs with ES256, the speedup is free.</div>
+          <div class="refs"><a href="https://supabase.com/changelog/supabase-kt-v4-alpha" target="_blank" rel="noopener">supabase-kt v4</a> <a href="https://supabase.com/changelog/data-api-faster-jwt-verification" target="_blank" rel="noopener">JWT verification</a> <a href="https://supabase.com/changelog/supabase-server-adapters-deprecated" target="_blank" rel="noopener">Adapter deprecation notice</a></div>
+        </article>
+
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Chips and space</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Hearing</span>
+            <span class="ver">Dec 1</span>
+            <h3>Nvidia's Huang testifies behind closed doors; two committee chairs say they were not satisfied</h3>
+          </div>
+          <div class="story-body"><p>Jensen Huang gave a transcribed interview Tuesday to the House Foreign Affairs and China Select committees. His opening statement said he believes Nvidia has complied with all export control and national security laws, and that he did not believe a Megaspeed executive he had a relationship with was a Chinese intelligence asset. He apologized for conduct in his personal life that hurt the company.</p><p>Afterward the Foreign Affairs chair said the most frequent answer was that Huang did not recall or did not know, and the China Select chair said he did not find Huang credible on when he learned Megaspeed was on a do-not-sell list. Nvidia said Huang appeared as part of its commitment to transparency. General counsel Tim Teter is scheduled before the House committees today, and Huang is due at the Senate Banking Committee on Thursday. Nvidia shares closed up 2.7 percent.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> No effect on anything you ship. The exposure is indirect: export-rule changes to Nvidia's China business would move GPU supply and, eventually, what cloud inference costs. Watch Thursday's Senate hearing for any rule talk and ignore the rest.</div>
+          <div class="refs"><a href="https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html" target="_blank" rel="noopener">CNBC</a> <a href="https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html" target="_blank" rel="noopener">CNBC on reactions</a> <a href="https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/" target="_blank" rel="noopener">TechCrunch</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Hardware</span>
+            <span class="ver">Dec 1</span>
+            <h3>Nvidia builds a 72-GPU system for orbit, to launch with SpaceX next year</h3>
+          </div>
+          <div class="story-body"><p>Nvidia said it developed Kyber Galaxy, an AI system for space with 72 Rubin GPUs and 32 Vera CPUs in a box about one-third the size of its Earth-based Kyber rack. SpaceX is the launch partner. CNBC notes SpaceX is a large Nvidia customer and Nvidia is a major SpaceX shareholder. No cost was given. Separately, TechCrunch reports SpaceX plans to launch $19 billion of chips into space every year.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Pure curiosity for now. Orbital data centers are a bet on power and cooling being cheaper in space than on the ground. If it works, it shows up years from now as cheaper compute. Nothing to plan around.</div>
+          <div class="refs"><a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html" target="_blank" rel="noopener">CNBC</a> <a href="https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/" target="_blank" rel="noopener">TechCrunch on SpaceX</a></div>
+        </article>
+
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Security</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Lockout bug</span>
+            <span class="ver">Dec 1</span>
+            <h3>Google Authenticator 5.2.2 crashed on launch for some iPhone users; 5.2.3 fixes it</h3>
+          </div>
+          <div class="story-body"><p>Version 5.2.2 of Google Authenticator crashed at launch for a subset of iOS users, cutting them off from two-factor codes for every service stored in it. Reinstalling and rebooting did not help. Google halted the rollout and put the fix in version 5.2.3. It says affected devices ran iOS 27, calls the group small without giving a number, and says codes are intact after updating.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Update the app on your phone before you need a code. Then check your own exposure: every TSD account that matters (Vercel, Supabase, GitHub, the domain registrar, Stripe when it is back) should have backup codes saved in the password manager or a second factor on a different device. One bad app update should not be able to lock you out of a client's hosting.</div>
+          <div class="refs"><a href="https://techcrunch.com/2026/12/01/google-fixes-authenticator-bug-that-locked-iphone-users-out-of-their-accounts/" target="_blank" rel="noopener">TechCrunch</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Government breach</span>
+            <span class="ver">Dec 1</span>
+            <h3>Canada may pull public web systems offline after intrusions it says used AI hacking tools</h3>
+          </div>
+          <div class="story-body"><p>Canada's government said it may take some public-facing web systems offline to patch exploited vulnerabilities after detecting hackers in several departments' networks. The CIO's office says the breaches were carried out with AI hacking tools and are under investigation. The foreign affairs minister said the latest breach was found Nov 25 and affected a system used to issue export permits. She did not name who was behind it. The government says it will notify people whose information was taken.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> The lesson for small sites is speed. When attackers use AI to find and chain known bugs, the gap between a patch being published and a site being hit gets shorter. That is the plain-English reason to give clients for a paid care plan with a patch-day promise, with the Dec 15 Next.js release as the first example.</div>
+          <div class="refs"><a href="https://techcrunch.com/2026/12/01/canada-may-take-some-public-services-offline-following-ai-powered-hacks-on-government-departments/" target="_blank" rel="noopener">TechCrunch</a></div>
+        </article>
+
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Quick hits</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag new qh-tag">Devices</span><span class="txt">Meta's Muse Charm went on sale at $299: a stopwatch-sized device you carry or wear and talk to. Bloomberg says stores could have it as early as Thursday. <a href="https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/" target="_blank" rel="noopener">TechCrunch</a></span></li>
+            <li><span class="tag new qh-tag">Funding</span><span class="txt">Eon raised $250 million at a $7 billion valuation; Khosla Ventures filed to raise more than $6 billion across three funds. <a href="https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/" target="_blank" rel="noopener">TechCrunch</a> <a href="https://techcrunch.com/2026/12/01/khosla-ventures-files-to-raise-more-than-6b-across-three-new-funds/" target="_blank" rel="noopener">TechCrunch</a></span></li>
+            <li><span class="tag improve qh-tag">Batteries</span><span class="txt">TechCrunch reports tariffs and taxes are pushing battery prices up, possibly briefly. Headline only; not read in full. <a href="https://techcrunch.com/2026/12/01/tariffs-and-taxes-push-battery-prices-up-but-maybe-not-for-long/" target="_blank" rel="noopener">TechCrunch</a></span></li>
+            <li><span class="tag improve qh-tag">Transport</span><span class="txt">Bird is pulling scooters from dozens of cities and Bolt is moving in. Headline only. <a href="https://techcrunch.com/2026/12/01/bolt-moves-in-as-bird-pulls-scooters-from-dozens-of-cities/" target="_blank" rel="noopener">TechCrunch</a></span></li>
+            <li><span class="tag fix qh-tag">Coverage gap</span><span class="txt">BleepingComputer refused the scout's request this morning, so this edition has no sweep of npm or WordPress security news. No new advisory for React, Tailwind or Supabase was found elsewhere.</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
