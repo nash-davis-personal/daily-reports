@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-03" />
+  <meta name="report:title" content="2.1.335 adds a harness audit for old agent code, puts a clock on computer use approvals, and fixes three ways to lose settings or commits" />
+  <meta name="report:summary" content="Claude Code 2.1.335 (December 3) adds /claude-api harness-audit, expires computer use approvals after 2 hours idle, lets cloud sessions load a repo's .claude/skills, adds an Interrupt hook event, and fixes bugs that could wipe ~/.claude.json, a non-UTF-8 CLAUDE.md, or work in a worktree." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.335 adds a harness audit for old agent code, puts a clock on computer use approvals, and fixes three ways to lose settings or commits — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Thursday, December 3, 2026</span>
+        <span>◆</span><span>1 release: 2.1.335</span>
+      </div>
+      <h1>2.1.335 adds a harness audit for old agent code, puts a clock on computer use approvals, and fixes three ways to lose settings or commits</h1>
+      <p class="standfirst">One release landed since yesterday's briefing: 2.1.335, dated December 3. The parts that touch TSD work are a new audit command for agent code, timed computer use approvals on macOS, cloud sessions that load a repo's own skills, a new hook event, and a group of data-loss fixes.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: after the December 2 briefing (which covered 2.1.334)</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">1</div><div class="lbl">Release in the window</div></div>
+      <div class="stat"><div class="num">76</div><div class="lbl">Bug fixes listed</div></div>
+      <div class="stat"><div class="num">7</div><div class="lbl">Improvements listed</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4><code>/claude-api harness-audit</code> finds agent code written for older models</h4><p>It checks loop limits, sub-agents, context management, injected reminders and session-start code, then proposes fixes as a diff.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Three data-loss bugs fixed</h4><p><code>~/.claude.json</code> reset to defaults on a drive error, <code>/import</code> destroying a non-UTF-8 CLAUDE.md, and worktree Remove deleting work it hadn't shown.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Computer use approvals on macOS now expire</h4><p>Two hours without computer use, 30 minutes for clipboard and system shortcuts, and always 24 hours after approval. Safety rules also tightened.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Cloud sessions load a repo's <code>.claude/skills</code></h4><p>Plugins and mods in that folder now load in the cloud. A hook that reaches outside its plugin folder with <code>../</code> fails there.</p></div>
+        <div class="signal"><div class="n">05</div><h4>New <code>Interrupt</code> hook event</h4><p>Fires when a turn is interrupted and says whether a person, another session or the system stopped it.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Agent and automation code</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.335 · Dec 3</span>
+            <h3>/claude-api harness-audit proposes fixes for agent harness code written for older models</h3>
+          </div>
+          <div class="story-body">
+            <p>The changelog lists what it looks for: loop limits, sub-agents, context management, injected reminders and session-start code. Output is a diff you can accept or reject.</p>
+            <p>Its sibling <code>/claude-api prompt-audit</code> was improved in the same release. It now flags broad ask-first rules, always-delegate instructions and "treat earlier answers as done" lines, and keeps stop-early guidance the model needs.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Run <code>harness-audit</code> on any client build that wraps the Claude API or Agent SDK with its own loop, and on Nash OS. Run <code>prompt-audit</code> over the scheduled-task prompts and the larger skills. Both return diffs, so the cost is reading time. A cleaned-up harness is also a sellable line item on an AI build that was shipped six months ago.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.335, Added and improvements</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Feature</span>
+            <span class="ver">2.1.335 · Dec 3</span>
+            <h3>An Interrupt hook event, and mods can register hooks from inside session.start</h3>
+          </div>
+          <div class="story-body">
+            <p>The <code>Interrupt</code> event fires when a turn is interrupted and reports who did it: a person, another session or the system. The <code>session.stop</code> mod event gains <code>source</code> and <code>via</code>, saying who sent the Stop and how it arrived. Mods can now call <code>on()</code> inside their <code>session.start</code> hook, so hooks can be registered based on a fetch or MCP call.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> The Nash OS run log currently learns about a run only when the task reaches its last step. An <code>Interrupt</code> hook that calls <code>report.mjs --fail</code> would record the runs that got cut off, with the cause. Small job, and it closes the gap where a killed scout looks the same as one that never fired.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.335, Added</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Feature</span>
+            <span class="ver">2.1.335 · Dec 3</span>
+            <h3>Cloud sessions load the plugins and mods in a repository's .claude/skills</h3>
+          </div>
+          <div class="story-body">
+            <p>The entry carries a caveat in the same line: a hook that reaches out of its plugin's folder with <code>../</code> fails in the cloud and can block shell commands. Two related changes sit beside it. Plugins fetched during a headless first start (<code>-p</code>, Agent SDK) may not load until a later start or an SDK reload. And <code>/schedule</code> now lists an organization's self-hosted environments.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> This removes one blocker from yesterday's idea of moving a scout to a cloud scheduled task: skills checked into the repo now travel with it. Before trying it, check that no hook in a repo-level plugin uses a <code>../</code> path. For local <code>-p</code> jobs that depend on a freshly installed plugin, run the job once by hand first so the plugin is already fetched.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.335, Added and Changed</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Data safety and computer use</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.335 · Dec 3</span>
+            <h3>Fixes for a wiped ~/.claude.json, a destroyed CLAUDE.md, and worktree Remove deleting unseen work</h3>
+          </div>
+          <div class="story-body">
+            <p>Three separate bugs with the same result. <code>~/.claude.json</code> was replaced with default settings at startup when the drive returned an I/O error or timed out. <code>/import</code> destroyed an existing <code>CLAUDE.md</code> that wasn't saved as UTF-8. Choosing Remove at the worktree exit question deleted files or commits made while the question was open, when it had shown none.</p>
+            <p>Also in this area: starting several worktree-isolated agents at once sometimes failed with "failed to read commondir", and in VS Code <code>~/.claude/settings.json</code> could be left empty when a save was interrupted in a folder that refuses renames.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Update both Macs today. <code>~/.claude.json</code> holds the MCP server list for this setup, and rebuilding that many connectors by hand is a lost morning. The config is not in either vault's git sync, so a dated copy of <code>~/.claude.json</code> and <code>~/.claude/settings.json</code> somewhere backed up is worth five minutes regardless of the fix.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.335, bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Changed</span>
+            <span class="ver">2.1.335 · Dec 3</span>
+            <h3>Computer use on macOS: approvals expire and more actions are refused</h3>
+          </div>
+          <div class="story-body">
+            <p>Approvals now end after 2 hours without computer use (30 minutes for the clipboard and system shortcuts) and always 24 hours after you approve. Computer use was updated to newer safety rules, "so more actions are refused and more apps have less access." Turning it on in <code>/mcp</code> now asks first in a dialog; people who already have it on aren't asked.</p>
+            <p>Two fixes ship with it: "Try again" being refused after granting Accessibility until a restart, and the terminal being left behind the app Claude was using after a turn.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Any unattended job that drives a desktop app will stop at an approval prompt once the grant ages out, and nobody is there to click it. Keep scheduled work on CLI, MCP and browser tools, and treat computer use as something done with Nash at the keyboard. If a step that worked last week is refused after updating, the new safety rules are the first suspect.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.335, Changed and bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag new qh-tag">New</span><span class="txt"><code>claude mcp add --web</code> adds a remote MCP server as a claude.ai connector from the terminal, on paid plans. One step to make a server available in every surface. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">Click to view: in fullscreen outside VS Code, in a git repo and a window 110 columns or wider, clicking a file path in a reply opens the file beside the chat at the named line. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">Tab completion for <code>/model</code>, <code>/effort</code>, <code>/mcp</code>, <code>/advisor</code>, <code>/tui</code> and <code>/color</code> arguments. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">The "Autocompact is thrashing" error now names instruction files such as CLAUDE.md when they take up more context than anything else. If it ever names the global CLAUDE.md, trim it. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag improve qh-tag">Changed</span><span class="txt"><code>/mcp enable</code> and <code>/mcp disable</code> with no server name now open the MCP screen; type <code>all</code> to change every server. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">A reply stopped at a permission prompt ran again after a cloud, self-hosted runner or Remote Control session restarted. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">MCP servers with five-minute OAuth access tokens got a token refresh before every request. Short-lived tokens are now used for half their lifetime. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">The result of a running command went missing from the transcript when <code>claude -p</code> was stopped with SIGTERM. Relevant to scheduled jobs under an OS timeout. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>/code-review</code> with no target printed "REVIEW.md wasn't followed" in repos where only untouched folders have a REVIEW.md. Follow-up to the folder-level REVIEW.md from 2.1.334. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">A Haiku, Sonnet or Opus subagent model set in a project's settings did not apply in Claude Desktop's Code tab. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Sessions whose host app is disconnected: Claude is now told the app's tools can't run, so it moves on instead of retrying each one. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">"nice(5) failed: operation not permitted" printed for each background job of a zsh command in the macOS sandbox. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Pull requests opened or merged with <code>gh api</code> were not recognized as such in the transcript. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag improve qh-tag">VS Code</span><span class="txt">Another long list for the extension: plan mode survives a reload, "Edit automatically" is renamed "Accept edits", plus about two dozen fixes. Skip unless you work in the VS Code panel. <span class="ver">2.1.335</span></span></li>
+            <li><span class="tag improve qh-tag">Skip</span><span class="txt">Bitbucket SSH host handling, self-hosted runner flags, Bedrock region routing, Enterprise Admin Console MCP policy and Windows Git Bash changes. None of it touches a solo macOS setup on GitHub. <span class="ver">2.1.335</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

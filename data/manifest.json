@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-03.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-03",
+    "title": "2.1.335 adds a harness audit for old agent code, puts a clock on computer use approvals, and fixes three ways to lose settings or commits",
+    "summary": "Claude Code 2.1.335 (December 3) adds /claude-api harness-audit, expires computer use approvals after 2 hours idle, lets cloud sessions load a repo's .claude/skills, adds an Interrupt hook event, and fixes bugs that could wipe ~/.claude.json, a non-UTF-8 CLAUDE.md, or work in a worktree.",
+    "highlights": 5,
+    "path": "reports/claude-changelog/2026-12-03.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",
