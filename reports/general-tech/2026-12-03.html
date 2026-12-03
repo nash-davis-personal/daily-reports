@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-03" />
+  <meta name="report:title" content="Next.js 16.5 is out and the Dec 15 security fixes land on it; a credential-theft campaign hit 19,000 Next.js hosts" />
+  <meta name="report:summary" content="Next.js 16.5 shipped Dec 2 with builds about twice as fast, the Dec 15 security release will land on that line, and a report details 50,000 credentials stolen from unpatched Next.js hosts through last year's React flaw." />
+  <meta name="report:highlights" content="6" />
+
+  <title>Next.js 16.5 is out and the Dec 15 security fixes land on it; a credential-theft campaign hit 19,000 Next.js hosts — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://nextjs.org/blog/next-16-5" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Thursday, December 3, 2026</span>
+        <span>◆</span><span>Your stack, security, chips, platforms</span>
+      </div>
+      <h1>Next.js 16.5 is out and the Dec 15 security fixes land on it; a credential-theft campaign hit 19,000 Next.js hosts</h1>
+      <p class="standfirst">No new advisory was published for Next.js, React, Tailwind or Supabase in the last day. The work is still clear: 16.5 shipped Wednesday, the eight high-severity fixes due Dec 15 will arrive on that line, and a report this week shows what happens to Next.js sites that skip a patch.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers Dec 2 through the morning of Dec 3</span>
+        <span>◆</span><a href="https://nextjs.org/blog/next-16-5" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">2.0x</div><div class="lbl">Faster full cold production builds in Next.js 16.5, on Vercel's own dashboard app</div></div>
+      <div class="stat"><div class="num">12 days</div><div class="lbl">Until the Dec 15 Next.js security release</div></div>
+      <div class="stat"><div class="num">50,000+</div><div class="lbl">Credentials stolen from unpatched Next.js hosts in November, per CloudSEK</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Upgrade to 16.5 now</h4><p>Released Dec 2. The Dec 15 security fixes ship on 16.5.x, so get there before patch day.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Unpatched Next.js got robbed</h4><p>19,000 hosts, 50,000 credentials, through a React flaw patched a year ago.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Encryption migration</h4><p>NSA urges a faster move to post-quantum standards. For TSD it arrives through hosting providers.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Free models on AI Gateway</h4><p>Vercel added a free voice model and transcriber through Dec 31, plus model calls through its MCP.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Nvidia in public today</h4><p>Huang testifies to Senate Banking at 10 a.m. ET after two days of closed-door sessions.</p></div>
+        <div class="signal"><div class="n">06</div><h4>Chrome 158</h4><p>229 vulnerabilities patched, 14 critical. Update every browser you test in.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Your stack</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Next.js</span>
+            <span class="ver">v16.5.0 · Dec 2</span>
+            <h3>Next.js 16.5 ships: builds about twice as fast, cache reuse across deployments, a scheduled upgrade workflow</h3>
+          </div>
+          <div class="story-body">
+            <p>Version 16.5.0 was tagged Wednesday at 4:19 p.m. and is marked Latest on GitHub. On Vercel's own dashboard app, cold Turbopack compiles went from 183 seconds to 44, peak memory fell 38 percent, and a full cold production build went from 325 seconds to 159. Functions marked <code>'use cache: remote'</code> can now reuse cache entries from a previous deployment when their code and dependencies are unchanged. <code>next build --analyze</code> produces a bundle report during the build, and <code>&lt;Link prefetch="navigation"&gt;</code> prefetches content that would otherwise wait.</p>
+            <p>Two details matter for a one-person shop. <code>next upgrade --ci</code> sets up a scheduled GitHub Actions workflow that opens an upgrade pull request for you. And the post lists no breaking changes. The behavior changes to watch are Turbopack's disk-cache garbage collector, now on by default with a switch to turn it off, and the cross-deployment cache reuse. Experimental Go route handlers and a safe-mode image optimizer are also in.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Patch instruction: move every client site on 16.x to 16.5.0 this week with <code>npm install next@latest</code>, deploy to a preview, click through forms and booking, then promote. The Dec 15 security release lands on 16.5.x, so a site already on 16.5 takes that patch as a one-line bump on the day. Then run <code>next upgrade --ci</code> in each repo so the next upgrade arrives as a pull request. Anything still on 15 needs its move to 16 scheduled before support ends Jan 31.</div>
+          <div class="refs"><a href="https://nextjs.org/blog/next-16-5" target="_blank" rel="noopener">Next.js 16.5 post</a> <a href="https://github.com/vercel/next.js/releases/tag/v16.5.0" target="_blank" rel="noopener">GitHub release</a> <a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Dec 15 security release notice</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Security</span>
+            <span class="ver">Reported Dec 1</span>
+            <h3>"React2Keys": 50,000 credentials stolen from more than 19,000 Next.js hosts</h3>
+          </div>
+          <div class="story-body">
+            <p>Security firm CloudSEK reports a campaign that used React2Shell, the unauthenticated remote-code-execution flaw in React tracked as CVE-2025-55182 and rated 10 out of 10, against Next.js hosts that never took the fix. Mass exploitation ran Nov 9 to 18. More than 50,000 credentials came out of over 19,000 hosts, and about 400 organizations had CI/CD, cloud or AI infrastructure compromised. The haul included cloud tokens, SSH keys, database credentials, Firebase keys and AI provider keys. Yesterday's edition missed this because the scout's security sweep was blocked.</p>
+            <p>The flaw was disclosed and patched in December 2025. SecurityWeek's article does not list version numbers, so check the original React and Next.js advisories for the exact patched releases. Separately, CISA's Nov 30 alert says attackers are now running agentic frameworks against government and critical-infrastructure targets, and its guidance is the standard list: reduce internet exposure, patch promptly, phishing-resistant MFA, least privilege.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Patch instruction: list every Next.js deployment you have ever shipped, including demo sites, old previews and anything a client's nephew still hosts, and confirm each is on a release from 2026. Any site that sat on a pre-fix version while public should have its environment variables rotated: Supabase service keys, Anthropic keys, Vapi keys, Stripe keys. There is no new advisory on React, Tailwind or Supabase today.</div>
+          <div class="refs"><a href="https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/" target="_blank" rel="noopener">SecurityWeek</a> <a href="https://www.securityweek.com/federal-agencies-targeted-in-ai-assisted-attacks-as-cisa-fbi-release-guidance/" target="_blank" rel="noopener">SecurityWeek on the CISA alert</a> <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">Next.js advisories</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Vercel</span>
+            <span class="ver">Dec 2</span>
+            <h3>Vercel: AI Gateway models callable through its MCP, and two audio models free through Dec 31</h3>
+          </div>
+          <div class="story-body">
+            <p>Four changelog entries on Wednesday, all on AI Gateway. The Vercel MCP can now run AI Gateway models from any agent harness. Fish Audio's S3 Pro voice model and Transcribe 2 Pro are free on the gateway through Dec 31. Recursive's Flint v1.1 is listed as free. SubQ Savant 1.4 was added with automatic fallbacks. Supabase posted nothing on Dec 2 or 3. Its last entry is the Dec 1 Kotlin SDK package move covered yesterday.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> A free month of a voice model and a transcriber is a free bake-off. Run ten real Front Desk call recordings through Transcribe 2 Pro and compare the transcripts with what you pay for now. Try S3 Pro on one TSD Daily script. If either wins, you have a cheaper line item in January. If not, you spent an hour.</div>
+          <div class="refs"><a href="https://vercel.com/changelog/fish-audio-s3-pro-and-transcribe-2-pro-now-available-on-ai-gateway-for-free" target="_blank" rel="noopener">Fish Audio on AI Gateway</a> <a href="https://vercel.com/changelog/vercel-mcp-can-now-run-ai-gateway-models" target="_blank" rel="noopener">MCP runs gateway models</a> <a href="https://vercel.com/changelog/flint-v1-1-now-available-on-ai-gateway-for-free" target="_blank" rel="noopener">Flint v1.1</a> <a href="https://vercel.com/changelog/subq-savant-1-4-now-available-on-ai-gateway" target="_blank" rel="noopener">SubQ Savant 1.4</a></div>
+        </article>
+
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Security and infrastructure</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Encryption</span>
+            <span class="ver">Dec 2 to 3</span>
+            <h3>The NSA urges a faster move to post-quantum encryption, and eight tech companies back it</h3>
+          </div>
+          <div class="story-body">
+            <p>The NSA, CISA and the Office of the National Cyber Director said Wednesday that discoveries disclosed by AI labs are a "significant threat to cryptographic systems," while stating there is no immediate or widespread threat. Businesses were told to modernize quickly. On Thursday Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly urged moving to NIST's post-quantum standards as soon as possible. Cloudflare, CrowdStrike, Palo Alto Networks, IBM and IonQ rose 6 to 10 percent before the market opened. The AI side of the story is in today's <a href="../general-ai/2026-12-03.html">General AI brief</a>.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> The reports give no specific guidance for websites, so this is inference: the encryption on a TSD site is the TLS your host provides, and Vercel, Supabase and Cloudflare will change it underneath you. Your part is keeping Node and dependencies current and avoiding hand-rolled crypto. Watch the Vercel and Supabase changelogs for a post-quantum notice and relay it to clients in one plain paragraph when it comes.</div>
+          <div class="refs"><a href="https://www.cnbc.com/2026/12/02/nsa-post-quantum-cryptography-ai-risk.html" target="_blank" rel="noopener">CNBC, Dec 2</a> <a href="https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html" target="_blank" rel="noopener">CNBC, Dec 3</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Browser</span>
+            <span class="ver">Dec 2</span>
+            <h3>Chrome 158 patches 229 vulnerabilities, 14 of them critical</h3>
+          </div>
+          <div class="story-body">
+            <p>SecurityWeek reports the Chrome 158 update fixes 229 security bugs. Use-after-free memory errors were the most common type at 101, including 14 rated critical. Android's December security update also went out, and Telegram and WhatsApp are urging people on older iPhones to update immediately.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Relaunch Chrome on every machine you build and test on, including the desk Mac and anything the browser tools drive. A browser that holds logged-in Vercel, Supabase and client sessions is the most valuable target you own.</div>
+          <div class="refs"><a href="https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/" target="_blank" rel="noopener">SecurityWeek on Chrome</a> <a href="https://www.securityweek.com/androids-december-2026-updates-patch-vulnerabilities-improve-protections/" target="_blank" rel="noopener">Android December update</a> <a href="https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/" target="_blank" rel="noopener">Older iPhones</a></div>
+        </article>
+
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Chips</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Nvidia</span>
+            <span class="ver">Dec 2 to 3</span>
+            <h3>Nvidia's Huang testifies in public today; lawmakers say he acknowledged chips were diverted to China</h3>
+          </div>
+          <div class="story-body">
+            <p>After more than 11 hours of closed-door House questioning on Tuesday, Rep. Gregory Meeks said Jensen Huang now agrees some Nvidia chips were diverted to China. Huang's written statement says it is his belief that Nvidia has not sold restricted chips to any customer it believed was diverting them. General counsel Tim Teter testified Wednesday. A CNBC headline the same day reports the attorney general saying Nvidia is not under investigation for illegal chip sales. The public Senate Banking Committee hearing on export controls is at 10 a.m. ET today. Nvidia shares fell about 3 percent Wednesday.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> No direct effect. The reason to follow it is price: every model you resell runs on these chips, and any new export rule or supply disruption shows up later in API pricing and rate limits. Nothing to change this week.</div>
+          <div class="refs"><a href="https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html" target="_blank" rel="noopener">CNBC, Dec 2</a> <a href="https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html" target="_blank" rel="noopener">CNBC live updates, Dec 3</a> <a href="https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-tim-teter-congress.html" target="_blank" rel="noopener">CNBC on the attorney general</a></div>
+        </article>
+
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Quick hits</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag breaking qh-tag">Breaches</span><span class="txt">Osaic Wealth says hackers reached names, Social Security numbers and account numbers of 3.3 million people. Proliance Surgeons (1.69 million) and Omni Insurance (1.49 million) also disclosed. <a href="https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/" target="_blank" rel="noopener">SecurityWeek</a> <a href="https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/" target="_blank" rel="noopener">SecurityWeek</a></span></li>
+            <li><span class="tag breaking qh-tag">Canada</span><span class="txt">Follow-up: Canada confirmed data was taken in the government intrusions, about 125,000 documents. <a href="https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/" target="_blank" rel="noopener">SecurityWeek</a></span></li>
+            <li><span class="tag new qh-tag">Funding</span><span class="txt">Aikido Security raised $370 million at a $4 billion valuation. Mint Security left stealth with $35 million. Rival Security launched with $10 million and pay-for-results pricing. <a href="https://www.securityweek.com/aikido-securitys-valuation-climbs-to-4b-with-370m-funding-round/" target="_blank" rel="noopener">Aikido</a> <a href="https://www.securityweek.com/rival-security-launches-with-10-million-and-a-pay-for-results-pricing-model/" target="_blank" rel="noopener">Rival</a></span></li>
+            <li><span class="tag improve qh-tag">Transport</span><span class="txt">Follow-up: Bolt will acquire Bird and Spin assets in North America. Waymo opened teen accounts in six more cities, and Motional went driverless in Las Vegas. Headlines only. <a href="https://techcrunch.com/2026/12/02/uber-rival-bolt-to-acquire-bird-and-spin-assets-in-north-america-expansion/" target="_blank" rel="noopener">Bolt</a> <a href="https://techcrunch.com/2026/12/02/waymo-is-opening-its-robotaxi-services-to-teens-in-six-more-cities/" target="_blank" rel="noopener">Waymo</a></span></li>
+            <li><span class="tag fix qh-tag">Layoffs</span><span class="txt">Flock is laying off 28 percent of its staff. Headline only. <a href="https://techcrunch.com/2026/12/02/flock-to-lay-off-28-percent-of-its-staff/" target="_blank" rel="noopener">TechCrunch</a></span></li>
+            <li><span class="tag improve qh-tag">Apple</span><span class="txt">The iPhone Duo rollout is running into a screen shortage at retail stores. Headline only. <a href="https://techcrunch.com/2026/12/02/apples-rocky-iphone-duo-rollout-continues-with-screen-shortage-at-retail-stores/" target="_blank" rel="noopener">TechCrunch</a></span></li>
+            <li><span class="tag new qh-tag">Energy</span><span class="txt">A geothermal startup says lasers could cut drilling costs 95 percent. Headline only, a claim to check. <a href="https://techcrunch.com/2026/12/03/this-geothermal-startup-is-betting-lasers-can-slash-drilling-costs-95/" target="_blank" rel="noopener">TechCrunch</a></span></li>
+            <li><span class="tag fix qh-tag">Hardware</span><span class="txt">HPE patched critical flaws in its Central on-premises platform, including hardcoded credentials reachable over SSH. Not your stack. <a href="https://www.securityweek.com/hpe-patches-critical-flaws-in-central-on-premises-platform/" target="_blank" rel="noopener">SecurityWeek</a></span></li>
+            <li><span class="tag improve qh-tag">Coverage note</span><span class="txt">Reports of a Foxconn breach and an Amazon "Trainium3SR" inference chip appeared in aggregators but the scout could not find either in a primary source, so both are left out.</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-03",
+    "title": "The Dow rises a seventh day as tech slips; private hiring comes in at 76,000 and federal agencies urge an encryption upgrade",
+    "summary": "The Dow gained for a seventh session while the S&P 500 was flat, ADP counted 76,000 new private jobs ahead of Friday's report, the NSA urged businesses to modernize encryption, and Ford recalled more than 704,000 US vehicles.",
+    "highlights": 6,
+    "path": "reports/america/2026-12-03.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-03",
+    "title": "The NSA says AI labs' math findings threaten encryption; OpenAI's Dots agent reaches every $20 subscriber",
+    "summary": "Three federal agencies confirmed that AI labs found a significant threat to cryptographic systems, OpenAI opened its Dots agent to ChatGPT Plus, Claude went on-premises through AWS, and Perplexity published how it stopped an autonomous AI attacker.",
+    "highlights": 6,
+    "path": "reports/general-ai/2026-12-03.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-03",
+    "title": "Every $20 ChatGPT subscriber now has an agent that books and pays; sell the fix for businesses it cannot use",
+    "summary": "Six moves ranked by fit: an agent-booking scorecard built on OpenAI's Dots rollout, an AI leasing desk for Charlotte's 23,000-unit apartment pipeline, a key-rotation job, a cheaper care plan, a free voice bake-off and a plain client note on the encryption notice.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-03.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-03",
+    "title": "Next.js 16.5 is out and the Dec 15 security fixes land on it; a credential-theft campaign hit 19,000 Next.js hosts",
+    "summary": "Next.js 16.5 shipped Dec 2 with builds about twice as fast, the Dec 15 security release will land on that line, and a report details 50,000 credentials stolen from unpatched Next.js hosts through last year's React flaw.",
+    "highlights": 6,
+    "path": "reports/general-tech/2026-12-03.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-02",
     "title": "Warren Buffett dies at 96; the 10-year yield tops 5% as stocks rise and a storm floods Southern California",
     "summary": "Berkshire Hathaway announced Warren Buffett's death at 96; stocks rose while the 10-year Treasury yield moved above 5%; factory and job-openings data came in strong ahead of a Dec 9 Fed decision; Cyber Monday set a $15.6 billion record; an atmospheric river flooded Southern California; an engineering firm plans 262 Charlotte jobs.",
