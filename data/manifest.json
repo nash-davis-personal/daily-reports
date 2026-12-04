@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-04",
+    "title": "Jobs report day: the last data before a near-certain Fed hike",
+    "summary": "The November jobs report lands at 8:30 ET with about 90,000 jobs expected; claims fell to a 2026 low of 181,000, markets price a Dec 9 rate hike at about 97 percent, and the federal hemp-THC ban is set for Dec 11.",
+    "highlights": 5,
+    "path": "reports/america/2026-12-04.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-04",
+    "title": "Cognition hits $78 billion as coding agents turn into security workers",
+    "summary": "Cognition raised more than $3 billion at a $78 billion valuation on Devin's security work, Anthropic is expected to join the Nasdaq-100, and Black Friday showed AI agents still close under 1% of purchases while AI referrals convert well.",
+    "highlights": 4,
+    "path": "reports/general-ai/2026-12-04.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-04",
+    "title": "Sell Patch Day: a fixed-price Next.js upgrade before December 15",
+    "summary": "Six moves ranked by fit, led by a fixed-price Next.js 16.5 upgrade-and-patch package with a hard Dec 15 deadline, then an AI-visibility tune-up for retail clients, a bilingual Front Desk line, and a rate-hike cost-cutting pitch.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-04.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-04",
+    "title": "Eleven days to the Next.js security release: get every site on 16.5 now",
+    "summary": "Next.js ships eight high-severity fixes on Dec 15 on the 16.5.x line only, cybersecurity stocks jumped on the encryption warning, chips led the Nasdaq after Huang's testimony, and Amazon bought 120 more Blue Origin launches.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-04.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-03",
     "title": "The Dow rises a seventh day as tech slips; private hiring comes in at 76,000 and federal agencies urge an encryption upgrade",
     "summary": "The Dow gained for a seventh session while the S&P 500 was flat, ADP counted 76,000 new private jobs ahead of Friday's report, the NSA urged businesses to modernize encryption, and Ford recalled more than 704,000 US vehicles.",
