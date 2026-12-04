@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-04.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-04",
+    "title": "2.1.336 stops background sessions from redoing finished work, unsticks worktrees on slow git, and tightens plugin checks",
+    "summary": "Claude Code 2.1.336 (December 3) fixes background sessions repeating stopped or finished turns after a restart, removes worktree and subagent stalls when git is slow, adds a plugin validate check and mod process API, speeds up folder-scoped Glob, and lets Remote Control answer a teammate's permission prompt.",
+    "highlights": 5,
+    "path": "reports/claude-changelog/2026-12-04.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-04" />
+  <meta name="report:title" content="2.1.336 stops background sessions from redoing finished work, unsticks worktrees on slow git, and tightens plugin checks" />
+  <meta name="report:summary" content="Claude Code 2.1.336 (December 3) fixes background sessions repeating stopped or finished turns after a restart, removes worktree and subagent stalls when git is slow, adds a plugin validate check and mod process API, speeds up folder-scoped Glob, and lets Remote Control answer a teammate's permission prompt." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.336 stops background sessions from redoing finished work, unsticks worktrees on slow git, and tightens plugin checks — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Friday, December 4, 2026</span>
+        <span>◆</span><span>1 release: 2.1.336</span>
+      </div>
+      <h1>2.1.336 stops background sessions from redoing finished work, unsticks worktrees on slow git, and tightens plugin checks</h1>
+      <p class="standfirst">One release landed since yesterday's briefing: 2.1.336, the second release dated December 3. Most of its length is VS Code and Enterprise Admin Console work; the parts that matter here are reliability fixes for unattended and worktree sessions, plugin and mod tooling, two speed changes, and a Remote Control addition.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: after the December 3 briefing (which covered 2.1.335)</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">1</div><div class="lbl">Release in the window</div></div>
+      <div class="stat"><div class="num">114</div><div class="lbl">Bug fixes listed</div></div>
+      <div class="stat"><div class="num">30</div><div class="lbl">Improvements listed</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Background sessions stop repeating work after a restart</h4><p>A turn stopped with Esc, a prompt taken back, or a turn that ended on purpose no longer runs again. Two new env vars for unattended runs ship alongside.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Slow git no longer stalls worktrees and subagents</h4><p>Exiting a worktree session could hang up to 10 minutes; subagents and <code>/clear</code> waited 30 seconds before their first request.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Plugin and mod tooling</h4><p><code>claude plugin validate</code> warns on files in <code>bin/</code>, plugin hooks stop disappearing after <code>/reload-plugins</code>, and mods get <code>$.process.open</code>.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Faster folder-scoped Glob, faster WebFetch failure</h4><p>A pattern like <code>src/**/*.ts</code> now searches only that folder. WebFetch gives up after 30 seconds of silence.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Remote Control answers a teammate's permission prompt</h4><p>An in-process agent teammate's prompt can now be answered from Remote Control, and a re-attached file stops overwriting Claude's edited copy.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Unattended runs and worktrees</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.336 · Dec 3</span>
+            <h3>Background sessions no longer replay stopped or finished turns after a restart</h3>
+          </div>
+          <div class="story-body">
+            <p>The fix covers three cases: a turn stopped with Esc, a prompt taken back with Esc, and a turn that ended on purpose, with "a <code>/goal</code> at its Stop-hook limit" given as the example. Related fixes in the same release: a message stopped right after sending was sometimes lost from cloud and SDK sessions, a resumed conversation could be missing its last messages after a crash or kill, and a finished tool call could run again when its permission answer was repeated in a transcript over 5 MB.</p>
+            <p>Two new environment variables are aimed at the same kind of run. <code>CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS</code> lets unattended retry mode end a subagent's wait at some usage limits instead of sleeping until reset. <code>BASH_DEFAULT_BACKGROUND_TIMEOUT_MS</code> lengthens the default time limit for background shell commands in Agent SDK and cloud sessions without touching foreground timeouts.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> The scouts and Nash OS jobs are exactly this kind of session, and a replayed turn on a job that pushes to git means a duplicate commit or a second push attempt. Update both Macs. If a scout moves to a cloud scheduled task, set <code>BASH_DEFAULT_BACKGROUND_TIMEOUT_MS</code> high enough for a full <code>next build</code> on the largest client repo before trusting it unattended.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.336, Added and bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.336 · Dec 3</span>
+            <h3>Worktree exit, subagent start and worktree removal stop hanging on slow git</h3>
+          </div>
+          <div class="story-body">
+            <p>Exiting a worktree session could sit on a blank prompt for up to 10 minutes when git was slow or stuck. Subagents and <code>/clear</code> each waited 30 seconds before their first request in folders where <code>git status</code> is very slow. Claude Code also froze while removing a large worktree on Windows, or one with a very large folder on macOS. In VS Code, permission prompts now warn before a worktree removal discards work.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> A Next.js repo with a fat <code>node_modules</code> or <code>.next</code> folder in each worktree is the macOS case described. If parallel worktree agents on Bisque or Sonderwerks felt slow to start, this is the likely cause and the update is the fix. Keep build output out of git's view (<code>.gitignore</code> covers <code>.next</code> and <code>node_modules</code>) so <code>git status</code> stays fast regardless.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.336, bug fixes and improvements</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Plugins, mods and speed</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Feature</span>
+            <span class="ver">2.1.336 · Dec 3</span>
+            <h3>Plugin validation catches files claude.ai will refuse, and plugin hooks survive a reload</h3>
+          </div>
+          <div class="story-body">
+            <p><code>claude plugin validate</code> now warns about a plugin with files in its <code>bin/</code> folder, which claude.ai refuses, and <code>--strict</code> fails on it. Fixes: a plugin's hooks were sometimes dropped after <code>/reload-plugins</code>; <code>claude plugin update</code> failed for GitHub plugins without SSH set up and now falls back to HTTPS; <code>claude plugin update</code> claimed a plugin was current when its marketplace couldn't be refreshed; and <code>/plugin</code> showed no error when a plugin's MCP servers file couldn't load, for example one saved with a byte-order mark.</p>
+            <p>For mods, <code>$.process.open</code> holds a long-lived child process, and <code>view.isScrolledBack</code> says when the fullscreen transcript is scrolled away from the bottom.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Run <code>claude plugin validate --strict</code> over every plugin in the personal marketplace before the next publish. If a hook ever "just stopped firing" after a reload, that was likely this bug. <code>$.process.open</code> is the piece a mod needs to keep a local server or watcher alive, which is worth a look for the narrator and Nash OS mods.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.336, Added and bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Improved</span>
+            <span class="ver">2.1.336 · Dec 3</span>
+            <h3>Glob searches only the named folder; WebFetch times out after 30 silent seconds</h3>
+          </div>
+          <div class="story-body">
+            <p>Glob in large repositories is faster when the pattern names a folder: <code>src/**/*.ts</code> now searches only <code>src</code>. WebFetch gives up after 30 seconds with no data from a site, down from a minute or more; <code>CLAUDE_CODE_WEBFETCH_SILENCE_MS</code> changes the limit and 0 turns it off. Separately, tools from HTTP MCP servers whose change-notification stream is never acknowledged no longer take up to 25 seconds to appear.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Write Glob patterns in skills and CLAUDE.md files with the folder first (<code>app/**/*.tsx</code>, <code>supabase/migrations/*.sql</code>) to get the speedup on client repos. The scouts fetch slow, heavy pages; if a source starts failing at 30 seconds, raise the silence limit in that task's environment before blaming the site.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.336, improvements and bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Remote Control</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.336 · Dec 3</span>
+            <h3>Answer an agent teammate's permission prompt from Remote Control</h3>
+          </div>
+          <div class="story-body">
+            <p>An in-process agent teammate's permission prompt can now be answered from Remote Control. Fixes in the same area: a prompt from a teammate stayed open after the teammate was stopped; a file attached again in Remote Control or a cloud session overwrote a copy Claude had edited; <code>SessionStart</code> hook titles didn't show on claude.ai and mobile for new <code>claude remote-control</code> sessions; and messages and tool results went missing on claude.ai and mobile when an upload was rejected, which are now re-sent in smaller parts.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Agent-team runs started at the desk no longer stall on a teammate's prompt while Nash is out; approve it from the phone. Be careful re-attaching a client file from the phone mid-session: the overwrite is fixed, but the safe habit is to let Claude work on its copy and send changes as a note.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.336, Added and bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag improve qh-tag">Changed</span><span class="txt">The bundled dataviz skill now marks charts drawn from made-up values as simulated on the chart itself. Good default for client mockups and pitch decks; don't strip the label before a client sees it. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag breaking qh-tag">Changed</span><span class="txt">Computer use on macOS moved to newer safety rules again: more clicks are refused and some apps are view only. Second tightening in two releases. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag improve qh-tag">Changed</span><span class="txt">Auto mode reviews more Bash and PowerShell commands. Expect a few more pauses in auto mode. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Claude stopped asking to approve commands like <code>npm install</code> that could not work because managed settings give the sandbox no network access. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">A line now says when automatic compaction gives up. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">Search in <code>/help</code> command lists; clickable file names and labelled links in Claude Code Desktop's terminal on macOS and Linux. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">The Artifact tool's list shows when each artifact was last opened, so Claude can find what you opened recently. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag improve qh-tag">Changed</span><span class="txt"><code>/model</code> leaves out retired models, except the one in use. Answering No at the startup <code>--add-dir</code> trust prompt now usually starts without that directory instead of exiting. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">A forked subagent couldn't read web pages after loading the <code>claude-api</code> skill. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Skills with <code>disable-model-invocation: true</code> were refused when asked for in a message sent while Claude was working. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">One-shot <code>claude -p</code> runs started inside a Desktop, cloud or Remote Control session waited on a background status request before finishing. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">One cause of background sessions on macOS losing folder access after updates. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">Lower memory use in resumed sessions, sessions with many MCP servers or Remote Control on, long <code>claude -p</code> and Agent SDK runs, and compacted conversations. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag improve qh-tag">VS Code</span><span class="txt">About 20 Changed lines, roughly 25 improvements and a long fix list for the extension's new look. Skip unless you work in the VS Code panel. <span class="ver">2.1.336</span></span></li>
+            <li><span class="tag improve qh-tag">Skip</span><span class="txt">Enterprise Admin Console hooks, status line and base URLs, Bedrock proxy sign-in and GovCloud FIPS endpoints, and Windows Bash changes. None of it touches a solo macOS setup. <span class="ver">2.1.336</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
