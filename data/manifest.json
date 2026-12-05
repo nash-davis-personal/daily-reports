@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-05",
+    "title": "The economy lost 6,000 jobs in November, and markets still expect a rate hike on Wednesday",
+    "summary": "November payrolls fell 6,000 as unemployment dipped to 4.0%, a Dec 9 hike stays priced above 90%, stocks fell on a chip selloff, Congress passed a permitting law that bills data centers for their grid costs, and storms soak the South.",
+    "highlights": 6,
+    "path": "reports/america/2026-12-05.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-05",
+    "title": "OpenAI is reportedly 20% behind its revenue target, and the AI trade cracked",
+    "summary": "OpenAI's run rate reportedly stalled near $50B, Brussels readies AI Act cases against OpenAI and Anthropic, six labs must hire safety auditors by Dec 31, Qwen 4 ships open, and DoorDash blames an AI-tool breach.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-05.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-05",
+    "title": "Add an AI-attack shield to every care plan this week",
+    "summary": "Six moves ranked by fit, led by a fixed-price hardening add-on sold against the DoorDash AI-tool breach and the Dec 15 Next.js patch, then a no-hire Front Desk pitch for a frozen job market, a private Qwen 4 Concierge, a two-provider fallback, a core-update ranking report, and a builder take on the AI-bubble headlines.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-05.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-05",
+    "title": "Nvidia files late and admits control weaknesses as chip stocks fall 6%",
+    "summary": "Nvidia delays its 10-Q and discloses material control weaknesses, chips post their worst day of the fall, the Dec 15 Next.js patch window stands, and Supabase sets Launch Week 16 news for Dec 11.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-05.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-04",
     "title": "Jobs report day: the last data before a near-certain Fed hike",
     "summary": "The November jobs report lands at 8:30 ET with about 90,000 jobs expected; claims fell to a 2026 low of 181,000, markets price a Dec 9 rate hike at about 97 percent, and the federal hemp-THC ban is set for Dec 11.",
