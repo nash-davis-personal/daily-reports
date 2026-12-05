@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-05.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-05",
+    "title": "2.1.337 makes headless runs fail loudly, lets skills run in the background, and fixes code review in Next.js bracket folders",
+    "summary": "Claude Code 2.1.337 (December 4) makes claude -p and SDK runs exit 1 when auto mode could not check an action, adds Run in background for skills, installs plugins straight from a git address, and fixes /code-review skipping REVIEW.md rules in folders with brackets or parentheses.",
+    "highlights": 5,
+    "path": "reports/claude-changelog/2026-12-05.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",

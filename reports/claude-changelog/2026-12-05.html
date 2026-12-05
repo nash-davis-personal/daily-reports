@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-05" />
+  <meta name="report:title" content="2.1.337 makes headless runs fail loudly, lets skills run in the background, and fixes code review in Next.js bracket folders" />
+  <meta name="report:summary" content="Claude Code 2.1.337 (December 4) makes claude -p and SDK runs exit 1 when auto mode could not check an action, adds Run in background for skills, installs plugins straight from a git address, and fixes /code-review skipping REVIEW.md rules in folders with brackets or parentheses." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.337 makes headless runs fail loudly, lets skills run in the background, and fixes code review in Next.js bracket folders — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Saturday, December 5, 2026</span>
+        <span>◆</span><span>1 release: 2.1.337</span>
+      </div>
+      <h1>2.1.337 makes headless runs fail loudly, lets skills run in the background, and fixes code review in Next.js bracket folders</h1>
+      <p class="standfirst">One release shipped since yesterday's briefing: 2.1.337, dated December 4. The one change to act on today is a new failure exit for <code>claude -p</code> and SDK runs under auto mode; the rest is skill and plugin workflow, a review fix that hits App Router repos directly, and another round of unattended-session fixes.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: after the December 4 briefing (which covered 2.1.336)</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">1</div><div class="lbl">Release in the window</div></div>
+      <div class="stat"><div class="num">85</div><div class="lbl">Bug fixes listed</div></div>
+      <div class="stat"><div class="num">12</div><div class="lbl">Improvements listed</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Headless runs now exit 1 when auto mode can't check an action</h4><p><code>claude -p</code> and SDK runs end with <code>is_error: true</code>. Scheduled scripts that treated these as success will start reporting failures.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Skills can move to the background</h4><p>"Run in background" for a running skill in Desktop, cloud and Remote Control sessions; <code>background: false</code> in frontmatter keeps one in the conversation.</p></div>
+        <div class="signal"><div class="n">03</div><h4><code>/code-review</code> stops skipping REVIEW.md rules</h4><p>Rules were missed in folders with brackets or parentheses in the name, which is every <code>[slug]</code> and <code>(group)</code> folder in a Next.js App Router repo.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Install a plugin from a git address</h4><p><code>/plugin install</code> takes a <code>git@</code>, <code>https://</code> or <code>owner/repo</code> address, and plugins installed elsewhere load into an open session without <code>/reload-plugins</code>.</p></div>
+        <div class="signal"><div class="n">05</div><h4>More unattended-session fixes</h4><p><code>/loop</code> no longer runs twice after a fork, slow background sessions stop getting restarted, and background subagents wake when a Monitor watch ends.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Automation and headless runs</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Breaking</span>
+            <span class="ver">2.1.337 · Dec 4</span>
+            <h3><code>claude -p</code> and SDK runs fail with exit 1 when auto mode could not check an action</h3>
+          </div>
+          <div class="story-body">
+            <p>When auto mode's safety check can't run on an action, headless runs now end with <code>is_error: true</code> and exit code 1. <code>CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1</code> opts out. In VS Code, the desktop app's Code tab and background agents, the same situation used to make auto mode refuse the action; Claude now asks you to approve most of them. Auto mode on gateways, cloud providers and self-hosted runners also now says when its check is refused or may be blocked, and who can fix it.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Any launchd or cron job that shells out to <code>claude -p</code> and checks the exit code can flip from green to red after this update with no change on your side. That is the correct behavior: a run that skipped a safety check should not report success. Leave the opt-out unset, and when Nash OS logs a new failure on a scheduled job this week, check for this cause before debugging the job itself.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.337, Changed, improvements and bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.337 · Dec 4</span>
+            <h3>Run a skill in the background</h3>
+          </div>
+          <div class="story-body">
+            <p>A running skill can be sent to the background in Desktop, cloud and Remote Control sessions. Third-party providers are excluded. A skill with <code>background: false</code> in its frontmatter stays in the conversation.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Long skills like <code>commercial</code>, <code>cut</code> and <code>reel</code> renders can now run while the main chat keeps going on a client build. Skills that need Nash's answer mid-run (<code>tsdpl</code> waits for his Approve, <code>likeness-gate</code> shows him frames) should get <code>background: false</code> so nobody sends them off to wait unseen.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.337, Added</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.337 · Dec 4</span>
+            <h3>Scheduled tasks, background sessions and subagents misbehave less</h3>
+          </div>
+          <div class="story-body">
+            <p><code>/loop</code> and other session-only scheduled tasks ran twice after forking a session that was still open. Background sessions slow to start were restarted with "Session not responding". Background subagents that stopped to wait on a Monitor watch did not wake in the terminal when it ended. A background session could run a cancelled turn again after a restart. Conversations failed on every message when the API rejected the advisor's model; the request now retries without the advisor. Claude also lost the git branch and status after a compaction in folders where <code>git status</code> is slow.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> The double-run <code>/loop</code> bug is the one that could have produced a duplicate commit or a second push from a forked session. Update both Macs before the next long unattended stretch.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.337, bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Code quality in client repos</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.337 · Dec 4</span>
+            <h3><code>/code-review</code> reads REVIEW.md rules in bracket and parenthesis folders</h3>
+          </div>
+          <div class="story-body">
+            <p><code>/code-review</code> skipped some REVIEW.md rules in three cases: files past 150,000 bytes, folders with brackets or parentheses in their name, and sometimes every folder of a large repository. Two related fixes: worktree sessions and subagents refused commands naming a path or branch such as <code>tests/eval</code> or <code>x/source</code>, and in cloud and <code>claude remote-control</code> sessions the diff of an edit showed another file's changes when the file name held brackets or a star.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Next.js App Router puts routes in <code>app/[slug]/</code> and <code>app/(marketing)/</code>. Any REVIEW.md rule scoped to those folders on Bisque, Studio C or Sonderwerks was likely being ignored. After updating, rerun <code>/code-review</code> on the open branches and treat new findings as rules that were never enforced before.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.337, bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Plugins and mods</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Feature</span>
+            <span class="ver">2.1.337 · Dec 4</span>
+            <h3>Install a plugin from a git address; open sessions pick up new plugins</h3>
+          </div>
+          <div class="story-body">
+            <p><code>/plugin install</code> in the terminal accepts a <code>git@</code>, <code>https://</code> or <code>owner/repo</code> address and the plugin is usable right away. Plugins installed by <code>claude plugin install</code> in another terminal, or by a SessionStart hook, now load into an open session without <code>/reload-plugins</code>. The <code>/plugin</code> usage page now lists a plugin's skills and counts their context cost. Plugin installs and configuration refuse options for plugins your organization blocks.</p>
+            <p>For mods: <code>overflowY="scroll"</code> for a pane, unbound chords in <code>ui.key</code>, a spinner for a running <code>Progress</code>, clickable file paths in Markdown, and picture cards where a <code>Button</code> holds <code>Box</code> and <code>Image</code> elements. Hooks now receive <code>built_in</code> in MCP server details, set by Claude Desktop on its own servers. A press or typed text on a mod's control is no longer lost while a hook is running.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> A SessionStart hook can now install a client's project plugin from its repo and have it live in the same session, which makes per-client plugin setup one line in that repo's settings. Check the <code>/plugin</code> usage page for skill context cost; the skill list in this setup is long and the number will show which ones to trim.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.337, Added, improvements and bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">Lower memory use in terminal, desktop app and VS Code sessions and in <code>claude -p</code>. <span class="ver">2.1.337</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">Better detection of streamed replies damaged in transit, so fewer tool calls run on incomplete input. <span class="ver">2.1.337</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">After compaction on third-party providers or with telemetry off, Claude knows which MCP tools it had loaded and can load them again. <span class="ver">2.1.337</span></span></li>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">Most warnings, errors and notices now start with a ∷ mark to separate them from Claude's replies. <span class="ver">2.1.337</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">More cases of artifact publish prompts calling an artifact private when others can open it. <span class="ver">2.1.337</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Launches stopped when <code>--allowedTools</code> or <code>--tools</code> held an old tool name or a bare <code>*</code> (regression in 2.1.333). <span class="ver">2.1.337</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Signing in to an MCP server from VS Code, Desktop or Remote Control deleted a working sign-in another session had stored. <span class="ver">2.1.337</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>/diff</code> showed "No diff content" when git's <code>color.ui</code> or <code>color.diff</code> is <code>always</code>. <span class="ver">2.1.337</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Multi-line commands copied from replies with their left margin did not run correctly when pasted in shell mode. <span class="ver">2.1.337</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Computer use on macOS failed to type multi-line text ending in a newline. <span class="ver">2.1.337</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Skills from MCP servers (beta) disappeared when the server rate-limited a second request at startup. <span class="ver">2.1.337</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Many cases of later messages being blocked because an earlier message in the conversation was flagged. <span class="ver">2.1.337</span></span></li>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">VS Code: saving a proposed diff accepts the edit, and permission requests show soon after you leave an open menu instead of up to 20 seconds later. <span class="ver">2.1.337</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
