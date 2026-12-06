@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-06",
+    "title": "A flat market week, a Fed decision Wednesday, and a December 11 federal funding deadline",
+    "summary": "US stocks ended the week flat after Friday&#x27;s chip selloff, the Fed decides on a rate hike Wednesday, Congress is negotiating before a December 11 funding deadline, and the NSA urged a move to new encryption.",
+    "highlights": 4,
+    "path": "reports/america/2026-12-06.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-06",
+    "title": "Anthropic and OpenAI say AI found weaknesses in internet encryption and pull their own fix forward to 2027",
+    "summary": "Anthropic and OpenAI jointly disclosed cryptographic weaknesses found while testing unreleased models and moved their post-quantum migration to the first half of 2027, the FBI warned that hackers use AI to automate attacks, and Qwen 4 benchmarks trail GPT-6.2 and Claude Opus 5.5.",
+    "highlights": 4,
+    "path": "reports/general-ai/2026-12-06.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-06",
+    "title": "Sell the Dec 15 patch sprint and a security check, and test a private assistant on Qwen 4",
+    "summary": "Five moves ranked by fit, led by a fixed-price Next.js 16.5 patch sprint before the Dec 15 release, then an AI-attack security check, a private Qwen 4 Concierge pilot, a core-update ranking snapshot, and a rate-hike cost review.",
+    "highlights": 5,
+    "path": "reports/money-moves/2026-12-06.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-06",
+    "title": "The NSA wants post-quantum crypto now, the FBI warns on AI attacks, and the Next.js patch is nine days out",
+    "summary": "The NSA called for an immediate post-quantum move after AI-found crypto weaknesses, the FBI warned that AI automates attacks, the Dec 15 Next.js security release and Dec 11 Supabase launch news stand, and Nvidia files its late 10-Q around Dec 9.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-06.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-05",
     "title": "The economy lost 6,000 jobs in November, and markets still expect a rate hike on Wednesday",
     "summary": "November payrolls fell 6,000 as unemployment dipped to 4.0%, a Dec 9 hike stays priced above 90%, stocks fell on a chip selloff, Congress passed a permitting law that bills data centers for their grid costs, and storms soak the South.",

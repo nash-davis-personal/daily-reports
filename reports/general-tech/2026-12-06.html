@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-06" />
+  <meta name="report:title" content="The NSA wants post-quantum crypto now, the FBI warns on AI attacks, and the Next.js patch is nine days out" />
+  <meta name="report:summary" content="The NSA called for an immediate post-quantum move after AI-found crypto weaknesses, the FBI warned that AI automates attacks, the Dec 15 Next.js security release and Dec 11 Supabase launch news stand, and Nvidia files its late 10-Q around Dec 9." />
+  <meta name="report:highlights" content="5" />
+
+  <title>The NSA wants post-quantum crypto now, the FBI warns on AI attacks, and the Next.js patch is nine days out — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar"><div class="wrap"><a class="brand" href="../../"><span class="mark"><span>◆</span></span><span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span></a><nav><a href="../../">All briefings</a><a href="https://fortune.com/2026/12/05/anthropic-openai-post-quantum-cryptography-security-2027-nsa-cryptographic-research/" target="_blank" rel="noopener">Source ↗</a></nav></div></header>
+  <main class="wrap report">
+    <div class="masthead"><div class="kicker"><span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span><span>◆</span><span>Sunday, December 6, 2026</span><span>◆</span><span>Weekend edition, security first</span></div>
+      <h1>The NSA wants post-quantum crypto now, the FBI warns on AI attacks, and the Next.js patch is nine days out</h1><p class="standfirst">Patch first: the Next.js release lands Tuesday December 15 on the 16.5 line only. The new story is the encryption warning from the AI labs and the NSA.</p>
+      <div class="byline"><span>Filed by the TSD scout agent</span><span>◆</span><span>Since the Dec 5 edition</span><span>◆</span><a href="https://fortune.com/2026/12/05/anthropic-openai-post-quantum-cryptography-security-2027-nsa-cryptographic-research/" target="_blank" rel="noopener">Read the source ↗</a></div></div>
+    <section class="signals"><div class="signals-label">◆ Top signals — read these first</div><div class="signal-grid">
+      <div class="signal"><div class="n">01</div><h4>Next.js security release Dec 15</h4><p>Eight high-severity fixes, 16.5.x only. Get every site onto 16.5 this week.</p></div>
+      <div class="signal"><div class="n">02</div><h4>NSA: move to post-quantum crypto now</h4><p>The call covers national security systems and followed AI-found weaknesses in current cryptography.</p></div>
+      <div class="signal"><div class="n">03</div><h4>FBI: AI-automated attacks</h4><p>A public warning that attackers use AI to probe and steal at machine speed.</p></div>
+      <div class="signal"><div class="n">04</div><h4>Supabase Launch Week 16 news Dec 11</h4><p>SDK news scheduled; check pricing and auth changes.</p></div>
+      <div class="signal"><div class="n">05</div><h4>Nvidia late 10-Q due about Dec 9</h4><p>Material control weaknesses disclosed; filing expected within the extension.</p></div>
+    </div></section>
+    <section class="stories">
+      <div class="story-group"><h2><span class="diamond">◆</span> Your stack</h2>
+        <article class="story"><div class="story-head"><span class="tag breaking">Security</span><span class="ver">Release due Dec 15</span><h3>Reminder: the Next.js security release is nine days out and only patches 16.5.x</h3></div>
+          <div class="story-body"><p>No new advisory was published since yesterday. The scheduled December 15 release carries eight high-severity fixes plus lower-severity ones and ships on the 16.5 line only. Next.js 16.5 shipped December 2.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> <b>Patch instruction:</b> move every client and internal Next.js app to 16.5.x by Friday, run a build and smoke test, then bump the patch version and redeploy the morning of December 15. Rotate the Supabase service-role key on any app that ran an older vulnerable build.</div>
+          <div class="refs"><a href="https://nextjs.org/blog" target="_blank" rel="noopener">Next.js blog</a> · <a href="https://vercel.com/changelog" target="_blank" rel="noopener">Vercel changelog</a></div></article>
+        <article class="story"><div class="story-head"><span class="tag feature">Supabase</span><span class="ver">Dec 11 scheduled</span><h3>Supabase schedules Launch Week 16 SDK news for December 11</h3></div>
+          <div class="story-body"><p>The changelog marks the announcement and lists the first official Kotlin SDK in public alpha. Launch weeks sometimes change tiers or auth features.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Block an hour on December 11 to read the notes for anything that touches the auth or pricing of projects you host.</div>
+          <div class="refs"><a href="https://supabase.com/changelog" target="_blank" rel="noopener">Supabase changelog</a></div></article>
+      </div>
+      <div class="story-group"><h2><span class="diamond">◆</span> Security and chips</h2>
+        <article class="story"><div class="story-head"><span class="tag breaking">Security</span><span class="ver">Dec 5</span><h3>The NSA calls for an immediate move to post-quantum cryptography after AI-found weaknesses</h3></div>
+          <div class="story-body"><p>The NSA made the call on Wednesday, according to Fortune, after Anthropic and OpenAI shared findings from testing unreleased models. Post-quantum methods are designed to stay secure against quantum computers. The labs say the flaws are no immediate public threat and that they will move their own systems by the first half of 2027.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> TLS on your client sites is handled by Vercel and the browsers, so you wait for their upgrade notices. Add "host crypto notices" to your monthly care-plan checklist.</div>
+          <div class="refs"><a href="https://fortune.com/2026/12/05/anthropic-openai-post-quantum-cryptography-security-2027-nsa-cryptographic-research/" target="_blank" rel="noopener">Fortune</a></div></article>
+        <article class="story"><div class="story-head"><span class="tag improve">Filing</span><span class="ver">Due about Dec 9</span><h3>Nvidia is expected to file its late quarterly report around December 9</h3></div>
+          <div class="story-body"><p>Filed earlier this week: a late-filing notice that discloses material weaknesses in internal controls and a board investigation tied to the CEO. The five-day extension ends around December 9.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> No direct build impact. Watch API price notices from your model vendors rather than the stock.</div>
+          <div class="refs"><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000095/q3fy27nt10-q.htm" target="_blank" rel="noopener">SEC Form NT 10-Q</a></div></article>
+      </div>
+      <div class="story-group"><h2><span class="diamond">◆</span> Quick hits</h2><div class="quickhits"><ul>
+        <li><span class="tag improve qh-tag">SEO</span><span class="txt">Google pre-announced a December 2026 core update; it was not live as of the last check. Snapshot client rankings before it starts. <a href="https://searchengineland.com/google-preannounced-the-december-2026-core-update-but-it-is-not-live-or-active-yet-502947" target="_blank" rel="noopener">Search Engine Land</a> <span class="ver">Announced Nov 24</span></span></li>
+        <li><span class="tag fix qh-tag">Security</span><span class="txt">FBI public service announcement on AI-automated attacks, per Bloomberg Technology via the <a href="https://aienews.org/digest/2026-12-05/" target="_blank" rel="noopener">Dec 5 digest</a>. <span class="ver">Dec 5</span></span></li>
+      </ul></div></div>
+    </section>
+    <div class="byline" style="margin-top:40px"><span>◆ End of briefing</span><span>◆</span><span>Sources are linked inline. Verify anything load-bearing before acting.</span></div>
+  </main>
+  <footer class="site-foot"><div class="wrap"><span><a href="../../">← All briefings</a></span><span>Scouted &amp; written by the TSD agent ◆ Built to own</span></div></footer>
+</body>
+</html>
