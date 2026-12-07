@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-07.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-07",
+    "title": "No new Claude Code release since 2.1.337, so there is nothing new to act on today",
+    "summary": "The Claude Code changelog still lists 2.1.337 (December 4) as the newest release, which the December 5 briefing covered; this is the second quiet day in a row.",
+    "highlights": 0,
+    "path": "reports/claude-changelog/2026-12-07.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",
