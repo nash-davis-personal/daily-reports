@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-07",
+    "title": "Fed week opens with a hike priced in, stocks start trading 23 hours a day, and the funding deadline is Friday",
+    "summary": "The Fed&#x27;s two-day meeting ends Wednesday with a 25-basis-point hike widely expected, CPI lands Thursday, US stocks began a 23-hour trading day, Congress has until Dec 11 to fund the government, and bitcoin swung from below $41,000 to above $46,000 on encryption worries.",
+    "highlights": 5,
+    "path": "reports/america/2026-12-07.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-07",
+    "title": "A funded vibe-coding builder shuts down, and the NSA weighs clearances for AI cryptography work",
+    "summary": "Anything is closing its AI app builder with a March 4 export deadline, Reuters reports the NSA is weighing clearances for AI cryptography research the big labs have paused, OpenAI claims a century-old topology disproof, ARC Prize 2026 leaves its grand prize unclaimed, and YouTube cuts fully AI music from subscription royalties.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-07.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-07",
+    "title": "Rescue stranded Anything apps before January 4, and move Etsy sellers onto stores they own",
+    "summary": "Six moves ranked by fit, led by a fixed-price rescue for apps stranded by Anything&#x27;s shutdown, then own-your-store sites for Etsy sellers leaving over AI terms, the Dec 15 Next.js patch sprint, a key-rotation check after the Pipedream breach, faster-collections automation ahead of Wednesday&#x27;s expected hike, and a weekly security note for local businesses.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-07.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-07",
+    "title": "Eight days to the Next.js patch, Pipedream pulls its service after an API-key theft, and an Exchange zero-day is live",
+    "summary": "The Dec 15 Next.js security release (eight high-severity fixes on 16.5.x) is eight days out, Pipedream went offline after an attacker stole stored API keys, an exploited Exchange OWA zero-day has only a mitigation, Cloudflare says 73% of its traffic is already post-quantum, and Amazon&#x27;s Ergo model joins Vercel&#x27;s Token Pass.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-07.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-06",
     "title": "A flat market week, a Fed decision Wednesday, and a December 11 federal funding deadline",
     "summary": "US stocks ended the week flat after Friday&#x27;s chip selloff, the Fed decides on a rate hike Wednesday, Congress is negotiating before a December 11 funding deadline, and the NSA urged a move to new encryption.",

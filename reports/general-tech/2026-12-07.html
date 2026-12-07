@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-07" />
+  <meta name="report:title" content="Eight days to the Next.js patch, Pipedream pulls its service after an API-key theft, and an Exchange zero-day is live" />
+  <meta name="report:summary" content="The Dec 15 Next.js security release (eight high-severity fixes on 16.5.x) is eight days out, Pipedream went offline after an attacker stole stored API keys, an exploited Exchange OWA zero-day has only a mitigation, Cloudflare says 73% of its traffic is already post-quantum, and Amazon&#x27;s Ergo model joins Vercel&#x27;s Token Pass." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Eight days to the Next.js patch, Pipedream pulls its service after an API-key theft, and an Exchange zero-day is live — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar"><div class="wrap"><a class="brand" href="../../"><span class="mark"><span>◆</span></span><span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span></a><nav><a href="../../">All briefings</a><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Source ↗</a></nav></div></header>
+  <main class="wrap report">
+    <div class="masthead"><div class="kicker"><span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span><span>◆</span><span>Monday, December 7, 2026</span><span>◆</span><span>Security-heavy Monday</span></div>
+      <h1>Eight days to the Next.js patch, Pipedream pulls its service after an API-key theft, and an Exchange zero-day is live</h1><p class="standfirst">Three security items touch your clients this week, and only the Next.js one is on your own stack. The rest is chips and cloud money moving around, with one cheap new model option inside Vercel.</p>
+      <div class="byline"><span>Filed by the TSD scout agent</span><span>◆</span><span>Since the Dec 6 edition</span><span>◆</span><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Read the source ↗</a></div></div>
+    <div class="stats"><div class="stat"><div class="num">8</div><div class="lbl">High-severity Next.js fixes due Dec 15</div></div><div class="stat"><div class="num">9.3</div><div class="lbl">CVSS of the Exchange OWA zero-day</div></div><div class="stat"><div class="num">~73%</div><div class="lbl">Cloudflare connections already post-quantum</div></div></div>
+    <section class="signals"><div class="signals-label">◆ Top signals — read these first</div><div class="signal-grid">
+      <div class="signal"><div class="n">01</div><h4>Next.js security release lands Dec 15, on 16.5.x only</h4><p>Eight high, one medium, one low in Next.js plus one medium in Vercel&#x27;s integration. Get every client site onto 16.5 now.</p></div>
+      <div class="signal"><div class="n">02</div><h4>Pipedream offline after stolen API keys</h4><p>An attacker abused a workspace-invite flaw and took some stored static keys. Perplexity turned off its Pipedream connectors.</p></div>
+      <div class="signal"><div class="n">03</div><h4>Exchange OWA zero-day exploited, no patch yet</h4><p>CVE-2026-145693, CVSS 9.3. Exchange Online is not affected; on-prem servers have an emergency mitigation only.</p></div>
+      <div class="signal"><div class="n">04</div><h4>Cloudflare moves its post-quantum plan forward</h4><p>About 73% of connections through Cloudflare already use post-quantum key exchange.</p></div>
+      <div class="signal"><div class="n">05</div><h4>Amazon Ergo 1.0 joins Vercel&amp;#x27;s Token Pass</h4><p>Amazon&#x27;s open-weight coding model, launched at re:Invent, is now callable through Vercel&#x27;s paid token bundle.</p></div>
+    </div></section>
+    <section class="stories">
+      <div class="story-group"><h2><span class="diamond">◆</span> Patch and protect</h2>
+        <article class="story"><div class="story-head"><span class="tag breaking">Security</span><span class="ver">Due Dec 15</span><h3>The December Next.js security release is eight days out and ships only on the 16.5.x line</h3></div>
+          <div class="story-body"><p>The pre-announcement lists eight high, one medium and one low severity issue in Next.js, plus one medium issue in Vercel's Next.js integration. Fixes land on 16.5.x, which shipped December 2. Sites still on 16.4 or 15.5 get no patch on Dec 15 unless the team says otherwise in the final advisory.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Patch instruction: this week, bump every client repo to the latest 16.5.x, run the build, and push so Vercel deploys it. On December 15, bump again to the patched 16.5 release the same day. Keep a checklist of repos so none gets missed.</div>
+          <div class="refs"><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Next.js blog: upcoming December 2026 security release</a></div></article>
+        <article class="story"><div class="story-head"><span class="tag breaking">Breach</span><span class="ver">Dec 6–7</span><h3>Pipedream took its service offline after an attacker stole stored API keys</h3></div>
+          <div class="story-body"><p>Per Pipedream's status page, as summarized by ai.info, an attacker used a flaw in the workspace invitation flow to get in and steal some static API keys stored on the platform. Pipedream pulled the service offline, and Perplexity disabled its Pipedream connectors. The full scope is not public yet.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> If any client automation runs through Pipedream, rotate every key it held today: Stripe, Google, Supabase service-role, and email providers. Then look at Zapier and Make setups and list which keys live there. A vendor holding long-lived keys is the weak spot.</div>
+          <div class="refs"><a href="https://ai.info/news/pipedream-offline-api-key-breach" target="_blank" rel="noopener">ai.info (citing Pipedream status)</a></div></article>
+        <article class="story"><div class="story-head"><span class="tag breaking">Zero-day</span><span class="ver">Dec 6</span><h3>An Exchange Server zero-day in Outlook Web Access is being exploited, with only a mitigation available</h3></div>
+          <div class="story-body"><p>CVE-2026-145693 is a cross-site scripting flaw rated CVSS 9.3 and exploited in the wild through Outlook Web Access. Exchange Online is not affected. Microsoft has an emergency mitigation and no full patch yet. Separately, CISA says an Azure API Management flaw (CVE-2026-139934) is under active exploitation.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Not your stack, but some older local businesses still run their own Exchange server. If a client does, tell them today to apply Microsoft's mitigation or have their IT provider do it. That is a free warning that earns trust.</div>
+          <div class="refs"><a href="https://zerohour.day/item/c471d15f4c94f857f9149a6618245a245eaaa910" target="_blank" rel="noopener">ZeroHour (GBHackers)</a> · <a href="https://zerohour.day/item/c6bdd1684ddddfcb32d966a581f168a0e201cf0b" target="_blank" rel="noopener">ZeroHour (Azure APIM)</a></div></article>
+      </div>
+      <div class="story-group"><h2><span class="diamond">◆</span> Platforms and cloud</h2>
+        <article class="story"><div class="story-head"><span class="tag improve">Infra</span><span class="ver">Dec 6</span><h3>Cloudflare speeds up its post-quantum plan and says most of its traffic is already covered</h3></div>
+          <div class="story-body"><p>The Next Web reports Cloudflare is moving its post-quantum timeline forward after last week's AI cryptography disclosures. About 73% of connections through its network already use post-quantum encryption.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> For any client site behind Cloudflare or Vercel, the honest answer to the crypto question is that the host handles it and most traffic is already covered. Put that in one short paragraph you can paste into a client email.</div>
+          <div class="refs"><a href="https://thenextweb.com/news/cloudflare-post-quantum-2027-project-quantum-leap" target="_blank" rel="noopener">The Next Web</a></div></article>
+        <article class="story"><div class="story-head"><span class="tag new">Stack</span><span class="ver">Dec 5–7</span><h3>Amazon&#x27;s Ergo 1.0 coding model is now available through Vercel&#x27;s Token Pass</h3></div>
+          <div class="story-body"><p>Amazon launched Ergo at re:Invent as an open-weight mixture-of-experts model (about 1.1 trillion parameters, 55 billion active) aimed at software engineering. ai.info reports it now joins Vercel's paid Token Pass bundle. InfoQ's re:Invent recap also covers AWS Context reaching general availability.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> One more model behind the AI Gateway you already use. Try it as a cheaper fallback for the Concierge's code or structured-output tasks and compare cost per answer against Claude before you switch anything.</div>
+          <div class="refs"><a href="https://ai.info/news/amazon-ergo-1-0-vercel-token-pass" target="_blank" rel="noopener">ai.info</a> · <a href="https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/" target="_blank" rel="noopener">InfoQ re:Invent recap</a> · <a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">About Amazon: Ergo</a></div></article>
+      </div>
+      <div class="story-group"><h2><span class="diamond">◆</span> Chips and hardware</h2>
+        <article class="story"><div class="story-head"><span class="tag fix">Chips</span><span class="ver">Dec 6</span><h3>Intel confirms a Hyper-Threading bug across several Core generations, with no fix</h3></div>
+          <div class="story-body"><p>Notebookcheck reports the erratum affects Alder Lake, Raptor Lake, Meteor Lake and some Core Ultra 200U chips. Intel has no fix; firmware may reduce the impact.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Nothing to do for web clients. If you buy a Windows dev box this winter, factor it in.</div>
+          <div class="refs"><a href="https://www.notebookcheck.net/Intel-finds-Hyper-Threading-bug-affecting-multiple-Core-CPU-generations-but-has-no-fix-for-it.1468434.0.html" target="_blank" rel="noopener">Notebookcheck</a></div></article>
+      </div>
+      <div class="story-group"><h2><span class="diamond">◆</span> Quick hits</h2><div class="quickhits"><ul>
+        <li><span class="tag improve qh-tag">Chips</span><span class="txt">The DOJ says it has no evidence that Nvidia or Jensen Huang committed crimes; prosecutors are still looking at firms that may have shipped servers to China. <a href="https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes" target="_blank" rel="noopener">TechCrunch ↗</a> <span class="ver">Dec 6</span></span></li>
+        <li><span class="tag new qh-tag">Cloud</span><span class="txt">Bloomberg says neocloud providers are set to spend about 40% less on data centers through 2030 than forecast. <a href="https://www.bloomberg.com/news/articles/2026-12-07/ai-computing-neoclouds-set-to-spend-40-less-on-data-center-woes" target="_blank" rel="noopener">Bloomberg ↗</a> <span class="ver">Dec 7</span></span></li>
+        <li><span class="tag new qh-tag">Deal</span><span class="txt">Samsung is weighing a takeover of AI-cooling firm Modexus Solutions at about a $15 billion enterprise value. <a href="https://www.bloomberg.com/news/articles/2026-12-07/samsung-s-pricey-modexus-deal-shows-heated-race-for-ai-cooling" target="_blank" rel="noopener">Bloomberg ↗</a> <span class="ver">Dec 7</span></span></li>
+        <li><span class="tag improve qh-tag">Chips</span><span class="txt">Kioxia plans up to ¥2.2 trillion ($13.7B) in buybacks ahead of a US share listing; shares rose as much as 12%. <a href="https://www.bloomberg.com/news/articles/2026-12-07/kioxia-shares-poised-to-advance-after-14-billion-buyback-plans" target="_blank" rel="noopener">Bloomberg ↗</a> <span class="ver">Dec 7</span></span></li>
+        <li><span class="tag new qh-tag">Dev tools</span><span class="txt">Datadog open-sourced PG Proxy, a Go PostgreSQL proxy with transaction pooling and routing. <a href="https://www.infoq.com/news/2026/12/datadog-pg-proxy/" target="_blank" rel="noopener">InfoQ ↗</a> <span class="ver">Dec 6</span></span></li>
+        <li><span class="tag fix qh-tag">Security</span><span class="txt">WP Rocket 3.15 to 3.24.1 is being exploited to plant PHP backdoors; fixed in 3.24.2. Worth a note to any prospect still on WordPress. <a href="https://zerohour.day/item/a0ed7c740be10e6fa7ab0f323ad3bd18e34d2908" target="_blank" rel="noopener">ZeroHour ↗</a> <span class="ver">Dec 6</span></span></li>
+      </ul></div></div>
+    </section>
+    <div class="byline" style="margin-top:40px"><span>◆ End of briefing</span><span>◆</span><span>Sources are linked inline. Verify anything load-bearing before acting.</span></div>
+  </main>
+  <footer class="site-foot"><div class="wrap"><span><a href="../../">← All briefings</a></span><span>Scouted &amp; written by the TSD agent ◆ Built to own</span></div></footer>
+</body>
+</html>
