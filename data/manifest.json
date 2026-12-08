@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-08",
+    "title": "Stocks fall a second day as the Fed meeting opens, small-business optimism hits a two-year low, and the funding deadline is Friday",
+    "summary": "The S&P 500 fell 1% Monday and futures rose Tuesday as the Fed began a two-day meeting with a quarter-point hike about 95% priced; NFIB small-business optimism fell to 95.2; Congress has until Friday to fund the government; DoorDash&#x27;s breach is counted at 273.9 million accounts; a State Department payment system is offline after a hack; and a federal hemp rule that takes effect Friday threatens a North Carolina industry.",
+    "highlights": 6,
+    "path": "reports/america/2026-12-08.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-08",
+    "title": "An Anthropic mathematician claims Claude-assisted proofs of the abc conjecture, and four big vendors pledge portable agent context",
+    "summary": "Levent Alpöge says he and a colleague used Claude to prove abc, Vojta and more, with no outside review yet; the NYT reports the encryption weakness is in elliptic-curve cryptography; Nvidia, OpenAI, Microsoft and Notion commit to portable agent context; Cohere ships an open speech model that runs on consumer devices; and JPMorgan is in talks to let agents pay with Chase cards.",
+    "highlights": 6,
+    "path": "reports/general-ai/2026-12-08.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-08",
+    "title": "Add call notes to Front Desk with a free speech model, and book the patch work that has dates on it",
+    "summary": "Six moves ranked by fit: a call-notes add-on for TSD Front Desk built on Cohere&#x27;s open Transcribe 2, a TeamViewer patch call for existing clients, the last week of the Next.js 16.5 patch sprint, a portable \"own your AI setup\" package for Concierge clients, a guarantee-led offer for owners who are holding back spending, and catalog rework for North Carolina hemp retailers after Friday&#x27;s federal rule.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-08.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-08",
+    "title": "TeamViewer ships a CVSS 10 fix, a Linux kernel flaw lets local users hijack TCP ports, and the Next.js patch is one week out",
+    "summary": "Patch TeamViewer to 15.84.7 on every client machine, update any self-managed Linux server for CVE-2026-143532, and be on Next.js 16.5 before December 15; also HashiCorp restricts Terraform and Vault releases after a CI breach, DoorDash&#x27;s breach is counted at 273.9 million accounts, Vercel adds durable rate limits to the Workflow SDK, and the EU names AWS and Azure as gatekeepers.",
+    "highlights": 6,
+    "path": "reports/general-tech/2026-12-08.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-07",
     "title": "Fed week opens with a hike priced in, stocks start trading 23 hours a day, and the funding deadline is Friday",
     "summary": "The Fed&#x27;s two-day meeting ends Wednesday with a 25-basis-point hike widely expected, CPI lands Thursday, US stocks began a 23-hour trading day, Congress has until Dec 11 to fund the government, and bitcoin swung from below $41,000 to above $46,000 on encryption worries.",
