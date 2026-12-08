@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-08.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-08",
+    "title": "2.1.339 warns that auto mode's built-in safety check is ending, makes Remote Control ask before it turns on, and fixes scheduled tasks that skipped runs",
+    "summary": "One release since the December 5 briefing: 2.1.339 (December 7) starts the wind-down of auto mode's built-in safety check, changes how Remote Control turns on, and fixes skipped scheduled runs, deleted worktrees and double-counted messages.",
+    "highlights": 5,
+    "path": "reports/claude-changelog/2026-12-08.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",

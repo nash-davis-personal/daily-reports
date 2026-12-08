@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-08" />
+  <meta name="report:title" content="2.1.339 warns that auto mode's built-in safety check is ending, makes Remote Control ask before it turns on, and fixes scheduled tasks that skipped runs" />
+  <meta name="report:summary" content="One release since the December 5 briefing: 2.1.339 (December 7) starts the wind-down of auto mode's built-in safety check, changes how Remote Control turns on, and fixes skipped scheduled runs, deleted worktrees and double-counted messages." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.339 warns that auto mode's built-in safety check is ending, makes Remote Control ask before it turns on, and fixes scheduled tasks that skipped runs — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Tuesday, December 8, 2026</span>
+        <span>◆</span><span>1 release: 2.1.339</span>
+      </div>
+      <h1>2.1.339 warns that auto mode's built-in safety check is ending, makes Remote Control ask before it turns on, and fixes scheduled tasks that skipped runs</h1>
+      <p class="standfirst">One release shipped after two quiet days: 2.1.339, dated December 7. Update both Macs for the scheduled-task and worktree fixes, then check two things by hand: whether auto mode shows its new warning, and whether Remote Control is still on.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: after 2.1.337 (covered December 5; December 6 and 7 were quiet)</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">1</div><div class="lbl">Release in the window</div></div>
+      <div class="stat"><div class="num">69</div><div class="lbl">Bug fixes listed</div></div>
+      <div class="stat"><div class="num">10</div><div class="lbl">Improvements listed</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Auto mode's built-in safety check is ending</h4><p>2.1.339 adds a warning in sessions that connect to Anthropic directly or through a gateway and don't get the server-side check that replaces it. Hooks that edit tool input get their own warning.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Remote Control asks before it turns on by default</h4><p>The terminal now asks first, and <code>disableRemoteControl</code> is read differently. New sessions at claude.ai/code can start in a subfolder.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Scheduled tasks stop skipping and double-firing</h4><p>Recurring tasks skipped a run after a resume or restart and fired extra times on <code>*/11</code> and <code>*/55</code> minute schedules. Both fixed.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Worktrees with saved work were being removed</h4><p>Fixed, along with Edit rewriting every line ending in files that mix CRLF and LF.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Two fixes and one improvement that lower usage</h4><p>The first message after a pause could be sent and counted twice, <code>/btw</code> after a break re-billed the whole conversation, and subagents now pick a costlier model less often.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Auto mode and permissions</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Heads up</span>
+            <span class="ver">2.1.339 · Dec 7</span>
+            <h3>Auto mode's built-in safety check is ending; warnings start now</h3>
+          </div>
+          <div class="story-body">
+            <p>2.1.339 adds a warning that auto mode's built-in safety check is ending. It shows in sessions that connect to Anthropic directly or through a gateway and don't get the server-side check that replaces it. A second warning covers what will change for hooks that edit tool input once the built-in check ends. The changelog gives no end date.</p>
+            <p>In the same release, auto mode asks you in more cases where it used to refuse when its check can't run: about actions, and about new hosts that sandboxed commands try to reach. The one-time question before auto mode's first read outside the working directories is gone; <code>permissions.blockReadsOutsideWorkingDirectories</code> still blocks those reads. Switching to auto mode during a reply now leaves fewer of the remaining edits and commands asking for approval.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> After updating, open one auto mode session on each Mac and see whether the warning shows. If it does, read it before the next unattended run, because the changelog does not say what replaces the check for those sessions. Also list any PreToolUse hooks in <code>~/.claude/settings.json</code> and client repos that rewrite tool input; those are the hooks the second warning is about.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.339, Added, Changed and improvements</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Changed</span>
+            <span class="ver">2.1.339 · Dec 7</span>
+            <h3>Permission prompts wait while you have an unsent message</h3>
+          </div>
+          <div class="story-body">
+            <p>Permission prompts and questions now wait while there is an unsent message in the box. Send it, clear it or stash it with Ctrl+S to answer. Claude's multiple-choice questions let you type on any option to answer in your own words, and Esc moves what you typed to the prompt. Option previews and the "Chat about this" row were removed from terminal questions. Ctrl+C and Ctrl+D pressed twice now cancel or exit at permission prompts, MCP server forms and <code>claude setup-token</code>.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If a terminal session looks stalled on a prompt you can't answer, check the message box for a half-typed draft first. Ctrl+S stashes it.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.339, Changed, improvements and bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Remote Control and phone follow-along</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Changed</span>
+            <span class="ver">2.1.339 · Dec 7</span>
+            <h3>Remote Control asks before turning on, and gets a folder picker and live output</h3>
+          </div>
+          <div class="story-body">
+            <p>Remote Control now asks in the terminal before it turns on by default. <code>disableRemoteControl</code> is read differently: to get Remote Control back where it is now off, remove <code>disableRemoteControl: true</code> from your settings files. New sessions at claude.ai/code can start in a subfolder of the one <code>claude remote-control</code> runs in (needs 2.1.334 or later). Running commands in Remote Control sessions have View live output, and Code Mode gains Remote Control, <code>/background</code> and <code>/fork</code>.</p>
+            <p>Fixes: Changes and Create PR used the default branch instead of the branch the session's worktree was made from. Answers picked on a question card were lost when you typed the last answer as a message. The <code>/goal</code> did not show when following a session on claude.ai/code. The desktop app's automatic "continue" after a restart, sleep or usage limit showed as your own message on phones.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Push notifications to your phone ride on Remote Control. After updating each Mac, confirm it is still on: answer the terminal question, and grep your settings files for <code>disableRemoteControl</code>. The folder picker means one <code>claude remote-control</code> in <code>~/Documents/Projects</code> can start a phone session inside a single client repo. The Create PR fix matters for any PR opened from a phone on a worktree branch; before this it targeted the wrong base.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.339, Added, Changed and bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Unattended runs, worktrees and cost</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.339 · Dec 7</span>
+            <h3>Recurring scheduled tasks skipped runs and fired extra times</h3>
+          </div>
+          <div class="story-body">
+            <p>Recurring scheduled tasks skipped a run after a resume or restart, and fired extra times on <code>*/11</code> and <code>*/55</code> minute schedules. On the web, scheduled runs triggered by a new pull request failed to start when the PR couldn't yet be fetched from GitHub; the fetch is now retried. Stop hooks received an earlier turn's reply in <code>last_assistant_message</code> when a turn ended with no text. Ctrl+B did not background a command pressed in its first seconds.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> A missed day on the Nash OS Machine page after a Mac restart or sleep now has a known cause in versions before 2.1.339. Update both Macs, then treat any further gap in the daily scouts as a real fault. Any Stop hook that reads <code>last_assistant_message</code> was sometimes acting on stale text.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.339, bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.339 · Dec 7</span>
+            <h3>Worktrees with saved work were being removed; Edit rewrote line endings</h3>
+          </div>
+          <div class="story-body">
+            <p>Worktrees were removed although work had just been saved in them, a workflow was running in them, or the session was launched in them. Edit rewrote every line ending in files that mix CRLF and LF. <code>CLAUDE.md</code> imports of Markdown files did not load when a comma or period followed the path, and <code>@agent-name</code> mentions were ignored when a period followed. <code>/code-review</code> showed "Invalid tool parameters" when a finding's label was too long.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> The worktree fix is the reason to update before the next parallel-agent session on a client repo. The CLAUDE.md fix is worth a two-minute check: open the global and project CLAUDE.md files and look for <code>@path.md</code> imports written mid-sentence with punctuation after them. Those were not loading.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.339, bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Improved</span>
+            <span class="ver">2.1.339 · Dec 7</span>
+            <h3>Three changes that cut wasted usage</h3>
+          </div>
+          <div class="story-body">
+            <p>The first message after a pause, or after resuming a session, was occasionally sent twice and counted twice toward usage. <code>/btw</code> after a break made the next message pay for the whole conversation again; it now follows <code>promptCacheTtl</code>. Subagent launches are less likely to pick a costlier model than the session's without being asked. Memory use is lower in folders with very many files, such as a home folder.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> No action beyond updating. Sessions opened in <code>~/Documents</code> or the home folder should feel lighter, and long resumed sessions stop double-charging the first message.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.339, improvements and bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Plugins and mods</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Changed</span>
+            <span class="ver">2.1.339 · Dec 7</span>
+            <h3>Plugins install at user scope in one step and load into open sessions</h3>
+          </div>
+          <div class="story-body">
+            <p><code>/plugin install &lt;name&gt;@&lt;marketplace&gt;</code> installs at user scope right away when typed, with no details screen. Open sessions load newly installed plugins on their own, with no question and no <code>/reload-plugins</code>. Edits to a plugin loaded from a local marketplace folder now ask first in default and accept edits modes.</p>
+            <p>Mods: <code>$.model.complete</code> and <code>$.model.stream</code> take messages, tools and a <code>from</code> option that continues a conversation from its cached prefix. A mod's own code now runs without a JIT, so heavy computation takes longer.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Typing the install command now commits at user scope with no review screen, so read the name and marketplace before pressing Enter. If you build a mod that calls the model, <code>from</code> reuses the cached prefix; keep heavy number work out of mod code.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.339, Added and Changed</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag new qh-tag">New</span><span class="txt">Haiku 5.5 added to <code>/model</code> on Bedrock, Vertex and Foundry. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">A terminal prompt before a conversation continues on a different account or organization than it started on, with a "don't ask again" choice and <code>CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1</code>. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">The 2.1.337 fix for repeated refused requests in cloud sessions at a usage limit was reverted, because it could make Claude start again after you pressed Stop. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">Binaries for every platform are compiled ahead of time; they ignore <code>BUN_INSPECT</code> and most <code>BUN_OPTIONS</code> flags and need a stack limit of at least 540 KB on Linux and macOS. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">macOS computer use requires macOS 14 or later and refuses apps on the Claude desktop app's denied apps list. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag breaking qh-tag">Breaking</span><span class="txt">Self-hosted runner: <code>--trust-workspace false</code> and read-only Kubernetes-mounted config changed; review settings before updating. Only relevant if you run the self-hosted runner. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">VS Code: new installs start in the panel's new look (<code>claudeCode.newLook</code> turns it off), which gains Find with Cmd+F, suggested follow-up tasks, MCP input forms and session-switch commands. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Numeric environment variables dropped a unit: <code>64k</code> now means 64000, and durations like <code>60s</code> are ignored instead of read as 60. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>~</code> was not expanded in flags written with <code>=</code>, such as <code>--settings=~/settings.json</code>. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>/add-dir</code>, <code>/cd</code> and <code>/export</code> did not accept a quoted or dragged-in path. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Artifact updates were refused when Claude sent edits to the page together with its other files. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">MCP prompt commands split quoted arguments, and Claude did not see images in failed MCP tool results. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">A multi-line paste was sent line by line when a slow connection interrupted it. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">VS Code: Claude's edit went missing from an open file, or was lost at the next save, when you typed in the file while Claude asked to edit it (most cases). <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">VS Code: both sides of a merge conflict were lost when Claude read the file while the merge editor was open. <span class="ver">2.1.339</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">Web: the error when a cloud session can't clone a GitHub repo can now name single sign-on, an IP allow list or a missing GitHub connection as the cause. <span class="ver">2.1.339</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
