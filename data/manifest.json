@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-09",
+    "title": "The Fed decides at 2 p.m. with a quarter-point hike priced in, stocks bounced Tuesday, and productivity grew at its fastest pace since 2020",
+    "summary": "The Federal Reserve announces its rate decision at 2 p.m. ET with about 95% odds on a quarter-point hike; the S&P 500 rose 0.48% Tuesday and futures are lower this morning; third-quarter productivity rose 4.9%; the House is set to vote on a stopgap funding bill before Friday's deadline; Samsung agreed to buy US cooling maker Modexus for about $14.5 billion; and the federal hemp change that hits North Carolina shops takes effect Friday.",
+    "highlights": 6,
+    "path": "reports/america/2026-12-09.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-09",
+    "title": "OpenRouter says agents now burn 79% of tokens and prices fell 84%, while Meta and Google ship cheaper models",
+    "summary": "OpenRouter's 2026 report shows agents at 79% of tokens and blended prices down 84%; Meta's Muse Ember 1.1 costs $0.07 per million input tokens and is free until Dec 15; Google's Nano Banana 3 adds object-level edits and typography control at the old API price; QuickBooks in Claude opens to all US users; Unit 42 finds 531 sites baiting coding agents into pushing repos to a stranger; and Anthropic bans cryptanalysis of widely used ciphers.",
+    "highlights": 6,
+    "path": "reports/general-ai/2026-12-09.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-09",
+    "title": "QuickBooks in Claude is open to every US business: sell the one-hour setup",
+    "summary": "Six moves ranked by fit: a fixed-fee QuickBooks-in-Claude setup for existing clients, a monthly promo-image pack built on Nano Banana 3, re-costing Managed AI on cheaper models, a December security visit covering Microsoft's record patch set and the Next.js release, site monitors as a care-plan line item, and a plain-English post on what the 84% drop in AI prices means for a small business.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-09.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-09",
+    "title": "Microsoft patches a record 1,329 flaws, the Next.js security release is six days out, and Supabase scopes what agents can touch",
+    "summary": "Microsoft's December Patch Tuesday fixes 1,329 vulnerabilities with two under active exploit and a 9.8-rated .NET Framework flaw; the Next.js security release lands Dec 15 on 16.5.x only; Supabase adds scoped access for OAuth apps and its MCP server; Cloudflare's cf CLI reaches 1.0; Samsung agrees to buy cooling maker Modexus for about $14.5 billion; and NAND contract prices fall for the first time in 23 months.",
+    "highlights": 6,
+    "path": "reports/general-tech/2026-12-09.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-08",
     "title": "Stocks fall a second day as the Fed meeting opens, small-business optimism hits a two-year low, and the funding deadline is Friday",
     "summary": "The S&P 500 fell 1% Monday and futures rose Tuesday as the Fed began a two-day meeting with a quarter-point hike about 95% priced; NFIB small-business optimism fell to 95.2; Congress has until Friday to fund the government; DoorDash&#x27;s breach is counted at 273.9 million accounts; a State Department payment system is offline after a hack; and a federal hemp rule that takes effect Friday threatens a North Carolina industry.",
