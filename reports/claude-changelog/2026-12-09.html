@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-09" />
+  <meta name="report:title" content="2.1.340 makes accept edits mode ask before every mv, runs computer use in the background on macOS 15, and fixes plugins that 2.1.339 turned off" />
+  <meta name="report:summary" content="One release since the December 8 briefing: 2.1.340 (December 8) adds an mv prompt to accept edits mode that unattended runs need an allow rule for, tightens auto mode on MCP browser actions, moves macOS computer use to the background, and repairs a plugin regression from 2.1.339." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.340 makes accept edits mode ask before every mv, runs computer use in the background on macOS 15, and fixes plugins that 2.1.339 turned off — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Wednesday, December 9, 2026</span>
+        <span>◆</span><span>1 release: 2.1.340</span>
+      </div>
+      <h1>2.1.340 makes accept edits mode ask before every mv, runs computer use in the background on macOS 15, and fixes plugins that 2.1.339 turned off</h1>
+      <p class="standfirst">One release, dated December 8, a day after 2.1.339. Update both Macs for the plugin fix. Before the next unattended run in accept edits mode, check whether it moves files, because <code>mv</code> now needs an allow rule there.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: after 2.1.339 (covered December 8)</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">1</div><div class="lbl">Release in the window</div></div>
+      <div class="stat"><div class="num">44</div><div class="lbl">Bug fixes listed</div></div>
+      <div class="stat"><div class="num">14</div><div class="lbl">Changes listed</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Accept edits mode asks before every <code>mv</code></h4><p>Headless, background and scheduled runs in that mode now need an allow rule such as <code>Bash(mv *)</code>.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Auto mode can block MCP browser and simulator actions over your allow rules</h4><p>Playwright clicks and similar actions are blocked when the safety check flags them, even if a rule allows them.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Computer use runs in the background on macOS 15 or later</h4><p>You keep using the Mac while Claude works in the apps you allowed. A <code>/config</code> setting switches it back.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Plugins that 2.1.339 turned off are fixed</h4><p>An update could turn some plugins off. The changelog marks it as a regression in 2.1.339.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Hangs on git, lost messages on resume, and a killed grep read as "No matches found"</h4><p>Three fixes that affect whether a long or unattended session can be trusted.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Permissions and unattended runs</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Heads up</span>
+            <span class="ver">2.1.340 · Dec 8</span>
+            <h3>Accept edits mode asks before every <code>mv</code>; unattended runs need an allow rule</h3>
+          </div>
+          <div class="story-body">
+            <p>Accept edits mode now asks before every <code>mv</code>. The changelog states that headless, background and scheduled runs in that mode need an allow rule such as <code>Bash(mv *)</code>. It gives no reason for the change.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> List the scheduled tasks and <code>claude -p</code> scripts that run in accept edits mode and move or rename files, such as anything that archives notes or sweeps an inbox folder. Add <code>Bash(mv *)</code>, or a narrower path-scoped rule, to the allow list for those runs. A run with nobody watching has no one to answer the new prompt.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.340, Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Changed</span>
+            <span class="ver">2.1.340 · Dec 8</span>
+            <h3>Auto mode blocks flagged MCP browser and simulator actions even when a rule allows them</h3>
+          </div>
+          <div class="story-body">
+            <p>Auto mode now blocks browser and simulator actions from MCP servers, such as Playwright clicks, when its safety check flags them, even if a rule allows them. In the same release, a bug that made auto mode refuse many actions one of your hooks had changed is fixed.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If an auto mode session stops partway through a browser check on a client site, or a tap in the iOS simulator, an allow rule will no longer push it through. Read what the check flagged and run that step yourself or in another mode. If you saw auto mode refuse actions after a PreToolUse hook rewrote them, retest after updating.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.340, Changed and bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Computer use and Remote Control</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Changed</span>
+            <span class="ver">2.1.340 · Dec 8</span>
+            <h3>Computer use works in the background on macOS 15 or later</h3>
+          </div>
+          <div class="story-body">
+            <p>On macOS 15 or later, computer use now works in the background so you can keep using your Mac. To go back, change "How Claude uses the apps you allow" in <code>/config</code>. A related fix: computer use was unavailable after sign-in until you restarted Claude Code.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Native-app jobs no longer have to take the screen from you. Try it on one real task this week, such as a Photos or Finder chore, while you keep working in another window, and note whether anything still needs the full screen.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.340, Changed and bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.340 · Dec 8</span>
+            <h3>Remote Control stops on an account switch and stops losing messages</h3>
+          </div>
+          <div class="story-body">
+            <p>Remote Control now stops when the computer signs in to a different account, and in the desktop app it starts without earlier messages that belong to another account. Fixes: messages were lost when Claude Code closed or restarted before Claude had read them. Sessions seemed stuck while waiting for an answer you can only give on your computer; they now say so (needs 2.1.326 or later). Open in Terminal and <code>/teleport</code> sometimes gave a command that opened an empty session. claude.ai/code showed a cost of $0.00 for terminal sessions. A message typed at startup was taken as the answer to the Remote Control question that 2.1.339 added.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If you switch a Mac between Claude accounts, expect Remote Control to drop and turn it back on afterward, or phone notifications go quiet. A phone session that looks frozen may now tell you it is waiting on the Mac.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.340, Changed and bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Plugins, skills and session reliability</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.340 · Dec 8</span>
+            <h3>Plugins turned off by the 2.1.339 update; marketplace edits now wait for a new version</h3>
+          </div>
+          <div class="story-body">
+            <p>Some plugins were turned off by an update, a regression in 2.1.339 that is now fixed. For plugins from third-party marketplaces, most edits to a plugin's marketplace listing reach you only with a new version or a reinstall. Plugin downloads fail when git can't apply an address rewrite (<code>insteadOf</code>) from your git template. Skills, commands and agents from a project or plugin do not load if the frontmatter at the top of their file is over 64 KB; <code>/status</code> names the file.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If you updated to 2.1.339 yesterday, open <code>/plugin</code> after moving to 2.1.340 and confirm the advisor and Vercel plugins are still on. The changelog does not say whether the fix turns them back on for you. Your git config has an <code>includeIf</code> for Bisque; if a plugin download fails after this update, check for <code>insteadOf</code> entries first.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.340, Changed and bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.340 · Dec 8</span>
+            <h3>Hangs on git, missing messages after a kill, and false "No matches found"</h3>
+          </div>
+          <div class="story-body">
+            <p>Claude Code hung when git did not respond, such as on quit, resume or worktree use. Messages were sometimes missing from a resumed conversation after Claude Code was killed mid-response. A <code>grep</code> or <code>diff</code> that was killed was reported as "No matches found" or "Files differ". MCP tools stayed unavailable after a slow reply from a remote server, calls hung after a bad reply, and results with many images were cut short. <code>pkill</code> and <code>kill</code> commands that Claude ran sometimes crashed the desktop app or ended their own session. Workflows sometimes stopped with a "bad file descriptor" error. All fixed.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> The grep fix is the one that touches code quality: before 2.1.340, a search that timed out in a large client repo could come back as "nothing found" and Claude would build on that. Update before the next audit or refactor that leans on searches. The MCP fix should cut the cases where Supabase or Vercel tools vanish mid-session after one slow call.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.340, bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">Claude Code usually stops when a Team or Enterprise login expires, instead of continuing on a saved Console sign-in. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">Esc also cancels a workflow you asked to resume while Claude was working. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">Windows: Bash commands treat backslashes the way Git Bash does; check skills and instructions for commands with two backslashes in a row. Only matters if a client or contractor runs your skills on Windows. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag breaking qh-tag">Breaking</span><span class="txt">Self-hosted runner: sessions use the cloud provider and sign-in command in <code>managed-settings.json</code>, on your cloud bill. Only relevant if you run the self-hosted runner. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">Managed settings gain <code>lockedEffortLevel</code>, and the gateway gains <code>managed.require_loaded_settings</code> plus sign-ins, IP address and user agent in audit events. Admin features for organizations. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">Gateway startup warnings for four settings that Claude Desktop stops accepting on December 17, 2026, such as <code>chatTabEnabled</code>. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">A warning when <code>claude -p</code> can't save its transcript, and when a plugin your organization set up can't be installed. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">Cloud scheduled tasks: if nobody answers when Claude asks to open a web page, it searches for the page instead. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">Faster diffs for small edits in very large files. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">VS Code: lower memory use in long sessions, a faster first start on macOS 14 or later, and a start screen that shows which recent session needs your input. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">Web: open files usually update while Claude edits them, cloud sessions accept more images in one message, and scheduled tasks blocked by a missing GitHub connection usually say so. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Web: scheduled tasks for draft pull requests often did not run, and Claude sometimes started again just after you pressed Stop. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Code Mode closed questions and permission prompts before you could answer, and stopped when a file read or edit took over 20 seconds; it now waits up to 5 minutes. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Artifacts could not be published after <code>/clear</code>, a rewind or a fork, or opened after switching accounts. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">HTTP hooks at <code>localhost</code> were refused on some computers, and SessionStart hook output did not reach Claude after you edited an earlier message in the desktop app. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Pasted text was lost when you pasted twice in quick succession. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Claude Code crashed in Intel (x64) Linux containers on Apple silicon Macs, when <code>~/.claude.json</code> held an invalid value, and failed to start when <code>NODE_OPTIONS</code> had <code>--inspect</code> in it. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>claude respawn --all</code> repeated shell commands that had already run. <span class="ver">2.1.340</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Claude Tag: an environment's setup script ran again for most new Slack threads. <span class="ver">2.1.340</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

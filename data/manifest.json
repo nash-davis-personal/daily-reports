@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-09.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-09",
+    "title": "2.1.340 makes accept edits mode ask before every mv, runs computer use in the background on macOS 15, and fixes plugins that 2.1.339 turned off",
+    "summary": "One release since the December 8 briefing: 2.1.340 (December 8) adds an mv prompt to accept edits mode that unattended runs need an allow rule for, tightens auto mode on MCP browser actions, moves macOS computer use to the background, and repairs a plugin regression from 2.1.339.",
+    "highlights": 5,
+    "path": "reports/claude-changelog/2026-12-09.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",
