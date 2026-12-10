@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-10" />
+  <meta name="report:title" content="2.1.341 hides saved SSH and cloud logins from sandboxed commands, asks background sessions for folder trust, and fixes duplicate scheduled runs" />
+  <meta name="report:summary" content="One release since the December 9 briefing: 2.1.341 (December 9) tightens what sandboxed and background sessions can touch, fixes scheduled tasks that ran twice or not at all, and repairs auto mode refusals on Sonnet 5.5 and Haiku 5.5." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.341 hides saved SSH and cloud logins from sandboxed commands, asks background sessions for folder trust, and fixes duplicate scheduled runs — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Thursday, December 10, 2026</span>
+        <span>◆</span><span>1 release: 2.1.341</span>
+      </div>
+      <h1>2.1.341 hides saved SSH and cloud logins from sandboxed commands, asks background sessions for folder trust, and fixes duplicate scheduled runs</h1>
+      <p class="standfirst">One release, dated December 9. Update both Macs, then check that your next background session and scheduled run still start, because folder trust and sandbox login rules both changed.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: after 2.1.340 (covered December 9)</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">1</div><div class="lbl">Release in the window</div></div>
+      <div class="stat"><div class="num">56</div><div class="lbl">Bug fixes listed</div></div>
+      <div class="stat"><div class="num">18</div><div class="lbl">Changes listed</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Background sessions ask for folder trust</h4><p>So does demo mode. A flag in <code>~/.claude.json</code> skips the prompt for a folder you already trust.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Sandboxed commands stop reading saved SSH and cloud logins</h4><p>Allow one with <code>sandbox.filesystem.allowRead</code>. The changelog says login hiding is paused in the Desktop app in most setups.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Scheduled tasks stop doubling up or getting skipped</h4><p>Fixes cover tasks running in several sessions at once, missed runs after a restart, and repeated first prompts or tool calls.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Auto mode stops refusing some actions on Sonnet 5.5 and Haiku 5.5</h4><p>A separate fix keeps sessions in manual mode when your settings say <code>"defaultMode": "default"</code>.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Piped test failures, worktree escapes and stray pkill</h4><p>Three fixes that affect whether you can trust a build session's own report.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Unattended runs</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Heads up</span>
+            <span class="ver">2.1.341 · Dec 9</span>
+            <h3>Background sessions now ask you to trust the folder</h3>
+          </div>
+          <div class="story-body">
+            <p>Demo mode (<code>IS_DEMO</code>) and background sessions now ask for folder trust. To skip the prompt, set <code>projects["&lt;path&gt;"].hasTrustDialogAccepted</code> to <code>true</code> in <code>~/.claude.json</code>. Related: Claude now asks before it uses a worktree of another repository, such as a submodule, that you haven't trusted. Rolling out: <code>claude -p</code> stops before continuing a session from another account or API key unless you pass <code>--allow-account-switch</code> or set <code>CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1</code>.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Start one background session in each repo you dispatch work to, on each Mac, and accept trust while you are at the keyboard. Any script that resumes a <code>claude -p</code> session after you switch accounts needs the flag.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.341, Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.341 · Dec 9</span>
+            <h3>Scheduled and background runs repeat or skip less</h3>
+          </div>
+          <div class="story-body">
+            <p>Scheduled tasks sometimes ran in several sessions at once, or did not run in a background session that was restarted. Background sessions sometimes repeated their first prompt or a tool call after a restart. On macOS they lost sign-in and network access after you logged out of the Mac; they now restart the next time you open <code>claude agents</code>.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If Nash OS has shown a doubled or missing run, update first and watch it for a few days before debugging your own launchd setup. After logging out of a Mac, open <code>claude agents</code> so background sessions come back.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.341, bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Permissions and settings</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Heads up</span>
+            <span class="ver">2.1.341 · Dec 9</span>
+            <h3>Sandboxed commands lose default access to saved logins</h3>
+          </div>
+          <div class="story-body">
+            <p>Sandboxed commands no longer read saved SSH, cloud and similar logins by default. Allow one with <code>sandbox.filesystem.allowRead</code>, or all of them with <code>sandbox.credentials.preset</code> set to <code>"none"</code>. The changelog also says login hiding is paused in Claude Desktop, except with telemetry off, or on third-party providers where Claude Code's own settings turn on the sandbox.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> This matters where you run the sandbox from the terminal. If a sandboxed <code>git push</code>, <code>vercel</code> or <code>supabase</code> command starts failing on auth, allow that one credential path and leave the rest hidden. For a client who wants an AI coding setup, this default is a concrete safety point you can show them.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.341, Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.341 · Dec 9</span>
+            <h3>Auto mode, default mode and settings.json repairs</h3>
+          </div>
+          <div class="story-body">
+            <p>Auto mode denied some actions on models such as Sonnet 5.5 and Haiku 5.5; that is fixed, and its notice about billed safety checks now waits for your answer. Sessions started in auto mode when <code>"defaultMode": "default"</code> sat at the top level of user or managed settings; they now start in manual mode. Claude Code sometimes undid another program's edit to <code>settings.json</code>, and deleted mistyped permission rules before it could warn you.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Open your <code>settings.json</code> on both Macs. If it has a top-level <code>defaultMode</code> of <code>default</code>, new sessions will now prompt where they used to run in auto, so change it if auto is what you want. Re-add any allow rule that went missing, including a <code>mv</code> rule if you added one after yesterday's briefing.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.341, bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Build sessions you can trust</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.341 · Dec 9</span>
+            <h3>Piped test failures are marked failed, and rewinds stay in the worktree</h3>
+          </div>
+          <div class="story-body">
+            <p>Failed Xcode, Swift and Android Gradle test runs were not marked as failed when their output was piped through another command. In the desktop app, Claude could work outside its worktree after you rewound or edited a message, and its <code>pkill</code> commands on macOS sometimes ended other sessions. Memory could grow by a gigabyte or more when Claude edited large files many times in one turn.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> For any iOS work, rerun a suite that passed through a pipe before you rely on it. If you run several desktop sessions at once, update before the next parallel build.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.341, bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Faster</span>
+            <span class="ver">2.1.341 · Dec 9</span>
+            <h3>Compaction writes the summary directly; many plugins load faster</h3>
+          </div>
+          <div class="story-body">
+            <p><code>/compact</code>, auto-compact and <code>/rewind</code> now write the summary without a draft first. Plugins load faster when you have many. Finished agents usually stay ready for up to 4 hours while the agents view is open. If you start typing while "Yes" is selected on a plan, the words go to Claude as feedback. A fix covers compaction failing in conversations with many large images.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Long commercial and site sessions full of frames should stall less. Nothing to change.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.341, improvements and bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">Auto mode tells Claude to stop only the programs it started, unless you ask it to stop another. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">claude.ai connectors that your organization limits now ask before every use for tools without their own setting. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">MCP sign-in picks its local port differently. If a provider accepts only one port, set <code>--callback-port</code>. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">Dialog key hints are lower case, such as <code>enter to confirm</code>. Update scripts that look for the old text. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag feature qh-tag">Changed</span><span class="txt">VS Code: prompts leave the keyboard in the message box, and chats start only in trusted folders. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt"><code>customHeadersHelper</code> adds HTTP headers to model requests, for gateways that need a short-lived token. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">claude.ai/code gets a "Compare against" option in the Changes pane; cloud sessions resume subagents after a restart. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">Claude Tag admins can set a read-only level for github.com repositories. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Remote MCP servers asked you to sign in again after several sessions used them at once. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Images were sometimes dropped from the conversation. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>claude doctor</code>, <code>claude update</code>, <code>/status</code> and plugin installs hung for up to 10 minutes when npm or git did not respond. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>claude --teleport</code> did not accept session links, and <code>/code-review</code> ignored REVIEW.md in cloud sessions. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Web: recurring scheduled tasks were sometimes skipped, and showed as finished while subagents were still working. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Remote Control: phones and the web did not say when a safeguard switched the model. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Claude in Chrome switched to another session's browser. <span class="ver">2.1.341</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Windows: Bash refuses most commands whose backslashes a <code>PreToolUse</code> hook doubled. Matters only if someone runs your hooks on Windows. <span class="ver">2.1.341</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
