@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-10" />
+  <meta name="report:title" content="Attackers are mass-exploiting an ASP.NET flaw, and the Next.js patch is five days out" />
+  <meta name="report:summary" content="A public exploit is hitting an ASP.NET flaw patched this week, Next.js patches land Dec 15, and Vercel and Supabase ship useful changes." />
+  <meta name="report:highlights" content="6" />
+  <title>Attackers are mass-exploiting an ASP.NET flaw, and the Next.js patch is five days out — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Thursday, December 10, 2026</span>
+        <span>◆</span><span>Patch first, then the stack</span>
+      </div>
+      <h1>Attackers are mass-exploiting an ASP.NET flaw, and the Next.js patch is five days out</h1>
+      <p class="standfirst">The Microsoft flaw to worry about changed overnight: attackers are now exploiting the ASP.NET bug on a large scale. Your own stack has no new advisory, and the Next.js release is still set for Tuesday.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Since the Dec 9 edition</span>
+        <span>◆</span><a href="https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">5 days</div><div class="lbl">Until the Next.js security release on Dec 15</div></div>
+      <div class="stat"><div class="num">16.6.0-canary.11</div><div class="lbl">Newest Next.js build, a prerelease</div></div>
+      <div class="stat"><div class="num">0</div><div class="lbl">New stable Next.js releases since Monday</div></div>
+    </div>
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>ASP.NET flaw under mass exploitation</h4><p>CVE-2026-142748 lets attackers run code with no login. Patch, then rotate machine keys.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Next.js patch lands Tuesday</h4><p>Eight high-severity fixes on 16.5.x only. Be there before Dec 15.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Vercel CI can block a bad deploy</h4><p>Required checks now hold a build back from production until they pass.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Speed Insights drops bot traffic</h4><p>Core Web Vitals scores now exclude crawlers and headless browsers.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Custom monitors reach Pro</h4><p>Speed Insights and Web Analytics alerts no longer need Observability Plus.</p></div>
+        <div class="signal"><div class="n">06</div><h4>Supabase opens partner database access</h4><p>Short-lived tokens instead of your password, but they bypass Row Level Security.</p></div>
+      </div>
+    </section>
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Patch first</h2>
+        <article class="story">
+          <div class="story-head"><span class="tag breaking">Active attack</span><span class="ver">Updated Dec 9</span><h3>The ASP.NET flaw from Patch Tuesday is now being mass-exploited</h3></div>
+          <div class="story-body"><p>Brian Krebs reports that CVE-2026-142748 allows remote code execution without a login, and CrowdStrike says attackers are using a public exploit to steal machine keys. Patching alone does not take back a stolen key, so rotate machine keys too.</p><p>The Exchange Server zero-day, CVE-2026-145693, is still being exploited with only a mitigation, and Exchange Server 2016 and 2019 get no fix.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Patch instruction: nothing on Vercel or Supabase is affected. Today, ask any client with a Windows server or an old IIS site who maintains it, and send that person the CVE number with two steps: install the December update, then rotate machine keys. Do not scan or touch a system you were not asked to.</div>
+          <div class="refs"><a href="https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day" target="_blank" rel="noopener">KrebsOnSecurity</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head"><span class="tag breaking">Advisory</span><span class="ver">Dec 15</span><h3>Next.js security release stays on for Tuesday</h3></div>
+          <div class="story-body"><p>The announced set is eight high, one medium and one low severity issue in Next.js and one medium in Vercel&#x27;s integration, fixed on the 16.5.x line. GitHub shows only canary builds since yesterday, up to 16.6.0-canary.11, which is not a target for client sites.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Patch instruction: finish moving every client app to 16.5.x by Friday so Tuesday is a one-line bump. Block an hour on December 15 to bump, deploy and smoke-test each site, and keep proxy.ts as it is.</div>
+          <div class="refs"><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Next.js blog</a> · <a href="https://github.com/vercel/next.js/releases" target="_blank" rel="noopener">GitHub releases</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Your stack</h2>
+        <article class="story">
+          <div class="story-head"><span class="tag feature">Vercel</span><span class="ver">Dec 9</span><h3>Vercel CI tasks can now be required before a deployment reaches production</h3></div>
+          <div class="story-body"><p>Tag tasks with ci in turbo.json, then add Vercel CI under the project&#x27;s Deployment Checks. Production keeps serving the old version until the required tasks pass. A Force Promote button exists for emergencies.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Turn this on for your busiest client app before Tuesday with a build and one smoke test, so the security bump cannot ship broken.</div>
+          <div class="refs"><a href="https://vercel.com/changelog/add-vercel-ci-as-a-deployment-check" target="_blank" rel="noopener">Vercel changelog</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head"><span class="tag improve">Vercel</span><span class="ver">Dec 8–9</span><h3>Speed Insights filters bots, and custom monitors open up to Pro teams</h3></div>
+          <div class="story-body"><p>Speed Insights now uses Vercel Bot Management to exclude bot traffic from Core Web Vitals. Pro and Enterprise teams can set custom monitors on Speed Insights and Web Analytics without Observability Plus; Speed Insights monitors need the Speed Insights Plus package. Existing monitor charges stay at $0.0035 per GB scanned.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Expect some scores to move with no code change, so note today&#x27;s date before you report a gain or a drop to a client. A slow-page alert (for example LCP above 2.5 seconds) is a cheap thing to include in a care plan.</div>
+          <div class="refs"><a href="https://vercel.com/changelog/speed-insights-now-filters-bots-with-vercel-bot-management" target="_blank" rel="noopener">Bot filtering</a> · <a href="https://vercel.com/changelog/create-custom-monitors-for-speed-insights-and-web-analytics" target="_blank" rel="noopener">Custom monitors</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head"><span class="tag new">Supabase</span><span class="ver">Dec 9</span><h3>Supabase starts a Trusted Partner Program for password-free database access</h3></div>
+          <div class="story-body"><p>Approved integrations connect with a short-lived OAuth token and get their own Postgres role, visible in logs and revocable from organization settings. Access is read-only or read-write across the whole database, and both levels bypass Row Level Security. It needs Postgres 17, is invite-only, and launches with Stripe, Stacksync, Grafana, PostgresAI and Dreambase.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Treat granting a partner access like handing over the whole database, because Row Level Security will not limit it. Do not authorize one on a client project without telling the client what it can read.</div>
+          <div class="refs"><a href="https://supabase.com/blog/secure-database-access-for-trusted-partners" target="_blank" rel="noopener">Supabase</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Smaller items</h2>
+        <div class="quickhits"><ul>
+          <li><span class="tag improve qh-tag">Breach</span><span class="txt">Woolworths shut its online store after a cyberattack, as listed in the ByteBrief daily digest. <a href="https://bytebrief.ai/brief/2026-12-09" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 9</span></span></li>
+          <li><span class="tag improve qh-tag">Chips</span><span class="txt">US prosecutors charged three people with diverting Nvidia hardware to China. <a href="https://reuters.com/technology/three-people-charged-with-conspiring-divert-nvidia-technology-china-justice-2026-12-08" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 8</span></span></li>
+          <li><span class="tag improve qh-tag">Robotics</span><span class="txt">Robotics startup Mecka raised $126M at a $1.4B valuation. <a href="https://news.e-ink.me/en/archive/2026-12-09/article/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-ro" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 9</span></span></li>
+          <li><span class="tag improve qh-tag">Hardware</span><span class="txt">Nothing launched $199 earbuds built around note-taking. <a href="https://news.e-ink.me/en/archive/2026-12-09/article/nothing-s-199-notetaking-earbuds-are-the-company-s-first-bet-at-ai-productivity" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 9</span></span></li>
+        </ul></div>
+      </div>
+    </section>
+<div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

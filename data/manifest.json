@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-10",
+    "title": "The Fed raised rates and signaled more, and Friday brings both a funding deadline and the hemp ban",
+    "summary": "The Fed hiked to 4.00%-4.25%, stocks finished flat after a sharp drop, and the Senate has until Friday night to fund the government.",
+    "highlights": 6,
+    "path": "reports/america/2026-12-10.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-10",
+    "title": "Google puts a Gemini agent in front of every business, and Vercel&#x27;s numbers show spend spreading across more models",
+    "summary": "Google&#x27;s agent goes global for businesses, Vercel publishes a year of AI Gateway data, and Nvidia discloses three federal investigations.",
+    "highlights": 6,
+    "path": "reports/general-ai/2026-12-10.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-10",
+    "title": "Google just put an agent in your clients&#x27; office suite: sell the setup and the rules",
+    "summary": "A fixed-fee office-agent setup leads today, followed by a release check for care plans and a one-day job for hemp retailers.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-10.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-10",
+    "title": "Attackers are mass-exploiting an ASP.NET flaw, and the Next.js patch is five days out",
+    "summary": "A public exploit is hitting an ASP.NET flaw patched this week, Next.js patches land Dec 15, and Vercel and Supabase ship useful changes.",
+    "highlights": 6,
+    "path": "reports/general-tech/2026-12-10.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-09",
     "title": "The Fed decides at 2 p.m. with a quarter-point hike priced in, stocks bounced Tuesday, and productivity grew at its fastest pace since 2020",
     "summary": "The Federal Reserve announces its rate decision at 2 p.m. ET with about 95% odds on a quarter-point hike; the S&P 500 rose 0.48% Tuesday and futures are lower this morning; third-quarter productivity rose 4.9%; the House is set to vote on a stopgap funding bill before Friday's deadline; Samsung agreed to buy US cooling maker Modexus for about $14.5 billion; and the federal hemp change that hits North Carolina shops takes effect Friday.",
