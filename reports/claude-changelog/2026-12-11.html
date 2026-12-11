@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-11" />
+  <meta name="report:title" content="2.1.345 resumes failed workflows, stops Claude acting past its own questions, and narrows what auto mode accepts as approval" />
+  <meta name="report:summary" content="One release since the December 10 briefing: 2.1.345 (December 10) adds workflow resume, halts a reply's other planned actions once Claude asks you something, honors remembered go-aheads again, and fixes scheduled-task subagents that redid the whole task." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.345 resumes failed workflows, stops Claude acting past its own questions, and narrows what auto mode accepts as approval — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Friday, December 11, 2026</span>
+        <span>◆</span><span>Covers 2.1.345</span>
+      </div>
+      <h1>2.1.345 resumes failed workflows, stops Claude acting past its own questions, and narrows what auto mode accepts as approval</h1>
+      <p class="standfirst">One release landed since yesterday's briefing: 2.1.345, dated December 10. It is a large one, and the parts that touch your daily work are workflow resume, three changes to how Claude decides when to act, and a fix for scheduled-task subagents that redid the whole task.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: after 2.1.341 (December 9) through 2.1.345 (December 10)</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">1</div><div class="lbl">Release in the window</div></div>
+      <div class="stat"><div class="num">52</div><div class="lbl">Bug fixes listed</div></div>
+      <div class="stat"><div class="num">42</div><div class="lbl">Additions and changes listed</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Failed or stopped workflows can resume</h4><p>Press <code>p</code> in <code>/workflows</code>. Agents that had finished don't run again.</p></div>
+        <div class="signal"><div class="n">02</div><h4>A question now halts the rest of the reply</h4><p>Other actions Claude had planned in the same reply no longer run. It decides again once you answer.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Remembered go-aheads work again</h4><p>Claude can act on a standing instruction you asked it to remember, such as "always push after you commit", without asking each time.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Auto mode accepts fewer approvals</h4><p>Hooks of skills, commands and agents can no longer approve. Sandboxed Bash commands are checked like any other.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Scheduled-task subagents stop redoing the whole task</h4><p>Subagents in a scheduled task were handed the full task and sometimes did all of it. Fixed.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Workflows and unattended runs</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.345</span>
+            <h3>Resume a workflow that failed or that you stopped</h3>
+          </div>
+          <div class="story-body">
+            <p>Press <code>p</code> in <code>/workflows</code> to resume a workflow that failed or that you stopped. The changelog says agents that had finished don't run again.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> A multi-agent run that dies at agent seven of nine used to mean paying for all nine again. On the next long fan-out, such as a site-wide review for Bisque or Sonderwerks, stop it when one agent goes wrong, fix the cause, and resume.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.345, Added</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.345</span>
+            <h3>Subagents in a scheduled task no longer get the whole task</h3>
+          </div>
+          <div class="story-body">
+            <p>Subagents started inside a scheduled task were receiving the whole task and sometimes doing all of it (<a href="https://github.com/anthropics/claude-code/issues/115578" target="_blank" rel="noopener">anthropics/claude-code#115578</a>). That is fixed.</p>
+            <p>On the cloud side, one-time, Run now and API-triggered scheduled runs that hit a temporary problem while starting are now retried in most cases instead of failing.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Your scheduled scouts and stewards that delegate to subagents were exposed to duplicate work: a second commit, a second report, a second push. If any of them double-filed in the past weeks, this is a possible cause. Update, then watch the next few runs for a single clean output.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.345, bug fixes and improvements</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.345</span>
+            <h3>Background hooks that fail now tell you</h3>
+          </div>
+          <div class="story-body">
+            <p>Background hooks were failing silently. You now see when one fails, and Claude receives the message of an <code>async</code> hook that exits with code 2. Two related fixes: project hooks got the wrong <code>$CLAUDE_PROJECT_DIR</code> after <code>/cd</code>, and a CLAUDE.md created by a <code>SessionStart</code> hook wasn't being read.</p>
+            <p>Tool, permission and Stop hooks also now receive <code>model</code> and <code>context_window.context_window_size</code>.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If you run any hook in the background, expect to see failures after updating that were already happening unseen. Read them once and fix or remove the hook. The new <code>model</code> field lets a Stop hook log which model did the work, which is useful for the Nash OS run log.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.345, bug fixes and Added</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> How Claude decides when to act</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Changed</span>
+            <span class="ver">2.1.345</span>
+            <h3>After Claude asks you a question, the rest of that reply doesn't run</h3>
+          </div>
+          <div class="story-body">
+            <p>When Claude asks you a question, other actions it had planned in the same reply no longer run. Claude decides again with your answer in hand.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> This closes the case where Claude asked "should I deploy to production?" and ran the edit or the push in the same breath. On client repos, a question now means a real stop. Unattended runs with nobody to answer will stall at the question, so keep scheduled prompts explicit about what needs no confirmation.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.345, Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Changed</span>
+            <span class="ver">2.1.345</span>
+            <h3>Auto memory honors a go-ahead you asked it to remember</h3>
+          </div>
+          <div class="story-body">
+            <p>Claude can again act on a go-ahead that you asked it to remember, without asking each time. The changelog's example is "always push after you commit".</p>
+            <p>A separate fix: Claude was still saving memories in an open conversation after you turned auto-memory off.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Standing permissions you wrote into memory count again. Check the ones you have saved and make sure each is still one you want acted on without a prompt, since the Vercel scope rule is the kind of thing that should never be a blanket yes.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.345, Changed and bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Behavior change</span>
+            <span class="ver">2.1.345</span>
+            <h3>Auto mode ignores approvals from skill, command and agent hooks</h3>
+          </div>
+          <div class="story-body">
+            <p>Auto mode now ignores approvals that come from hooks of skills, commands and agents. Hooks in your settings and in plugins can still approve.</p>
+            <p>Auto mode also checks sandboxed Bash commands like any other: <code>sandbox.autoAllowBashIfSandboxed</code> no longer approves them, and an ask rule on all of <code>Bash</code> asks for them too.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If any of your skills carry a hook that approves tool calls, it stops working in auto mode after this update. Move that approval into <code>settings.json</code> or a plugin. Expect more prompts on sandboxed Bash if you relied on the auto-allow setting.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.345, Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Changed</span>
+            <span class="ver">2.1.345</span>
+            <h3>Plan mode: Claude picks its own agents and suggests planning less often</h3>
+          </div>
+          <div class="story-body">
+            <p>Claude now decides whether to use Explore and Plan agents, and suggests plan mode only when the right approach is unclear.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Fewer plan-mode detours on small client fixes. If you want a plan on a bigger build, ask for it by name.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.345, Changed</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Cost and install</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.345</span>
+            <h3>Fast mode now says it draws from usage credits</h3>
+          </div>
+          <div class="story-body">
+            <p>Subscribers get a notice that fast mode draws from usage credits: at startup when it's on, and in <code>/fast</code>. Remote Control also gets a Fast mode switch in the model menu at claude.ai/code, in sessions where fast mode is available (requires Claude Code v2.1.340 or later).</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If fast mode is on by default anywhere, you have been spending credits on it. Check <code>/fast</code> once and leave it off for scheduled runs.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.345, Added</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.345</span>
+            <h3>npm install on Node 18 and 20 was installing a June version</h3>
+          </div>
+          <div class="story-body">
+            <p><code>npm install</code> on Node.js 18 and 20 was installing 2.1.197, which the changelog calls a version from June. Unless you pin a version, you now get the current one.</p>
+            <p>Also fixed: conversations stuck on "Prompt is too long" when your MCP tools are too large for one request (<a href="https://github.com/anthropics/claude-code/issues/102389" target="_blank" rel="noopener">anthropics/claude-code#102389</a>).</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Run <code>claude --version</code> on both Macs and inside any CI job or container that installs Claude Code through npm. A box on Node 18 or 20 may be months behind. The MCP fix matters to you directly given how many connectors your sessions load.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.345, bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag new qh-tag">New</span><span class="txt">Messages that safeguards flag as cryptanalysis switch models automatically: Fable 5.2 to Fable 5.1, Opus 5.5 to Opus 5. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">Shift-click selects text in fullscreen mode without dragging, in terminals that pass Shift-clicks through. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">VS Code: Claude can see your recent terminal commands with their output and list your open tabs; permission rules can make each ask or turn it off. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">Claude Code on the web: a message box in a running subagent's panel in most new cloud and Remote Control sessions (Remote Control needs v2.1.339 or later). <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag improve qh-tag">Changed</span><span class="txt"><code>/release-notes</code> is now <code>/changelog</code>, shows what's new since your last update and can be searched. The old name still works. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag improve qh-tag">Changed</span><span class="txt"><code>claude login</code> and <code>claude logout</code> now point you to <code>claude auth login</code> and <code>claude auth logout</code> instead of starting a session. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag improve qh-tag">Changed</span><span class="txt">Computer use on macOS: when you type a new prompt, Claude can again use the apps you allowed in the last 24 hours. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag improve qh-tag">Changed</span><span class="txt">Claude Desktop: when only <code>allowedWorkspaceFolders</code> turns the sandbox on, sandboxed commands in the Code tab can again read saved SSH and cloud logins. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag improve qh-tag">Changed</span><span class="txt">Claude Tag in Slack moved from beta to generally available on Team and Enterprise plans. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">Startup: the prompt can appear up to 2 seconds sooner. Automatic session titles now name the goal of the work. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Rewind overwrote your own changes to a file after Claude's edit to it was refused. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Worktree sessions and subagents refused ordinary Bash commands such as loops and <code>source</code>; parallel subagents' Bash waited for minutes where <code>git status</code> is slow. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Subagent worktrees stayed locked after background work ended, or were deleted when a message arrived as the subagent finished. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Claude waited for background agents that had already finished after a rewind, retry or edit; long background sessions stalled on the first turn after a restart. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">MCP servers were skipped for up to 15 minutes after you corrected their settings; long calls to local MCP servers timed out on wake from sleep. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Stopping a local MCP server sometimes ended an unrelated program on macOS and Linux. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">"Unknown skill" errors when Claude called a skill it had just saved in an existing skills folder. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>/code-review</code> asked for permission at every read when the branch or commit wasn't checked out. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Pictures and documents were removed from the conversation without notice when the API refused one. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Cloud and Remote Control sessions sometimes waited forever on a permission prompt, ignored a model switch, or replaced the permission mode you picked. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">macOS asked for folder access for no clear reason when you started Claude Code in your home folder. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">VS Code: pressing Enter twice after typing a message under a permission prompt approved the request. <span class="ver">2.1.345</span></span></li>
+            <li><span class="tag improve qh-tag">Skip</span><span class="txt">Not covered here: managed-settings, Bedrock, Vertex, Foundry, Workforce Identity, Windows and self-hosted runner items, including several breaking changes for runner operators. None look relevant to a solo Mac setup on a Claude subscription. <span class="ver">2.1.345</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
