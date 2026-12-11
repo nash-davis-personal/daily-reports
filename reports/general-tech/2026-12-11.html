@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-11" />
+  <meta name="report:title" content="Patch Node.js: 17 CVEs fixed, four rated high. Supabase CLI v3 will break CI scripts without --yes" />
+  <meta name="report:summary" content="Node.js security releases fix 17 CVEs, Next.js 16.5.1 ships as a bug-fix release, Supabase CLI v3 changes defaults, and a second IIS flaw is under attack." />
+  <meta name="report:highlights" content="6" />
+  <title>Patch Node.js: 17 CVEs fixed, four rated high. Supabase CLI v3 will break CI scripts without --yes — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Friday, December 11, 2026</span>
+        <span>◆</span><span>Seven stories</span>
+      </div>
+      <h1>Patch Node.js: 17 CVEs fixed, four rated high. Supabase CLI v3 will break CI scripts without --yes</h1>
+      <p class="standfirst">Node.js shipped security releases on December 9 that the last two editions missed. There is no new Next.js, React, Tailwind, Vite or Vercel advisory today, and the Next.js security release is still set for Tuesday, December 15.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Since the Dec 10 edition</span>
+        <span>◆</span><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">17</div><div class="lbl">CVEs fixed in the Node.js December security releases</div></div>
+      <div class="stat"><div class="num">51+</div><div class="lbl">Next.js advisories published in 2026, per the Next.js team</div></div>
+      <div class="stat"><div class="num">3,247</div><div class="lbl">Servers Huntress counted as hit through the ASP.NET flaw</div></div>
+    </div>
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Node.js 22.24.0, 24.24.0, 26.15.0</h4><p>Four high-severity fixes covering HTTP/2, TLS and certificate checks. Update local and CI.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Next.js 16.5.1 is the new stable</h4><p>Bug fixes only. The security release is unchanged for Dec 15.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Supabase CLI v3 changes defaults</h4><p>Commands run locally unless you pass --remote, and CI fails without --yes.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Second IIS flaw under attack</h4><p>Microsoft shipped an emergency patch. The earlier ASP.NET flaw has hit more than 3,200 servers.</p></div>
+        <div class="signal"><div class="n">05</div><h4>orjson has no fix</h4><p>A Python JSON library with about 238M monthly downloads has unpatched memory flaws.</p></div>
+        <div class="signal"><div class="n">06</div><h4>Agent checkout reaches small-store platforms</h4><p>Google's commerce protocol adds Shopify, WooCommerce, Stripe and PayPal integrations.</p></div>
+      </div>
+    </section>
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Your stack: patch and check</h2>
+        <article class="story">
+          <div class="story-head"><span class="tag breaking">Security</span><span class="ver">Dec 9</span><h3>Node.js security releases fix 17 CVEs across 22.x, 24.x and 26.x</h3></div>
+          <div class="story-body"><p>The fixed versions are v22.24.0, v24.24.0 and v26.15.0. Four issues are rated high: an HTTP/2 use-after-free that lets a remote client crash the process (CVE-2026-143941), a TLS client that stays marked authorized after renegotiating to a different certificate (CVE-2026-143942), a bracketed IPv6 address that skips certificate name matching (CVE-2026-143943), and a crafted PEM public key that blocks the event loop (CVE-2026-143948). Twelve more are medium and one is low.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Vercel manages the runtime for deployed functions, so the work on your side is your laptop, the desk Mac, any GitHub Actions runner that pins a Node version, and anything self-hosted such as the briefing and podcast scripts. Run <code>node -v</code> in each place and move to the patched release on your line.</div>
+          <div class="refs"><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases" target="_blank" rel="noopener">Node.js</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head"><span class="tag improve">Release</span><span class="ver">Dec 10</span><h3>Next.js 16.5.1 ships, and the team explains how it tests releases</h3></div>
+          <div class="story-body"><p>Version 16.5.1 is marked Latest on GitHub. It backports bug fixes and nothing in it is labeled security. The advisories page has no new entries since November 3. A blog post published the same day counts Next.js advisories at 6 in 2024, 14 in 2025 and more than 51 in 2026, and describes daily canary benchmarks across 48 app fixtures.</p><p>The post also reports a new full-app eval where frontier models pass 10% to 41% of tasks on the first try on 16.5.1. It repeats two commands: <code>npx next upgrade --agent=latest</code> and <code>npx next upgrade --ci</code>, which sets up a scheduled GitHub Actions upgrade pull request.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Take 16.5.1 now only if one of its fixes affects you. Otherwise wait and upgrade once on Tuesday when the security release lands. The <code>--ci</code> command is worth setting up on each client repo this weekend so Tuesday's patch arrives as a pull request.</div>
+          <div class="refs"><a href="https://github.com/vercel/next.js/releases/tag/v16.5.1" target="_blank" rel="noopener">GitHub release</a> · <a href="https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release" target="_blank" rel="noopener">Next.js blog</a> · <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">Advisories</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head"><span class="tag feature">Tooling</span><span class="ver">Dec 10</span><h3>Supabase CLI v3 runs locally by default, and Connected Logs ties each log line to a request and a user</h3></div>
+          <div class="story-body"><p>In CLI v3, commands act on the local stack unless you pass <code>--remote</code>. Remote changes ask for confirmation with a default of No, and coding agents cannot confirm. CI scripts fail without <code>--yes</code>, for example <code>supabase db push --yes --remote</code>. Flags and environment variables now override config file values, <code>[inbucket]</code> is renamed <code>[local_smtp]</code>, and new projects get <code>config.jsonc</code> from 3.4.0.</p><p>Connected Logs attaches a request ID, auth user ID, session ID and trace ID to each log line. The dashboard gets Timeline and User tabs and the MCP server gets a read-only <code>query_logs</code> tool. Supabase says usage-based log pricing starts in 2027. Its Terraform provider entered beta today at v1.12.0.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Check which CLI version each project and CI job installs before your next migration, because an unpinned install will pick up v3 and stop at the prompt. The agent rule is a good one for you: Claude Code can read logs and run read-only queries, and it cannot push to a client's production database without you.</div>
+          <div class="refs"><a href="https://supabase.com/blog/supabase-cli-v3-agentic-debugging" target="_blank" rel="noopener">Supabase CLI v3</a> · <a href="https://supabase.com/blog/connected-logs-find-the-root-cause-faster" target="_blank" rel="noopener">Connected Logs</a> · <a href="https://supabase.com/changelog/supabase-terraform-provider-beta" target="_blank" rel="noopener">Terraform beta</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Security beyond your stack</h2>
+        <article class="story">
+          <div class="story-head"><span class="tag breaking">Exploited</span><span class="ver">Dec 10–11</span><h3>Microsoft ships an emergency patch for a second IIS flaw as the ASP.NET attack count passes 3,200 servers</h3></div>
+          <div class="story-body"><p>The new flaw, CVE-2026-105519, is a path bug in IIS that an unauthenticated attacker can reach with one request when a site uses ASP.NET Forms authentication with config-based access rules. Microsoft confirms it is being exploited and CISA set a December 13 deadline for federal agencies. On the earlier ASP.NET flaw covered this week, Huntress counted 3,247 servers across about 2,945 organizations by Thursday night. Attackers are stealing machine keys and leaving web shells, ransomware stagers and a hidden admin account whose name starts with "svc_iis". This rests on The Hacker News reporting. Microsoft's advisory was not opened.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> None of your builds run on IIS. It strengthens the case made in yesterday's Money Moves for moving an old Windows-hosted site to Vercel, and the order of operations stays the same: the owner patches and rotates keys first.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html" target="_blank" rel="noopener">The Hacker News</a> · <a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html" target="_blank" rel="noopener">Attack count</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head"><span class="tag improve">Advisory</span><span class="ver">Dec 10</span><h3>orjson, a Python JSON library with about 238M monthly downloads, has unpatched memory-corruption flaws</h3></div>
+          <div class="story-body"><p>Trail of Bits and OpenAI disclosed several flaws, including a weak cache hash that can make one user's signed token read as another's (CVE-2026-111182) and two heap overflows. No fixed release exists and downgrading does not help. The advice is to handle untrusted data with Python's built-in <code>json</code> module or pydantic_core, or use Trail of Bits' temporary fork. No attacks in the wild are reported.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Your client apps are TypeScript, so this likely misses them. If any Python service sits behind a product, such as a FastAPI helper, run <code>pip show orjson</code> to see whether it came in as a dependency.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html" target="_blank" rel="noopener">The Hacker News</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Platforms and money</h2>
+        <article class="story">
+          <div class="story-head"><span class="tag feature">Commerce</span><span class="ver">Dec 10</span><h3>Google's agent checkout protocol adds YouTube ads and the platforms small stores use</h3></div>
+          <div class="story-body"><p>Checkout through Google Pay on YouTube ads goes generally available in the US this week, with products pulled from the merchant's Merchant Center feed. Google is adding Universal Commerce Protocol integrations with BigCommerce, PayPal, Salesforce, Shopify, Stripe and WooCommerce, and Shopify's version expands to all merchants in the US, Canada and Australia. Adyen says AI agents made up under 0.5% of online retail transactions over Black Friday and Cyber Monday.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Agent-driven sales are tiny today, and the plumbing is arriving on the platforms your retail clients already use. The work that pays now is a clean product feed: correct titles, prices, stock and images in Merchant Center. That helps ordinary Google Shopping results as well.</div>
+          <div class="refs"><a href="https://techcrunch.com/2026/12/10/google-updates-its-shopping-protocol-to-let-users-buy-directly-from-youtube-ads/" target="_blank" rel="noopener">TechCrunch</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head"><span class="tag improve">Markets</span><span class="ver">Dec 10</span><h3>Nvidia gives back its whole post-Huang rally, Affirm gets a bank charter, Amazon books 70 launches</h3></div>
+          <div class="story-body"><p>Nvidia closed at $125.57, down 5.5% and four cents above its level before Jensen Huang returned as chief executive on November 23. The FDIC approved deposit insurance for Affirm Bank, a Nevada industrial bank due to open in July 2027. Amazon signed for more than 70 launches with Relativity Space for its Leo satellites starting in 2028.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> No action. Affirm becoming a bank is one to watch for clients who sell higher-ticket items, since pay-over-time at checkout tends to get cheaper for merchants when the lender holds its own deposits.</div>
+          <div class="refs"><a href="https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://www.cnbc.com/2026/12/10/affirm-fdic-bank-approval.html" target="_blank" rel="noopener">CNBC on Affirm</a> · <a href="https://www.cnbc.com/2026/12/10/amazon-relativity-space-leo-launches.html" target="_blank" rel="noopener">CNBC on Amazon</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Smaller items</h2>
+        <div class="quickhits"><ul>
+          <li><span class="tag improve qh-tag">Vercel</span><span class="txt">Vercel now deploys GitHub repositories that use the SHA-256 object format on all plans with no setup change. <a href="https://vercel.com/changelog/github-sha-256-repositories-are-now-supported-on-vercel" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 10</span></span></li>
+          <li><span class="tag improve qh-tag">Agents</span><span class="txt">GitLab has served a hidden block of instructions for AI coding agents on issue pages since 19.2, with no setting to remove it. GitLab softened the wording after disclosure. Treat any fetched page as untrusted input for your agents. <a href="https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 11</span></span></li>
+          <li><span class="tag improve qh-tag">Cloudflare</span><span class="txt">Artifacts, Cloudflare's Git-compatible versioned storage, is generally available with a free tier of 1,000 operations a day and 100 MB. <a href="https://developers.cloudflare.com/changelog/post/2026-12-10-artifacts-ga/" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 10</span></span></li>
+          <li><span class="tag improve qh-tag">Consumer</span><span class="txt">Rocket Money will pay $27.5M to settle claims by the FTC and five states, North Carolina among them, over inflated savings claims and a cancellation flow of up to 15 screens. Keep client cancel flows short. <a href="https://techcrunch.com/2026/12/10/rocket-money-promised-subscription-savings-now-its-paying-27-5m-to-settle-ftc-claims/" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 10</span></span></li>
+          <li><span class="tag improve qh-tag">Servers</span><span class="txt">Apache HTTP Server 2.4.72 fixes 14 flaws, one critical in mod_http2 that needs settings that are off by default. <a href="https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 10</span></span></li>
+        </ul></div>
+      </div>
+    </section>
+<div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

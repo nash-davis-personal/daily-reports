@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-11",
+    "title": "Dow falls 1,587 points, inflation prints 3.7%, and government funding runs out at midnight",
+    "summary": "Stocks fell about 3% Thursday, November CPI came in at 3.7%, the Senate is due to vote on a stopgap today, and the federal hemp THC limit is now in effect.",
+    "highlights": 6,
+    "path": "reports/america/2026-12-11.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-11",
+    "title": "Claude Duet opens to every paid plan, and Google ships speech models built for phone calls",
+    "summary": "Anthropic drops the Duet waitlist, Google releases Gemini Transcribe for live calls, and Anthropic raises two risk ratings while a data center meant for it is paused.",
+    "highlights": 6,
+    "path": "reports/general-ai/2026-12-11.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-11",
+    "title": "Small, fixed-price jobs for a nervous week: clean product feeds, a sharper Front Desk, and patching as a service",
+    "summary": "Six moves ranked by fit, led by a product feed tune-up for retail clients as Google's agent checkout reaches Shopify and WooCommerce.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-11.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-11",
+    "title": "Patch Node.js: 17 CVEs fixed, four rated high. Supabase CLI v3 will break CI scripts without --yes",
+    "summary": "Node.js security releases fix 17 CVEs, Next.js 16.5.1 ships as a bug-fix release, Supabase CLI v3 changes defaults, and a second IIS flaw is under attack.",
+    "highlights": 6,
+    "path": "reports/general-tech/2026-12-11.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-10",
     "title": "The Fed raised rates and signaled more, and Friday brings both a funding deadline and the hemp ban",
     "summary": "The Fed hiked to 4.00%-4.25%, stocks finished flat after a sharp drop, and the Senate has until Friday night to fund the government.",
