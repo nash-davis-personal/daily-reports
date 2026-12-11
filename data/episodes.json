@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-11",
+    "title": "TSD Daily — Friday, December 11, 2026",
+    "summary": "Claude Duet opens to all paid plans, Google ships a phone-call speech model, Node.js patches 17 CVEs, stocks drop 3% with funding due at midnight, and a product feed tune-up leads Money Moves.",
+    "file": "audio/2026-12-11.mp3",
+    "durationSec": 355,
+    "bytes": 4265037
+  },
+  {
     "date": "2026-12-04",
     "title": "TSD Daily — Friday, December 4, 2026",
     "summary": "Cognition hits 78 billion on security agents, Next.js ships eight high-severity fixes on Dec 15, jobs day before a near-certain Fed hike, and the Patch Day money move.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-08-11.mp3",
     "durationSec": 417,
     "bytes": 5003469
-  },
-  {
-    "date": "2026-08-10",
-    "title": "TSD Daily — Monday, August 10, 2026",
-    "summary": "An AI agent found a missing authorization check in a gym's booking API and deleted a stranger's reservation, white text in a PDF is enough to drain Jira through Atlassian's Rovo, Meta open-weighted a 30B model that runs on one GPU, Oregon set an all-time record for acres burned, and July inflation lands Wednesday.",
-    "file": "audio/2026-08-10.mp3",
-    "durationSec": 405,
-    "bytes": 4860909
   }
 ]
