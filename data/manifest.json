@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-12.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-12",
+    "title": "2.1.346 makes failed claude -p skills exit with an error, stops a worktree deletion that took uncommitted work, and fixes subagents that quit early",
+    "summary": "One release since the December 11 briefing: 2.1.346 (December 11) changes the exit code when a skill can't build its prompt in claude -p, fixes background-session deletion removing a shared worktree, and fixes subagents and long commands ending early.",
+    "highlights": 5,
+    "path": "reports/claude-changelog/2026-12-12.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",

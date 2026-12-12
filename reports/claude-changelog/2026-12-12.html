@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-12" />
+  <meta name="report:title" content="2.1.346 makes failed claude -p skills exit with an error, stops a worktree deletion that took uncommitted work, and fixes subagents that quit early" />
+  <meta name="report:summary" content="One release since the December 11 briefing: 2.1.346 (December 11) changes the exit code when a skill can't build its prompt in claude -p, fixes background-session deletion removing a shared worktree, and fixes subagents and long commands ending early." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.346 makes failed claude -p skills exit with an error, stops a worktree deletion that took uncommitted work, and fixes subagents that quit early — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Saturday, December 12, 2026</span>
+        <span>◆</span><span>Covers 2.1.346</span>
+      </div>
+      <h1>2.1.346 makes failed <code>claude -p</code> skills exit with an error, stops a worktree deletion that took uncommitted work, and fixes subagents that quit early</h1>
+      <p class="standfirst">One release landed since yesterday's briefing: 2.1.346, dated December 11. It is mostly fixes, and the ones worth your time cover lost work, subagents that quit early, and headless runs that reported success after failing.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: after 2.1.345 (December 10) through 2.1.346 (December 11)</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">1</div><div class="lbl">Release in the window</div></div>
+      <div class="stat"><div class="num">58</div><div class="lbl">Bug fixes listed</div></div>
+      <div class="stat"><div class="num">25</div><div class="lbl">Additions, changes and improvements listed</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Broken skills now fail loudly in <code>claude -p</code></h4><p>With text or JSON output, the command exits with status 1 when a skill or custom command can't build its prompt. It used to exit 0.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Deleting a background session could delete another session's work</h4><p>A worktree that another session was using went with it, uncommitted changes included. Fixed.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Subagents stop ending early without a result</h4><p>This happened after they started a Monitor. Some also lost their task when resumed.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Claude stops undoing your edits</h4><p>It sometimes reverted your changes to a file it wrote after you mentioned only some lines of that file.</p></div>
+        <div class="signal"><div class="n">05</div><h4><code>claude mcp get</code> hides secrets</h4><p>Secret header and environment values now print as <code>[REDACTED]</code>. Scripts that read them will break.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Unattended runs</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Behavior change</span>
+            <span class="ver">2.1.346</span>
+            <h3><code>claude -p</code> exits 1 when a skill or command can't build its prompt</h3>
+          </div>
+          <div class="story-body">
+            <p>With text or JSON output, <code>claude -p</code> now exits with status 1 when a skill or custom command can't build its prompt, such as when its shell command fails. Before this it exited 0, so a script saw success.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Any script that calls a skill through <code>claude -p</code> and checks the exit code could have been logging broken runs as good ones. After updating, a job that turns red was probably failing already. Read its output before you blame the update.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.346, Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.346</span>
+            <h3>Subagents and long commands no longer get cut off</h3>
+          </div>
+          <div class="story-body">
+            <p>Subagents were ending early, without a result, after they started a Monitor, and sometimes lost their task when resumed. Skills with <code>context: fork</code> reported only success even when their agent hit <code>maxTurns</code>.</p>
+            <p>Separately, commands with a <code>timeout</code> over 10 minutes were being stopped early in <code>claude -p</code>, the Agent SDK and cloud sessions.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Long builds, video renders and full test suites in headless runs are the exposed cases. If you split a job up or added a retry to get around the early stop, try the single long command again after updating.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.346, bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Protecting work in progress</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.346</span>
+            <h3>Deleting a background session no longer takes a shared worktree with it</h3>
+          </div>
+          <div class="story-body">
+            <p>Deleting a background session in <code>claude agents</code> also deleted a worktree that another session was using, along with its uncommitted changes.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Until you update, run <code>git worktree list</code> and commit anything loose before deleting sessions on a client repo. The changelog describes no way to recover what was lost.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.346, bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.346</span>
+            <h3>Claude stops reverting edits you made by hand</h3>
+          </div>
+          <div class="story-body">
+            <p>Claude sometimes undid your edits to a file it wrote, after you mentioned only some lines of that file. In VS Code, changes you made in the diff were dropped when you answered Yes in the terminal, and Claude's edit could go missing from an open file if you typed in it at the same time.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> This is the bug where copy or spacing you fixed yourself comes back wrong a few turns later. On client sites, commit your hand edits before handing the file back to Claude, and check the diff on recent Bisque, Studio C and Sonderwerks work if something looks reverted.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.346, bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.346</span>
+            <h3>Compaction and Esc lose less of the conversation</h3>
+          </div>
+          <div class="story-body">
+            <p>Claude often ignored your next message after you pressed Esc on <code>/compact</code> or a <code>!</code> command. “Summarize from here” in <code>/rewind</code> could lose part of the conversation, and summaries were cut off when the model reached its output limit.</p>
+            <p>Long conversations also failed with “Prompt is too long” after a large <code>CLAUDE.md</code> changed.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Long build sessions should hold their instructions better through a compaction. Keep decisions that matter in a file anyway.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.346, bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Secrets, hooks and the sandbox</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Behavior change</span>
+            <span class="ver">2.1.346</span>
+            <h3><code>claude mcp get</code> redacts tokens</h3>
+          </div>
+          <div class="story-body">
+            <p><code>claude mcp get</code> now hides secret header and environment values, such as <code>Authorization</code> tokens. Scripts that read them get <code>[REDACTED]</code>.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Good for screen shares and for transcripts, where a token used to land in plain text. If a helper script pulls a key this way, point it at the place the key is stored.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.346, Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Changed</span>
+            <span class="ver">2.1.346</span>
+            <h3>Auto mode checks edits to your hook scripts</h3>
+          </div>
+          <div class="story-body">
+            <p>Auto mode now checks Claude's edits to the scripts that your <code>PreToolUse</code> and <code>PermissionRequest</code> hooks run.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> A guard hook is only as good as the script behind it, and in auto mode Claude's edits to that script now get checked. The entry names auto mode only, so don't count on it in sessions that bypass permissions. Keep guard scripts in git so a change shows up in a diff.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.346, Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.346</span>
+            <h3>Sandboxed commands on macOS can create git repositories</h3>
+          </div>
+          <div class="story-body">
+            <p>With <code>sandbox.allowNewRepositories</code> on, sandboxed commands can clone or create git repositories inside your project. The sandbox on macOS and Linux also now keeps Claude Code's own program read-only, so projects that install Claude Code or the Agent SDK need <code>npm ci</code> run outside the sandbox.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Only relevant if you turn the sandbox on. If you do, this setting covers scaffolding a new client project that starts with a clone or <code>git init</code>.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.346, Added and Changed</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag improve qh-tag">Changed</span><span class="txt">Results of background MCP tools over 50,000 characters are saved to a file, which uses less context. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">macOS: home-folder searches cause fewer “access data from other apps” prompts. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">npm 12: when npm skips the install script, the error gives the command that fixes it. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">Cloud sessions: when your network settings block a site, Claude can use an allowed official source or ask you to allow the site. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt"><code>claude plugin uninstall</code> and <code>/plugin</code> warn when a plugin's saved options or secrets may not have been deleted. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">VS Code: support for MCP servers that ask you to open a link, such as a sign-in page. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">macOS: “Not logged in” at startup, and remote MCP servers asking for sign-in again, when the keychain is slow. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Claude didn't see changes to an MCP server's tools until it reconnected, when the server doesn't declare <code>tools.listChanged</code>. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Stop didn't end a <code>/loop</code> that sets its own pace, and an old message sometimes ran again, in cloud and self-hosted sessions. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Claude still started workflows after you turned Ultracode off in a compacted conversation. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>/code-review</code> of a branch in a shallow clone reported changes the branch never made. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Claude didn't get a folder's <code>AGENTS.md</code> after you used <code>/cd</code> to enter it. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Picking a built-in command such as <code>/login</code> in the <code>/</code> menu ran a skill of the same name. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Remote Control: messages typed in a terminal were lost when the Claude app opened the same conversation again. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Git over SSH failed in the sandbox despite <code>allowRead</code> on your key, in some <code>~/.ssh</code> setups. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>cp</code> and <code>sed</code> asked for edit permission in skill and agent folders when they only read them. <span class="ver">2.1.346</span></span></li>
+            <li><span class="tag improve qh-tag">Skip</span><span class="txt">Left out: most OpenTelemetry, LLM gateway, Bedrock, Vertex, Windows, Linux and self-hosted runner items, plus smaller VS Code fixes. None look relevant to a solo Mac setup on a Claude subscription. <span class="ver">2.1.346</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
