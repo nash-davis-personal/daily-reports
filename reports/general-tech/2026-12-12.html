@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-12" />
+  <meta name="report:title" content="Patch Vite now: attackers are running code on exposed dev servers and hunting for AI keys" />
+  <meta name="report:summary" content="A critical Vite dev server flaw is under active attack and on the CISA list, the Next.js security release is three days out, and Vercel will require two-factor login for every account by January 20." />
+  <meta name="report:highlights" content="6" />
+  <title>Patch Vite now: attackers are running code on exposed dev servers and hunting for AI keys — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Saturday, December 12, 2026</span>
+        <span>◆</span><span>Six stories</span>
+      </div>
+      <h1>Patch Vite now: attackers are running code on exposed dev servers and hunting for AI keys</h1>
+      <p class="standfirst">CISA added a critical Vite flaw to its exploited list yesterday, and the attackers are after the exact credentials a solo AI builder keeps on a laptop. The scheduled Next.js security release is still set for Tuesday.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Since the Dec 11 edition</span>
+        <span>◆</span><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">9.1</div><div class="lbl">Severity score out of 10 for the Vite flaw, CVE-2026-140097</div></div>
+      <div class="stat"><div class="num">10</div><div class="lbl">Next.js vulnerabilities due to be fixed on December 15, eight rated high</div></div>
+      <div class="stat"><div class="num">Jan 20</div><div class="lbl">Date Vercel starts requiring two-factor login on every account</div></div>
+    </div>
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Vite is being exploited</h4><p>Fixed in 8.3.7, 8.2.5, 8.1.7, 7.3.8 and 6.4.6. Only servers exposed to a network are at risk.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Next.js patch lands Tuesday</h4><p>Eight high, one medium, one low. Fixes come on the 16.5 line.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Vercel requires two-factor</h4><p>Without an authenticator app you lose the dashboard, CLI and API once it applies.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Supabase Realtime Replay is GA</h4><p>Messages can be stored for up to 72 hours and replayed when a client reconnects.</p></div>
+        <div class="signal"><div class="n">05</div><h4>GitHub raises its breach count</h4><p>About 4,300 internal repositories, and some enterprise customer details.</p></div>
+        <div class="signal"><div class="n">06</div><h4>HCP Terraform is still offline</h4><p>HashiCorp confirms a small subset of customers were affected.</p></div>
+      </div>
+    </section>
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Your stack: patch and prepare</h2>
+        <article class="story">
+          <div class="story-head"><span class="tag breaking">Exploited</span><span class="ver">Dec 11</span><h3>Vite dev servers are being attacked through CVE-2026-140097</h3></div>
+          <div class="story-body"><p>One HTTP request to an exposed Vite dev server can read files and run code. CISA put it on the known-exploited list on December 11 with a December 14 deadline for federal agencies. The flaw affects servers opened to the network with <code>--host</code> or <code>server.host</code>. Vite released fixes last month in 8.3.7, 8.2.5, 8.1.7, 7.3.8 and 6.4.6.</p><p>A VulnCheck researcher says attacks began December 1, less than a day after the CVE was issued, and have come from more than 700 addresses. Many look for OpenAI, Anthropic and Gemini keys, Claude and Codex credential files, and cloud and GitHub tokens. Palo Alto Networks also saw attackers install a remote-control implant on Windows machines.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Today: run <code>npm ls vite</code> in every project, including ones that only use it through Vitest, and move to a fixed release or later (8.4.2 is the current one). The 8.0 line and anything older than 6.4 have no fix listed, so those need a version jump. Remove <code>--host</code> and any tunnel to a dev server until you have. If a Vite server was reachable from a network since December 1, rotate the keys on that machine.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html" target="_blank" rel="noopener">The Hacker News</a> · <a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Vite releases</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head"><span class="tag breaking">Due Dec 15</span><span class="ver">Announced Dec 1</span><h3>Next.js security release is three days away and nothing has changed</h3></div>
+          <div class="story-body"><p>Tuesday's release covers eight high, one medium and one low severity issue in Next.js, plus a medium one in Vercel's Next.js integration. Patches will be on the 16.5 line. The GitHub releases page shows only canary builds since 16.5.1, and no details of the flaws are public yet.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Get every client site onto 16.5.1 and passing its build this weekend, so Tuesday is a one-line bump. List the sites in order of what they handle: logins and payments first, brochure pages last.</div>
+          <div class="refs"><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Next.js</a> · <a href="https://github.com/vercel/next.js/releases" target="_blank" rel="noopener">Releases</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head"><span class="tag improve">Account</span><span class="ver">Dec 2026</span><h3>Vercel will require two-factor authentication on every account from January 20</h3></div>
+          <div class="story-body"><p>The requirement arrives in stages, Enterprise teams first, with notice by email and in the dashboard. Once it applies, an account needs an authenticator app before it can use the dashboard, the CLI or the API. Vercel specifically says to check accounts whose personal tokens run CI jobs or scripts.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Turn it on now for every Vercel login you use, then check which account owns the token behind each deploy script. Any client with their own Vercel login needs a heads-up before the holidays, or their first sign-in of the new year could lock them out.</div>
+          <div class="refs"><a href="https://vercel.com/changelog/two-factor-authentication-required-for-all-vercel-accounts-by-january-20-2027" target="_blank" rel="noopener">Vercel changelog</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head"><span class="tag new">Release</span><span class="ver">Dec 11</span><h3>Supabase Realtime Replay is generally available</h3></div>
+          <div class="story-body"><p>Add <code>persist: true</code> to a broadcast and Supabase stores it in your own Postgres database for 72 hours, or less if you set a limit. A client that joins or reconnects can ask for up to 100 earlier messages, raised from 25. It works on private channels, needs a row-level security policy to allow writes, and ships in supabase-js 2.119.0.</p><p>Supabase also announced official SDKs for Flutter, Swift, Python, Kotlin, Go and Terraform the same day.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Concierge chats drop when a phone sleeps or changes networks. This gives you message history on reconnect without writing your own table and triggers. Build the security policy first, because a private channel can still admit anonymous users if the policy lets them in.</div>
+          <div class="refs"><a href="https://supabase.com/changelog/realtime-replay-ga" target="_blank" rel="noopener">Supabase changelog</a> · <a href="https://supabase.com/blog/official-supabase-sdks" target="_blank" rel="noopener">SDKs</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Breaches at the tools developers trust</h2>
+        <article class="story">
+          <div class="story-head"><span class="tag breaking">Breach</span><span class="ver">Dec 10–11</span><h3>GitHub says its May breach took about 4,300 internal repositories and some customer information</h3></div>
+          <div class="story-body"><p>The completed review raised the count by about 500. The copied repositories held limited enterprise customer details such as support and configuration records, and affected organizations were notified Thursday. GitHub says nothing stored in customer repositories was touched.</p><p>It started with poisoned npm packages that stole a token from a contributor to the Nx Console extension. The attacker published a bad version, 18.95.0, which auto-updated onto a GitHub employee's laptop.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> One auto-updating editor extension was enough. Remove VS Code extensions you do not use, and pin third-party GitHub Actions to a full commit hash, which is the rule GitHub now enforces internally.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html" target="_blank" rel="noopener">The Hacker News</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head"><span class="tag breaking">Outage</span><span class="ver">Dec 11–12</span><h3>HashiCorp confirms customers were affected in the HCP Terraform breach, and the service is still down</h3></div>
+          <div class="story-body"><p>The hosted Terraform service has been offline since Wednesday. HashiCorp calls the affected group a small subset and says it has told them directly. It has not said what data was reached or given a return date. Its self-managed products are not affected.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> You do not need Terraform at your size. The lesson is to keep a list of every service that holds a client's keys, so a notice like this takes ten minutes to answer.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html" target="_blank" rel="noopener">The Hacker News</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Smaller items</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag improve qh-tag">Markets</span><span class="txt">Chip stocks recovered part of Thursday's loss. Broadcom rose 8.7% and Nvidia 1.6% to $127.53, after touching a 52-week low. <a href="https://swingfolio.com/daily/us/2026-12-11/afternoon" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 11</span></span></li>
+            <li><span class="tag breaking qh-tag">Windows</span><span class="txt">Attackers are scanning for another patched Windows web server flaw, CVE-2026-145705, which can leak a site's configuration file. Client sites on old Windows hosting need this week's updates. <a href="https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 11</span></span></li>
+            <li><span class="tag feature qh-tag">Vercel</span><span class="txt">Teammates can now request Vercel Connect connectors and have the scopes reviewed before approval. <a href="https://vercel.com/changelog/request-vercel-connect-connectors-for-approval" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 2026</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

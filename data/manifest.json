@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-12",
+    "title": "Cyber incidents take state benefit systems, insurance marketplaces and a 401(k) provider offline as Congress averts a shutdown",
+    "summary": "Attacks on state unemployment systems lead Maryland to declare an emergency, at least nine insurance marketplaces go down, the Senate funds the government through March 19, and stocks end a losing week mixed.",
+    "highlights": 6,
+    "path": "reports/america/2026-12-12.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-12",
+    "title": "OpenAI ships GPT-6.3 Astra: it hears and watches recordings directly, at the same API price",
+    "summary": "OpenAI releases GPT-6.3 Astra with native audio and video input and a persistent mode that can run for more than a day, on the same day a report puts its business product 42% behind target.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-12.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-12",
+    "title": "Sell the listening: a call quality review for local service businesses leads today&#x27;s six moves",
+    "summary": "Six moves ranked by fit, led by a fixed-price review of recorded customer calls now that GPT-6.3 Astra can hear audio, then the Rocket and Anything shutdown clock, an internet exposure inventory, job pages from phone videos, bid-ready kits and account handovers.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-12.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-12",
+    "title": "Patch Vite now: attackers are running code on exposed dev servers and hunting for AI keys",
+    "summary": "A critical Vite dev server flaw is under active attack and on the CISA list, the Next.js security release is three days out, and Vercel will require two-factor login for every account by January 20.",
+    "highlights": 6,
+    "path": "reports/general-tech/2026-12-12.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-11",
     "title": "Dow falls 1,587 points, inflation prints 3.7%, and government funding runs out at midnight",
     "summary": "Stocks fell about 3% Thursday, November CPI came in at 3.7%, the Senate is due to vote on a stopgap today, and the federal hemp THC limit is now in effect.",
