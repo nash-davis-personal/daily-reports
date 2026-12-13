@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-13",
+    "title": "TSD Daily — Sunday, December 13, 2026",
+    "summary": "Planted files that attack AI coding tools, a cheap decision model from Cloudflare, Social Security cuts its state unemployment links, heavy rain for the Carolinas, and an AI spend checkup leads Money Moves.",
+    "file": "audio/2026-12-13.mp3",
+    "durationSec": 386,
+    "bytes": 4637709
+  },
+  {
     "date": "2026-12-12",
     "title": "TSD Daily — Saturday, December 12, 2026",
     "summary": "GPT-6.3 Astra can hear a phone call, Vite dev servers are under attack, cyber incidents knock state systems offline, Congress averts a shutdown, and a call quality review leads Money Moves.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-08-15.mp3",
     "durationSec": 377,
     "bytes": 4523949
-  },
-  {
-    "date": "2026-08-12",
-    "title": "TSD Daily — Wednesday, August 12, 2026",
-    "summary": "Anthropic starts watermarking every word Claude writes, Meta open-sources a 30B agent model that runs on one consumer GPU, Microsoft patches 421 CVEs including an exploited zero-day, and July inflation lands this morning.",
-    "file": "audio/2026-08-12.mp3",
-    "durationSec": 412,
-    "bytes": 4948461
   }
 ]
