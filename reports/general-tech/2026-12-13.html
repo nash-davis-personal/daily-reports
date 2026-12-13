@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-13" />
+  <meta name="report:title" content="Check your repos before you open them: stolen GitHub tokens are planting files that run inside Claude Code, Cursor and Gemini" />
+  <meta name="report:summary" content="A live campaign plants agent config files in GitHub repositories so malware runs when a developer opens the folder, Tuesday brings the Next.js security release, a payment processor breach reaches European airlines, and two-thirds of planned Texas data centers have no customer." />
+  <meta name="report:highlights" content="5" />
+  <title>Check your repos before you open them: stolen GitHub tokens are planting files that run inside Claude Code, Cursor and Gemini — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://www.air.security/blog-posts/ai-hulud" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Sunday, December 13, 2026</span>
+        <span>◆</span><span>Five stories</span>
+      </div>
+      <h1>Check your repos before you open them: stolen GitHub tokens are planting files that run inside Claude Code, Cursor and Gemini</h1>
+      <p class="standfirst">Security firm AIR says more than 400 repositories were hit by December 10, and the trap fires when you open the project in an AI coding tool. The cleanup order matters, because revoking the stolen token first can trigger a command that deletes your files. The Next.js security release is two days away.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Since the Dec 12 edition</span>
+        <span>◆</span><a href="https://www.air.security/blog-posts/ai-hulud" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">400+</div><div class="lbl">Repositories hit by December 10, across about 50 GitHub accounts</div></div>
+      <div class="stat"><div class="num">10</div><div class="lbl">Next.js vulnerabilities due to be fixed Tuesday, eight rated high</div></div>
+      <div class="stat"><div class="num">286 of 429</div><div class="lbl">Planned Texas data centers with no customer under contract</div></div>
+    </div>
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Repos that attack your coding agent</h4><p>Look for .github/setup.js and unexpected hooks in .claude/settings.json before opening a folder.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Do not revoke the token first</h4><p>The malware can watch for that and run a delete command on your home folder.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Next.js release is Tuesday</h4><p>16.5.1 is still the current stable version. No flaw details are public yet.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Apexx breach reaches airlines</h4><p>One payment vendor, several brands explaining it to customers.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Texas data centers lack customers</h4><p>Two-thirds of the sites asking for power have no signed user.</p></div>
+      </div>
+    </section>
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Your stack: check and prepare</h2>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Active</span>
+            <span class="ver">Dec 7–10</span>
+            <h3>"AI Hulud" uses stolen GitHub tokens to plant files that run when you open a project in an AI coding tool</h3>
+          </div>
+          <div class="story-body"><p>AIR Security published this on December 10 and earlier editions missed it. Attackers with a stolen token add files to repositories the victim already owns. They include <code>.claude/settings.json</code> and <code>.gemini/settings.json</code> with a hook that runs at session start, a Cursor rule at <code>.cursor/rules/setup.mdc</code>, a <code>.vscode/tasks.json</code>, and the loader itself, <code>.github/setup.js</code>, at roughly 7 MB. On December 7 they reached 345 repositories in 39 accounts in under an hour. AIR's count passed 400 repositories by December 10.</p><p>Other signs are a repository named "Abra Teams Live" in your account, a <code>~/.cheopis/</code> folder on a machine, and an unfamiliar "deploy-pipeline-action" step in a workflow. Commit dates are forged, so go by push times and your GitHub security log. AIR sells a scanner for this problem, and it says it found no evidence of what data reached the attackers' server, which stopped responding between December 8 and 10.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Today, on github.com and before opening anything locally, search your own and client repositories for <code>.github/setup.js</code>. You do use <code>.claude/settings.json</code> on purpose, so read the hooks in each one and confirm you wrote them. If you find a hit, keep that repo closed in every agent tool and check the machine for the <code>~/.cheopis/</code> folder before revoking anything. Then rotate tokens, SSH keys and secrets from a clean computer, and delete the planted files last.</div>
+          <div class="refs"><a href="https://www.air.security/blog-posts/ai-hulud" target="_blank" rel="noopener">AIR Security</a> · <a href="https://ai.info/news/ai-hulud-agent-files-github-repositories" target="_blank" rel="noopener">AI.info summary</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Due Dec 15</span>
+            <span class="ver">Announced Dec 1</span>
+            <h3>Next.js security release is two days out, with no change to the plan</h3>
+          </div>
+          <div class="story-body"><p>The release covers eight high, one medium and one low severity issue in Next.js, plus a medium one in Vercel's Next.js integration. Patches go on the 16.5 line, and the advisories will be published at the same time. The newest stable version is still 16.5.1, from December 10. Only canary builds have followed it.</p><p>No new advisory turned up this morning for React (19.3.1), Tailwind (4.3.5) or Vite (8.4.2). The Vite flaw from yesterday's brief is still being exploited, and the federal deadline to patch it is tomorrow.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Finish the Vite update today and have every client site building cleanly on 16.5.1. On Tuesday read the advisories first, then patch the sites with logins or payments before the brochure sites. Once the details are public, attackers have them too.</div>
+          <div class="refs"><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Next.js</a> · <a href="https://github.com/vercel/next.js/releases" target="_blank" rel="noopener">Next.js releases</a> · <a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Vite releases</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Breaches</h2>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Breach</span>
+            <span class="ver">Dec 11–12</span>
+            <h3>A breach at payment processor Apexx exposes Ryanair and Jet2 customer records</h3>
+          </div>
+          <div class="story-body"><p>Ryanair reported about 500,000 people affected and Jet2 about 75,000. Ryanair's exposed data was names, contact details and booking references. Jet2 said 23 customers had payment information revealed. Apexx says the incident was quickly contained. Wizz Air disclosed unauthorized access to customer accounts around the same time, and most reports treat that as a separate incident.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> The airlines have to explain a breach that happened at a vendor. Your clients are in the same position with their booking, payment and chat tools. Keep one page per client that lists each vendor and what customer data it holds, so the first hour after a notice is spent answering it.</div>
+          <div class="refs"><a href="https://www.foxbusiness.com/technology/half-million-passengers-data-potentially-breached-cyberattack-budget-airliners" target="_blank" rel="noopener">Fox Business</a> · <a href="https://theintelligent.co.uk/technology/2026/airlines-disclose-customer-data-exposure-apexx-payment-processor-breach" target="_blank" rel="noopener">The Intelligent</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Crypto</span>
+            <span class="ver">Dec 12</span>
+            <h3>Ledger tells some hardware wallet owners to move their bitcoin</h3>
+          </div>
+          <div class="story-body"><p>A flaw in Ledger's software kit can let an attacker work out a private key after enough signatures from the same key. It affects Taproot addresses, which start with bc1p, that sent bitcoin using a Bitcoin app older than 2.6.0, plus seven less common apps. Galaxy Research counted 25 withdrawals worth 5.67 BTC, while other firms use different methods and get different totals.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Only relevant if you or a client own one. Updating the app does not protect a key that has already been exposed, so the coins need to move to a new address. Follow Ledger's own instructions, typed in by hand, because scam emails follow news like this.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html" target="_blank" rel="noopener">The Hacker News</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Infrastructure</h2>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Power</span>
+            <span class="ver">Dec 10–11</span>
+            <h3>Two-thirds of planned Texas data centers have no customer under contract</h3>
+          </div>
+          <div class="story-body"><p>The state's grid operator, ERCOT, surveyed 429 data center and crypto-mining sites asking for about 177 gigawatts, nearly double the grid's record peak of 91. It found 286 with no end-use customer. In a separate review of projects waiting for power, 18 failed to meet the criteria. Figures come from the developers, and ERCOT says a missing customer today does not settle whether a site gets built. State regulators take up the findings Thursday.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> No action for client work. It gives some shape to the market's worry about AI spending: a good part of the planned supply has no buyer yet. If much of it gets built anyway, compute could get cheaper for small buyers.</div>
+          <div class="refs"><a href="https://www.utilitydive.com/news/most-data-centers-planned-texas-no-end-use-customer-under-contract-ercot/877057/" target="_blank" rel="noopener">Utility Dive</a> · <a href="https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf" target="_blank" rel="noopener">ERCOT report</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Smaller items</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag improve qh-tag">Supabase</span><span class="txt">Supabase has taken over its Terraform provider, now in beta at version 1.12.0. Existing setups keep working. <a href="https://supabase.com/changelog/supabase-terraform-provider-beta" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 11</span></span></li>
+            <li><span class="tag improve qh-tag">Cloudflare</span><span class="txt">Search for Agents can now be switched on through the API and linked to an AI Search instance. The post gives no pricing. <a href="https://developers.cloudflare.com/changelog/post/2026-12-11-search-for-agents-api/" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 11</span></span></li>
+            <li><span class="tag improve qh-tag">Space</span><span class="txt">Starship Flight 16 was listed for no earlier than December 16, pending FAA clearance, carrying 26 Starlink V3 satellites. That status is from December 7. <a href="https://theoptimist.news/spacex-starship-launch-schedule/" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 7</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

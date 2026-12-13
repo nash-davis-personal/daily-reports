@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-13",
+    "title": "Social Security cuts its links to state unemployment systems as a precaution, and the funding bill is signed",
+    "summary": "The Social Security Administration suspended connections to state unemployment systems during a wave of cyberattacks, the president signed funding through March 19, heavy rain reaches the Carolinas tonight, and the G20 opens in Miami on Monday.",
+    "highlights": 6,
+    "path": "reports/america/2026-12-13.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-13",
+    "title": "Cloudflare&#x27;s Clef 2 reads 32 images a request for $0.24 per million tokens, and OpenAI explains how to run Codex for hours",
+    "summary": "A quiet Saturday: a cheap open-weight decision model from Cloudflare, the controls for Codex persistent mode, 12 new OpenAI math manuscripts awaiting review, Anthropic&#x27;s survey of 490,074 people, and a California order on AI shutdown guidance.",
+    "highlights": 6,
+    "path": "reports/general-ai/2026-12-13.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-13",
+    "title": "Owners are paying for AI and can&#x27;t say what it returns: an AI spend checkup leads today&#x27;s six moves",
+    "summary": "Six moves ranked by fit, led by a fixed-fee review of what a small business pays for AI and what it gets back, then a vendor outage kit, storm-week pages for local trades, photo sorting on quote forms, a repository check, and a free TV ad program open to Charlotte businesses.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-13.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-13",
+    "title": "Check your repos before you open them: stolen GitHub tokens are planting files that run inside Claude Code, Cursor and Gemini",
+    "summary": "A live campaign plants agent config files in GitHub repositories so malware runs when a developer opens the folder, Tuesday brings the Next.js security release, a payment processor breach reaches European airlines, and two-thirds of planned Texas data centers have no customer.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-13.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-12",
     "title": "Cyber incidents take state benefit systems, insurance marketplaces and a 401(k) provider offline as Congress averts a shutdown",
     "summary": "Attacks on state unemployment systems lead Maryland to declare an emergency, at least nine insurance marketplaces go down, the Senate funds the government through March 19, and stocks end a losing week mixed.",
