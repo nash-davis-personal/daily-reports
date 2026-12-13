@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-13.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-13",
+    "title": "Quiet window: no Claude Code release since 2.1.346, and the terminal CLI on this Mac is still on 2.1.316",
+    "summary": "Nothing shipped since 2.1.346 on December 11, which the December 12 briefing covered; the one open action is updating the terminal CLI on this Mac from 2.1.316.",
+    "highlights": 0,
+    "path": "reports/claude-changelog/2026-12-13.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",
