@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-14",
+    "title": "Mississippi takes its unemployment system offline, the G20 opens in Miami, and Gaston County weighs a 1,028-job project",
+    "summary": "State systems are still being attacked, G20 leaders meet in Miami, Oracle reports after a losing week for stocks, a flood watch covers Florida, and Gaston County votes this week on incentives for an $898 million project.",
+    "highlights": 6,
+    "path": "reports/america/2026-12-14.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-14",
+    "title": "Amodei tells 60 Minutes AI needs a speed limit, and Meta shuts personal AI agents out of WhatsApp in the US today",
+    "summary": "Anthropic’s CEO asks for a legal brake on AI that builds AI, Meta removes general-purpose assistants from the WhatsApp Business API, and decoy video games slow down AI attackers.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-14.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-14",
+    "title": "Check local websites for a March deadline: the certificate check leads today’s six moves",
+    "summary": "Six moves ranked by fit: a certificate check before March, supplier pages ahead of a possible $898 million Gaston County project, tripwire keys, holiday question pages, install buttons and a 1099 chaser.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-14.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-14",
+    "title": "Attackers are using the Vite flaw to steal Claude Code logins, and Next.js patches land tomorrow",
+    "summary": "A new kit plants a backdoor in exposed Vite dev servers and goes for AI coding logins first, Next.js ships ten fixes Tuesday, Azure recovers from an 11-hour outage, and March certificate deadlines approach.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-14.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-13",
     "title": "Social Security cuts its links to state unemployment systems as a precaution, and the funding bill is signed",
     "summary": "The Social Security Administration suspended connections to state unemployment systems during a wave of cyberattacks, the president signed funding through March 19, heavy rain reaches the Carolinas tonight, and the G20 opens in Miami on Monday.",

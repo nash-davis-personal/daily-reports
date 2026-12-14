@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-14" />
+  <meta name="report:title" content="Attackers are using the Vite flaw to steal Claude Code logins, and Next.js patches land tomorrow" />
+  <meta name="report:summary" content="A new kit plants a backdoor in exposed Vite dev servers and goes for AI coding logins first, Next.js ships ten fixes Tuesday, Azure recovers from an 11-hour outage, and March certificate deadlines approach." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Attackers are using the Vite flaw to steal Claude Code logins, and Next.js patches land tomorrow — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://www.rescana.com/post/vite-cve-2026-140097-dev-server-flaw-exploited-to-run-code-without-a-login-upgrade-vite-now" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Monday, December 14, 2026</span>
+        <span>◆</span><span>Five stories</span>
+      </div>
+      <h1>Attackers are using the Vite flaw to steal Claude Code logins, and Next.js patches land tomorrow</h1>
+      <p class="standfirst">Two jobs for your stack: confirm no Vite dev server is open to a network today, and keep tomorrow clear for Next.js. Azure’s Sunday outage and the March browser deadline are the items clients may ask about.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Since the Dec 13 edition</span>
+        <span>◆</span><a href="https://www.rescana.com/post/vite-cve-2026-140097-dev-server-flaw-exploited-to-run-code-without-a-login-upgrade-vite-now" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">10</div><div class="lbl">Next.js vulnerabilities due to be fixed tomorrow, eight rated high</div></div>
+      <div class="stat"><div class="num">11 hrs</div><div class="lbl">Azure storage outage, from Sunday afternoon to late Sunday night Eastern</div></div>
+      <div class="stat"><div class="num">27 of 100</div><div class="lbl">Business software sites in one audit that would fail Chrome’s March 15 rule</div></div>
+    </div>
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Vite attackers want your AI logins</h4><p>The kit looks for Claude Code, Codex and Gemini credentials, then SSH keys and .env files.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Next.js patches tomorrow</h4><p>16.5.1 is still the current stable version this morning.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Azure went down for about 11 hours</h4><p>Microsoft suspects a bad update and reports no sign of an attack.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Certificate deadlines: Feb 23 and Mar 15</h4><p>Windows first, then Chrome and Edge. Vercel and Supabase’s own sites pass.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Websites can now show an install button</h4><p>Edge and other Chromium browsers support it.</p></div>
+      </div>
+    </section>
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Your stack: act on these</h2>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Active attack</span>
+            <span class="ver">Dec 12–14</span>
+            <h3>A new attack kit hides in exposed Vite dev servers and takes Claude Code, Codex and Gemini logins first</h3>
+          </div>
+          <div class="story-body"><p>Security firm Lupovis described the kit on December 13, as reported by i10X. It uses CVE-2026-140097, the flaw covered here Saturday, to add a hidden endpoint called <code>/_sw_rpc</code> to a running dev server. On a Mac it asks the Keychain for the Claude Code login. It also reads Codex and Gemini files, SSH keys, <code>.env</code> files and Supabase settings, then adds the attacker’s own SSH key.</p><p>Only dev servers reachable over a network are exposed, meaning ones started with <code>--host</code> or <code>server.host</code>. Fixed versions are 6.4.6, 7.3.8, 8.1.7, 8.2.5 and 8.3.7. The 8.4 line is not listed as affected, and 8.4.3 came out this morning as a routine release. The federal deadline to patch is today. We could not open the Lupovis post itself.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Run <code>npx vite --version</code> in each Vite project and update anything below the fixed versions. Search package scripts and configs for <code>--host</code>, <code>server.host</code> and <code>0.0.0.0</code>, and take them out unless you need them. If a dev server ever ran on a public address without the fix, check <code>~/.ssh/authorized_keys</code> for a key you do not know. If you find one, rotate every login and secret on that machine from a clean computer.</div>
+          <div class="refs"><a href="https://i10x.ai/news/vite-dev-server-flaw-exploited-claude-code-codex-gemini-cli-logins-cve-2026-140097" target="_blank" rel="noopener">i10X</a> · <a href="https://www.rescana.com/post/vite-cve-2026-140097-dev-server-flaw-exploited-to-run-code-without-a-login-upgrade-vite-now" target="_blank" rel="noopener">Rescana</a> · <a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Vite releases</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Due tomorrow</span>
+            <span class="ver">Dec 15</span>
+            <h3>Next.js security release: ten fixes, eight of them high severity</h3>
+          </div>
+          <div class="story-body"><p>The plan has not changed. Patches land on the 16.5 line, together with a medium-severity fix in Vercel’s Next.js integration, and the advisories publish at the same time. Stable is still 16.5.1. Only test builds have followed. React (19.3.1), Tailwind (4.3.5) and supabase-js (2.120.0) have no new release this morning, and we found no new advisory for them.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Today: get every client site building cleanly on 16.5.1 and write down which ones have logins, payments or an admin area. Tomorrow: read the advisories, patch those first, then the brochure sites. Check the live site after each deploy before you tell the client it is done.</div>
+          <div class="refs"><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Next.js</a> · <a href="https://github.com/vercel/next.js/releases" target="_blank" rel="noopener">Next.js releases</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> The wider web</h2>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Outage</span>
+            <span class="ver">Dec 13–14</span>
+            <h3>Azure storage failed across regions for about 11 hours and took databases and web apps with it</h3>
+          </div>
+          <div class="story-body"><p>The trouble started around 12:30 p.m. Eastern on Sunday and was mitigated around 11:30 p.m. At least a dozen services were hit, including Virtual Machines, Azure SQL, Cosmos DB, Key Vault and Web Apps. The Register says every Azure location outside China was affected.</p><p>Microsoft pointed to an agent that manages its storage servers, with signs of memory corruption, and suspects a recent software or configuration change. It says more than 99.99% of affected virtual machines are back and that it found no evidence of a cyberattack. The cause is still preliminary.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Ask which client tools run on Azure: booking, accounting and phone vendors often do, and they may have missed records on Sunday. If a client says something looks off this morning, check for gaps between noon and midnight Sunday before you debug your own code.</div>
+          <div class="refs"><a href="https://tollbit.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267" target="_blank" rel="noopener">The Register</a> · <a href="https://cryptobriefing.com/microsoft-azure-11-hour-outage-recovery/" target="_blank" rel="noopener">Crypto Briefing on recovery</a> · <a href="https://azure.status.microsoft/en-us/status/history/" target="_blank" rel="noopener">Azure status history</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Deadline</span>
+            <span class="ver">Feb 23 and Mar 15</span>
+            <h3>Some security certificates stop working in Windows in February and in Chrome and Edge in March</h3>
+          </div>
+          <div class="story-body"><p>This follows the encryption news covered here last week. Windows will stop trusting certificate authorities that use P-256 keys on February 23, 2027. Chrome and Edge follow on March 15, and Chrome will show a full-page warning on affected sites. The test is the key used by the certificate’s issuer, which is separate from the site’s own key.</p><p>Marketing firm Tin checked 100 business software sites on December 5 and found 27 that would fail, 22 of them behind Cloudflare. Cloudflare said on December 11 it will replace the certificates it manages by January 15, and that customers who upload their own may need to replace them by February 23.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> We checked the live certificate chains for vercel.com, supabase.com and tsd-ventures.com this morning. All three use Let’s Encrypt with RSA keys and pass. The sites to check are clients on older hosts, anyone who bought a certificate separately, and anything on a Windows server.</div>
+          <div class="refs"><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener">Google</a> · <a href="https://blog.cloudflare.com/pq-your-domain/" target="_blank" rel="noopener">Cloudflare</a> · <a href="https://tin.computer/blog/chrome-edge-ecdsa-p256-ca-march-2027" target="_blank" rel="noopener">Tin audit</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Browser</span>
+            <span class="ver">Dec 10</span>
+            <h3>Websites can now offer their own install button in Edge and other Chromium browsers</h3>
+          </div>
+          <div class="story-body"><p>The Web Install API lets a site show a button that installs it as an app, with its own icon and window. Until now people had to find an icon in the browser bar. Developers can drop in an <code>&lt;install&gt;</code> element or call <code>navigator.install()</code>. The browser still controls the prompt, so a site cannot install itself silently. Microsoft’s post names Edge and Chromium browsers and does not claim Safari or Firefox support.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Useful for tools people open every day: a staff booking screen, a job tracker, a Front Desk inbox. Wrap a normal link inside the element so browsers without support still work. A brochure site has no reason to ask.</div>
+          <div class="refs"><a href="https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/" target="_blank" rel="noopener">Microsoft Edge blog</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Smaller items</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag improve qh-tag">Space</span><span class="txt">Starship Flight 16 looks to have moved from December 16 to no earlier than December 20, based on a new FAA airspace notice. SpaceX has not confirmed it. <a href="https://starlust.org/spacex-starship-flight-16-delayed-faas-notice-to-airmen-hints-at-new-possible-launch-date/" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 14</span></span></li>
+            <li><span class="tag new qh-tag">Linux</span><span class="txt">Gravity Linux released support for M4 Macs with Vulkan 1.4 graphics and says M5 support is making progress. <a href="https://gravitylinux.org/blog/m4-release/" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 13</span></span></li>
+            <li><span class="tag fix qh-tag">Servers</span><span class="txt">Three flaws in Microsoft’s IIS web server are under attack or being patched urgently, including one used in ransomware. Any client still on a Windows server needs its host to confirm the updates. <a href="https://this.weekinsecurity.com/this-week-in-security-december-13-2026-edition/" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 13</span></span></li>
+            <li><span class="tag improve qh-tag">Vercel</span><span class="txt">Nothing new on the changelog since Friday. Authenticator-app sign-in becomes mandatory January 20. <a href="https://vercel.com/changelog" target="_blank" rel="noopener">source ↗</a> <span class="ver">Dec 11</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
