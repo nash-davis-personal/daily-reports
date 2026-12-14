@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "TSD Daily — Monday, December 14, 2026",
+    "summary": "A kit that steals AI coding logins, Amodei asks for an AI speed limit, Mississippi goes offline, a possible 1,028-job project in Gaston County, and a March certificate deadline leads Money Moves.",
+    "file": "audio/2026-12-14.mp3",
+    "durationSec": 362,
+    "bytes": 4348269
+  },
+  {
     "date": "2026-12-13",
     "title": "TSD Daily — Sunday, December 13, 2026",
     "summary": "Planted files that attack AI coding tools, a cheap decision model from Cloudflare, Social Security cuts its state unemployment links, heavy rain for the Carolinas, and an AI spend checkup leads Money Moves.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-08-16.mp3",
     "durationSec": 445,
     "bytes": 5343021
-  },
-  {
-    "date": "2026-08-15",
-    "title": "TSD Daily — Saturday, August 15, 2026",
-    "summary": "OpenAI previews a 14x-faster inference tier with no price attached, DeepSeek raises API prices 1,100%, a CVSS 10 lands in industrial control gear, and July retail sales fall 0.6% while the S&P sets a record.",
-    "file": "audio/2026-08-15.mp3",
-    "durationSec": 377,
-    "bytes": 4523949
   }
 ]
