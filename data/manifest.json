@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-14.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-14",
+    "title": "Quiet window: 2.1.346 is still the newest Claude Code, and the terminal CLI here is 24 releases behind",
+    "summary": "Nothing shipped since 2.1.346 on December 11; the terminal CLI on this Mac is still on 2.1.316, older than the npm stable tag, and needs a manual update.",
+    "highlights": 0,
+    "path": "reports/claude-changelog/2026-12-14.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",

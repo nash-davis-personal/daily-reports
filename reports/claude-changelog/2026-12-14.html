@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-14" />
+  <meta name="report:title" content="Quiet window: 2.1.346 is still the newest Claude Code, and the terminal CLI here is 24 releases behind" />
+  <meta name="report:summary" content="Nothing shipped since 2.1.346 on December 11; the terminal CLI on this Mac is still on 2.1.316, older than the npm stable tag, and needs a manual update." />
+  <meta name="report:highlights" content="0" />
+
+  <title>Quiet window: 2.1.346 is still the newest Claude Code, and the terminal CLI here is 24 releases behind — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Monday, December 14, 2026</span>
+        <span>◆</span><span>0 new releases</span>
+      </div>
+      <h1>Quiet window: 2.1.346 is still the newest Claude Code, and the terminal CLI here is 24 releases behind</h1>
+      <p class="standfirst">The <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">changelog</a> has no entry newer than 2.1.346, dated Friday, December 11. The <a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" target="_blank" rel="noopener">GitHub copy</a> and the npm <code>latest</code> tag agree as of 7:14 this morning.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: after the December 13 briefing</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Still open from 2.1.346</h2>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Update</span>
+            <span class="ver">2.1.346 · Dec 11</span>
+            <h3>The terminal CLI on this Mac still needs a manual update</h3>
+          </div>
+          <div class="story-body">
+            <p>Same open item as yesterday. <code>claude --version</code> in the terminal reports 2.1.316, and auto-updates are off, so it stays there until you update it. The changelog lists 24 releases after that one. It is also older than npm's slower <a href="https://registry.npmjs.org/-/package/@anthropic-ai/claude-code/dist-tags" target="_blank" rel="noopener"><code>stable</code> tag</a>, which points to 2.1.332.</p>
+            <p>The desktop app runs its own copy, which reports 2.1.345. That is one release behind, and it does not have the 2.1.346 fix for deleting a background session taking another session's worktree and uncommitted changes with it.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Run <code>claude update</code> in the terminal when no job is running. Until both copies report 2.1.346, commit loose work on client repos before you delete any background session. The full list of what changed is in the <a href="2026-12-12.html">December 12 briefing</a>.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog: 2.1.346</a></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
