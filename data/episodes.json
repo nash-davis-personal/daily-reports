@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-15",
+    "title": "TSD Daily — Tuesday, December 15, 2026",
+    "summary": "OpenAI and Google ship agents the same day, today's Next.js patch, Cloudflare and Oracle, cooler producer prices with hot core, and a monthly patch-day plan as the best money move.",
+    "file": "audio/2026-12-15.mp3",
+    "durationSec": 327,
+    "bytes": 3920589
+  },
+  {
     "date": "2026-12-14",
     "title": "TSD Daily — Monday, December 14, 2026",
     "summary": "A kit that steals AI coding logins, Amodei asks for an AI speed limit, Mississippi goes offline, a possible 1,028-job project in Gaston County, and a March certificate deadline leads Money Moves.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-08-17.mp3",
     "durationSec": 508,
     "bytes": 6098445
-  },
-  {
-    "date": "2026-08-16",
-    "title": "TSD Daily — Sunday, August 16, 2026",
-    "summary": "Gemini 3.7 Flash lands at half price with a big coding jump, Alibaba open-weights a 27B model that runs on one GPU, a CVSS 10 SAP flaw goes from patch to live exploitation in three days, Hurricane Lala knocks out most of the Big Island's power while Indiana breaks a 1913 flood record, and the money move is turning dependency patching into a paid monthly.",
-    "file": "audio/2026-08-16.mp3",
-    "durationSec": 445,
-    "bytes": 5343021
   }
 ]
