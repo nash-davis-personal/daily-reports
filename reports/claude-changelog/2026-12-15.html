@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-15" />
+  <meta name="report:title" content="2.1.347 lets you test /code-review against your old PRs, blocks rm of your home folder, and ships five breaking changes" />
+  <meta name="report:summary" content="One big release on December 14 adds /eval-builder for tuning REVIEW.md, an rm guard, a one-key allow for auto-mode blocks and a fix for sessions overwriting each other's memory, plus breaking changes to CLAUDE_CONFIG_DIR and xargs allow rules." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.347 lets you test /code-review against your old PRs, blocks rm of your home folder, and ships five breaking changes — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Tuesday, December 15, 2026</span>
+        <span>◆</span><span>1 release: 2.1.347</span>
+      </div>
+      <h1>2.1.347 lets you test /code-review against your old PRs, blocks rm of your home folder, and ships five breaking changes</h1>
+      <p class="standfirst">The quiet window ended on December 14 with one large release: 20 additions, 17 changes, 7 improvements and 62 fixes. The parts that touch TSD are a way to measure whether a REVIEW.md edit makes /code-review better, a hard stop on catastrophic rm, and a fix for parallel sessions clobbering each other's MEMORY.md lines.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers releases after 2.1.346 (Dec 11) through Dec 14</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">2.1.347</div><div class="lbl">Newest release (npm latest)</div></div>
+      <div class="stat"><div class="num">5</div><div class="lbl">Breaking changes</div></div>
+      <div class="stat"><div class="num">2.1.316</div><div class="lbl">Terminal CLI on this Mac</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>/eval-builder for /code-review</h4><p>Replay /code-review on past pull requests and see whether a REVIEW.md change actually improves what it catches. Beta, paid plans.</p></div>
+        <div class="signal"><div class="n">02</div><h4>rm guard on home and system folders</h4><p>Claude Code now refuses to rm your home folder, the whole disk or a top-level system folder, even inside a script.</p></div>
+        <div class="signal"><div class="n">03</div><h4>One key to allow what auto mode blocked</h4><p>When auto mode stops Claude, a prompt offers ctrl+x y (always allow) or ctrl+x o (allow once).</p></div>
+        <div class="signal"><div class="n">04</div><h4>Parallel sessions stop eating each other's memory</h4><p>Fixed Claude overwriting memories it hadn't read and lines another session had added to MEMORY.md.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Breaking: CLAUDE_CONFIG_DIR and xargs rules</h4><p>A custom config dir no longer loads ~/.claude instructions, and Bash allow rules stop covering commands run through xargs.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Review quality you can measure</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.347</span>
+            <h3>/eval-builder tests /code-review on your past pull requests</h3>
+          </div>
+          <div class="story-body">
+            <p>The new <code>/eval-builder</code> command (beta on paid Claude plans) runs <code>/code-review</code> against pull requests you already merged, so you can check whether a <code>REVIEW.md</code> change helps before you trust it. In the same release, review findings about security or about your <code>REVIEW.md</code> rules are now labeled, the "Important" label is gone (an unlabeled finding counts as important), and a bare <code>/code-review</code> on a Graphite or git-town stack only reviews the current branch.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Pick the repo with the most merged PR history (Bisque is the likely one), write a short REVIEW.md with the mistakes you keep fixing by hand, and run /eval-builder on it once. If it catches more on old PRs, copy that REVIEW.md into the Studio C and Sonderwerks repos. If you have scripts that grep review output for "Important", update them.</p>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.347, Added + Changed</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Safety and permissions for unattended runs</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Feature</span>
+            <span class="ver">2.1.347</span>
+            <h3>Claude Code refuses to rm your home folder, the disk or system folders</h3>
+          </div>
+          <div class="story-body">
+            <p>On macOS, Linux and WSL, a new check refuses <code>rm</code> of the home folder, the whole disk or a top-level system folder, even from inside a script. It does not apply on self-hosted runners or with a temporary config folder. To make the check work, Claude's <code>PATH</code> changed; Bazel 8 or earlier may rebuild needlessly and needs <code>--action_env=PATH=...</code> set.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> This is a floor under every bypass-permissions and scheduled session on the Macs. It costs nothing and none of the TSD stacks use Bazel, so just update. It does not cover deleting a single project folder, so keep worktree cleanup scripts careful.</p>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.347, Added</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Improved</span>
+            <span class="ver">2.1.347</span>
+            <h3>Auto-mode blocks now come with an allow prompt, and auto mode listens to you</h3>
+          </div>
+          <div class="story-body">
+            <p>When Claude stops because auto mode blocked an action, you get a prompt to allow it; in the terminal, <code>ctrl+x y</code> always allows that command and <code>ctrl+x o</code> allows it once. A fix also makes auto mode take into account what you say to a running subagent, when you decline a prompt or plan, and your answers to Claude's questions behind gateways. Plan mode now asks more often before planning when the request is unclear.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Fewer dead-stop sessions where you have to retype the whole ask after a block. Use "allow once" for deploy and git push commands so you don't build up a standing rule you'd regret on a client repo.</p>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.347, Added + Fixed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Breaking</span>
+            <span class="ver">2.1.347</span>
+            <h3>Five breaking changes: config dir, xargs, Agent SDK shell syntax, TLS, runners</h3>
+          </div>
+          <div class="story-body">
+            <p>(1) When <code>CLAUDE_CONFIG_DIR</code> is set, <code>~/.claude</code> instructions stop loading; add <code>@~/.claude/CLAUDE.md</code> to that dir's CLAUDE.md to keep them. (2) Bash allow rules like <code>Bash(rm *)</code> or <code>Bash(sed *)</code> no longer cover those commands when <code>xargs</code> runs them; they ask, or are refused in <code>claude -p</code>. (3) Agent SDK apps and Claude Code GitHub Actions now need permission or an allow rule for read-only Bash with shell syntax such as <code>$</code> or brackets. (4) TLS refuses root and intermediate certs not marked as a CA. (5) Self-hosted runners with <code>--nested-model-access</code> refuse older Claude Code started inside them.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Two of these can bite you. If any scheduled task or launchd job sets CLAUDE_CONFIG_DIR, it silently loses the vault bootstrap in ~/.claude/CLAUDE.md after the update; grep the scheduled-tasks folder and plists for it. And any <code>claude -p</code> automation that pipes file lists through xargs (sed or rm cleanups) will now fail where it used to pass; rewrite those as loops or add explicit rules.</p>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.347, Changed</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Multi-session and automation reliability</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.347</span>
+            <h3>Memory, compaction and hook fixes that matter when several sessions run at once</h3>
+          </div>
+          <div class="story-body">
+            <p>Claude no longer overwrites saved memories it hadn't read or lines another session added to <code>MEMORY.md</code>. After <code>/compact</code>, Claude is no longer told to carry on and ask you nothing. <code>SessionStart</code> hooks that append to <code>CLAUDE_ENV_FILE</code> no longer add the same lines on every resume and compaction (which could break every Bash command). Subagents can now write <code>.md</code> files named report, summary, findings or analysis. Claude Code on the web no longer marks a scheduled run as completed when it actually ended on a question.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> The memory race fix is the one that matters for you: parallel sessions and scheduled scouts writing memory at the same time were a real way to lose notes. It does not touch the command vault's INDEX.md, which is plain file writes, so the vault still relies on git sync. The subagent .md fix removes a weird failure for any agent that writes a findings.md or report.md.</p>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.347, Bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Feature</span>
+            <span class="ver">2.1.347</span>
+            <h3>MCP tasks spread to forks and subagents; Remote Control takes a message</h3>
+          </div>
+          <div class="story-body">
+            <p>Long-running MCP tool calls (MCP tasks) now work in forks and in subagents inside VS Code and Claude Desktop; <code>CLAUDE_CODE_DISABLE_MCP_TASKS=1</code> turns them off. <code>/remote-control &lt;message&gt;</code> now turns Remote Control on and sends the message; use <code>/rename</code> to name the session and <code>/remote-control off</code> to stop it. A fix also stops MCP tools going missing for a whole session when an HTTP server's first tool list is cut off.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Slow MCP calls (Higgsfield renders, Vercel deploy checks) can now run inside a subagent in Desktop without blocking. If you used <code>/remote-control some-name</code> to name sessions, that now sends "some-name" to Claude as a prompt; switch to /rename.</p>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.347, Added + Changed</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag fix qh-tag">Update</span><span class="txt">The terminal CLI on this Mac is still 2.1.316; npm stable is 2.1.345 and latest is 2.1.347. None of the above applies until you update. <span class="ver">npm dist-tags, Dec 15</span></span></li>
+            <li><span class="tag breaking qh-tag">Change</span><span class="txt"><code>$N</code> in skills and commands is now one digit, so <code>$20</code> prices stop being overwritten; use <code>$ARGUMENTS[10]</code> for later arguments. Check any skill that uses $10 or higher. <span class="ver">2.1.347</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Esc while <code>/ultrareview</code> starts now actually stops it (it used to say cancelled while still billing). <span class="ver">2.1.347</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Git hooks keep running in worktrees whose <code>core.hooksPath</code> starts with <code>~</code>. <span class="ver">2.1.347</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>/rewind</code> stops agents started by the removed messages; <code>--rewind-files</code> exits 1 when nothing could be restored. <span class="ver">2.1.347</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Jupyter edits no longer hit the wrong cells in notebooks without cell IDs. <span class="ver">2.1.347</span></span></li>
+            <li><span class="tag improve qh-tag">New</span><span class="txt">The Artifact tool can search your artifacts by title; Claude Code on the web gets a "Download all" button for multi-file results. <span class="ver">2.1.347</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">macOS: sandboxed commands no longer take minutes to start on network and cloud drives with a wildcard Read deny rule (2.1.346 regression). <span class="ver">2.1.347</span></span></li>
+            <li><span class="tag improve qh-tag">VS Code</span><span class="txt">"Show older messages" for compacted sessions, a transcript width setting, a Delete button in history, and a prompt-cache countdown. <span class="ver">2.1.347</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">403s from a firewall or proxy no longer tell you to run /login. <span class="ver">2.1.347</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
