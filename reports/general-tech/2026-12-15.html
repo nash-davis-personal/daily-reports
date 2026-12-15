@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-15" />
+  <meta name="report:title" content="Next.js patch day is today: get every client on 16.5, then patch when the advisories post" />
+  <meta name="report:summary" content="The Next.js security release with eight high-severity fixes lands today on the 16.5 line only, Cloudflare signed an $8.6 billion compute deal and launched a self-hosted platform option, Oracle beat but its backlog shrank, and Apple shipped iOS 27.3." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Next.js patch day is today: get every client on 16.5, then patch when the advisories post — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Tuesday, December 15, 2026</span>
+        <span>◆</span><span>Patch day, cloud deals, earnings</span>
+      </div>
+      <h1>Next.js patch day is today: get every client on 16.5, then patch when the advisories post</h1>
+      <p class="standfirst">The fixes ship only on the 16.5 line, so any site still on 16.4 needs a minor upgrade before it can take the patch. Elsewhere, Cloudflare booked the biggest contract in its history and Oracle showed how expensive the AI buildout has become.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 14 to the morning of December 15</span>
+        <span>◆</span><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">8</div><div class="lbl">High-severity Next.js fixes due today</div></div>
+      <div class="stat"><div class="num">$8.6B+</div><div class="lbl">Cloudflare's seven-year AI compute deal</div></div>
+      <div class="stat"><div class="num">$638B</div><div class="lbl">Oracle backlog, down on the quarter</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Patch Next.js today</h4><p>Eight high, one medium and one low severity fix, plus one in Vercel's integration. 16.5.x only. Not posted as of 10:30 a.m. ET.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Cloudflare's $8.6B deal</h4><p>Seven years of CPU compute for an unnamed US AI company, and a new way to run Workers in a customer's own data center.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Oracle beats, backlog shrinks</h4><p>Revenue topped estimates, but signed work fell to $638B and the quarter burned about $24B of cash.</p></div>
+        <div class="signal"><div class="n">04</div><h4>iOS 27.3 is out</h4><p>Apple Intelligence reaches China on Alibaba's Qwen, and Siri gets more AI suggestions elsewhere.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Security: your stack first</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Patch now</span>
+            <span class="ver">Due Dec 15</span>
+            <h3>Next.js security release: ten fixes on 16.5.x, plus one in Vercel's integration</h3>
+          </div>
+          <div class="story-body">
+            <p>The Next.js team gave two weeks' notice of today's release: eight high, one medium and one low severity vulnerability in Next.js, and one medium issue in Vercel's Next.js integration. The patch lands only on the 16.5.x line. Teams on 16.4 or earlier must take a minor upgrade first, which is why the notice was doubled from the usual one week. Advisories with affected versions and CVE numbers publish with the release.</p>
+            <p>As of 10:30 a.m. ET, GitHub showed only canary builds today (v16.6.0-canary.20) and no new advisories, so the release had not posted yet. The last batch, on November 3, fixed seven medium issues mostly around <code>use cache</code> and image optimization, and October brought a critical remote code execution bug in the image API.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> This morning, list every client repo and its Next.js version. Move anything on 16.4 or older to the latest 16.5 now and run a preview build, so the patch is a one-line bump when it drops. Then watch the Next.js blog and upgrade to the patched 16.5.x on every production site before you close the laptop tonight.</div>
+          <div class="refs"><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Next.js: upcoming security release</a> · <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">GitHub advisories</a> · <a href="https://nextjs.org/blog/november-2026-security-release" target="_blank" rel="noopener">November release</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Cloud and infrastructure money</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">Dec 14</span>
+            <h3>Cloudflare signs a seven-year, $8.6 billion-plus deal with an unnamed AI company</h3>
+          </div>
+          <div class="story-body">
+            <p>The filing splits it into a $7.9 billion contract for CPU compute and a $750 million-plus pool for other cloud services, averaging more than $1.2 billion a year. Cloudflare expects about $2.3 billion of new capital spending to build it out, with about 45% of capacity live by the end of the second quarter of fiscal 2027. It also announced Cloudflare Everywhere, which runs parts of its developer platform inside a customer's own data center or private cloud. Shares rose about 9% after hours.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Cloudflare is now a serious AI infrastructure company, and its Workers platform will keep getting investment. If a client ever needs their app kept on their own servers, Cloudflare Everywhere may become an option. Nothing to change this week.</div>
+          <div class="refs"><a href="https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm" target="_blank" rel="noopener">Cloudflare 8-K exhibit</a> · <a href="https://www.cnbc.com/2026/12/14/cloudflare-ceo-ai-will-make-the-internet-safer-but-expect-some-disruption-first.html" target="_blank" rel="noopener">CNBC</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Earnings</span>
+            <span class="ver">Dec 14</span>
+            <h3>Oracle beats on revenue, but its backlog fell and the quarter burned about $24 billion</h3>
+          </div>
+          <div class="story-body">
+            <p>Oracle reported revenue of about $22.1 billion, up 38% on a year earlier and above estimates, and TradingKey puts cloud revenue growth at about 80%. Remaining performance obligations, its signed future work, fell to $638 billion from $664 billion and came in under expectations. Oracle blamed contract removals tied to new remote-access rules and said the value has since been replaced. Free cash flow was about negative $24.4 billion, and it kept its fiscal 2027 building budget at $90 billion to $95 billion. Shares rose in early trading on Tuesday after losing about half their value this year.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> The big clouds are still spending, so AI compute keeps getting cheaper per call for small buyers like you. The cash burn is the risk to watch: if the buildout slows, expect price changes on the tools you resell.</div>
+          <div class="refs"><a href="https://tradingkey.com/analysis/stocks/us-stocks/262348498-oracle-q2-earnings-oci-free-cash-flow-tradingkey" target="_blank" rel="noopener">TradingKey</a> · <a href="https://www.thestreet.com/latest-news/oracle-orcl-q2-2027-earnings-call-stock-updates" target="_blank" rel="noopener">TheStreet</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Devices</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Feature</span>
+            <span class="ver">Dec 14</span>
+            <h3>iOS 27.3 brings Apple Intelligence to China and more Siri suggestions elsewhere</h3>
+          </div>
+          <div class="story-body">
+            <p>In China, Writing Tools, Visual Intelligence, notification and call summaries, and Live Translation now run on Alibaba's Qwen model. Siri's newer AI features stay out of China. The update ships across iOS, iPadOS and macOS 27.3. Separately, Apple delayed two Apple Watch features, Siri Recap and Live Rewind, over privacy concerns about recording nearby conversations; both stay in beta.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> More phones now summarize notifications and emails before the owner reads them. Make sure the first line of every booking confirmation and alert your products send says the important thing, because that may be all that shows.</div>
+          <div class="refs"><a href="https://www.macrumors.com/2026/12/14/apple-intelligence-china-ios-27-3-2/" target="_blank" rel="noopener">MacRumors</a> · <a href="https://www.404media.co/apple-watch-siri-recap-live-rewind-delayed-privacy/" target="_blank" rel="noopener">404 Media on the Watch delay</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Quick hits</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag fix qh-tag">Security</span><span class="txt">Cloudflare says it moved its post-quantum upgrade deadline up two years after an NSA warning. <a href="https://www.cnbc.com/2026/12/14/cloudflare-ceo-ai-will-make-the-internet-safer-but-expect-some-disruption-first.html" target="_blank" rel="noopener">CNBC</a> <span class="ver">Dec 14</span></span></li>
+            <li><span class="tag improve qh-tag">Video</span><span class="txt">Kling 4.5 Preview renders up to 45 seconds in one pass and adds a cheaper 480p draft mode. See the General AI brief. <a href="https://technode.com/2026/12/15/kling-launches-4-5-preview-with-45-second-videos-and-lower-cost-draft-mode/" target="_blank" rel="noopener">TechNode</a> <span class="ver">Dec 14</span></span></li>
+            <li><span class="tag new qh-tag">Agents</span><span class="txt">OpenAI's Skydive and Google's free Gemini agent both launched. Covered in the General AI brief. <a href="../general-ai/2026-12-15.html">General AI brief</a> <span class="ver">Dec 14</span></span></li>
+            <li><span class="tag improve qh-tag">Reminder</span><span class="txt">Yesterday's warning stands: attackers are scanning for exposed Vite dev servers to steal AI coding tool logins. Keep dev servers off public networks. <a href="../general-tech/2026-12-14.html">Monday's brief</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

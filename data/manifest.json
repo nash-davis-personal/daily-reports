@@ -1,5 +1,15 @@
 [
   {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
+    "date": "2026-12-15",
+    "title": "Producer prices cool on cheaper gasoline, a big Anthropic share unlock hits today, and a storm soaks Florida",
+    "summary": "Wholesale prices fell 0.1% in November as gasoline dropped 15.6%, though core prices rose faster than expected; up to 303 million Anthropic shares unlock today; a storm brought flooding to Florida and record warmth to the Northeast; and the G20 wraps in Miami.",
+    "highlights": 5,
+    "path": "reports/america/2026-12-15.html"
+  },
+  {
     "source": "claude-changelog",
     "sourceLabel": "Claude Code Changelog",
     "sourceColor": "#4cc4ff",
@@ -8,6 +18,36 @@
     "summary": "One big release on December 14 adds /eval-builder for tuning REVIEW.md, an rm guard, a one-key allow for auto-mode blocks and a fix for sessions overwriting each other's memory, plus breaking changes to CLAUDE_CONFIG_DIR and xargs allow rules.",
     "highlights": 5,
     "path": "reports/claude-changelog/2026-12-15.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-15",
+    "title": "OpenAI and Google ship desktop and phone agents on the same day, and DeepSeek posts a cheaper open model",
+    "summary": "OpenAI's Skydive drives a Mac in near real time, Google made its Gemini agent free and able to call businesses, DeepSeek released new open weights under MIT, and the UK ordered Meta to let rival AI agents back onto WhatsApp.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-15.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-15",
+    "title": "Sell a monthly patch day: today's Next.js release leads six moves",
+    "summary": "Next.js now patches on a published monthly schedule, which makes a flat-fee patch plan easy to sell; Google's free agent that phones businesses, OpenAI's screen agent, Kling's cheap drafts, an open DeepSeek model and Claude widgets round out the list.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-15.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-15",
+    "title": "Next.js patch day is today: get every client on 16.5, then patch when the advisories post",
+    "summary": "The Next.js security release with eight high-severity fixes lands today on the 16.5 line only, Cloudflare signed an $8.6 billion compute deal and launched a self-hosted platform option, Oracle beat but its backlog shrank, and Apple shipped iOS 27.3.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-15.html"
   },
   {
     "source": "america",
