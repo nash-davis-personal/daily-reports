@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-16" />
+  <meta name="report:title" content="Next.js advisories are out: patch every client to 16.5.2 today" />
+  <meta name="report:summary" content="Eight Next.js flaws are public with fixes in 16.5.2 and 15.5.31; an AI-assisted attack wave used a Microsoft IIS bug to break into about 80 government agencies a day after the patch; Vercel builds got faster; Nvidia is giving its biggest buyers up to a year to pay." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Next.js advisories are out: patch every client to 16.5.2 today — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://www.netlify.com/changelog/2026-12-15-nextjs-security-vulnerabilities/" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Wednesday, December 16, 2026</span>
+        <span>◆</span><span>Patches, an attack wave, chip money</span>
+      </div>
+      <h1>Next.js advisories are out: patch every client to 16.5.2 today</h1>
+      <p class="standfirst">The details of yesterday's Next.js security release are now public, and the fixed version is 16.5.2. The same week, attackers using AI tools broke into about 80 government agencies through a Microsoft bug one day after its patch shipped, which is about how long you get now.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 15 to the morning of December 16</span>
+        <span>◆</span><a href="https://www.netlify.com/changelog/2026-12-15-nextjs-security-vulnerabilities/" target="_blank" rel="noopener">Read the lead source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">16.5.2</div><div class="lbl">Next.js version with all eight fixes (15.5.31 on the old line)</div></div>
+      <div class="stat"><div class="num">1 day</div><div class="lbl">From Microsoft's IIS patch to the first attacks</div></div>
+      <div class="stat"><div class="num">364 days</div><div class="lbl">Amazon's reported window to pay Nvidia for chips</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Patch Next.js to 16.5.2</h4><p>Eight flaws in images, routing, builds and Server Actions. Every version from 16.0.0 through 16.5.1 is affected.</p></div>
+        <div class="signal"><div class="n">02</div><h4>IIS bug, AI-assisted attacks</h4><p>About 80 federal, state and local agencies were breached through "NemesIIS" starting the day after Microsoft fixed it.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Vercel builds got faster</h4><p>600ms faster on average and 8 seconds faster at the slow end, with bigger gains for large outputs.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Supabase skips unchanged redeploys</h4><p>Edge Functions now skip re-bundling when the source has not changed.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Nvidia lends to its buyers</h4><p>Amazon reportedly gets up to 364 days to pay for chips and Meta 90 days. Nvidia also paused some China shipments.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Patch now</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Security</span>
+            <span class="ver">Dec 15 · 16.5.2 / 15.5.31</span>
+            <h3>Eight Next.js advisories published; fixes are in 16.5.2 and 15.5.31</h3>
+          </div>
+          <div class="story-body">
+            <p>The Next.js team published the December advisories on schedule. There are eight distinct flaws, and all of them affect 16.0.0 through 16.5.1. The high-severity ones are a platform credential leak through Server Action redirect chains (GHSA-4f2j-f7g9-g3gf) and an unauthenticated denial of service through automatic HEAD handling on streaming Route Handlers (GHSA-88fg-wmqf-r2vf). The medium ones include cross-site scripting through cross-origin link prefetch (GHSA-v7pf-f7p7-pj9g) and a middleware authorization bypass (GHSA-v3w4-h9c5-whmh). Several image-optimization denial-of-service bugs round out the list.</p>
+            <p>The pre-release notice said only the 16.5 line would get fixes, but Netlify and Brandefense both list 15.5.31 as patched. We could not open the official release notes for this run. Check the GitHub advisories for your exact version before you assume the 15.x fix covers you.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Today, on every client project: <code>npm i next@16.5.2</code>, build, smoke-test the forms and any Server Actions, push. If you put each client on 16.5.x yesterday this is a patch bump. Look for middleware-only auth first; that pattern is what GHSA-v3w4 hits. Keep the auth check in the page or the action itself as well.</div>
+          <div class="refs"><a href="https://www.netlify.com/changelog/2026-12-15-nextjs-security-vulnerabilities/" target="_blank" rel="noopener">Netlify changelog (advisory list)</a> · <a href="https://brandefense.io/security-news/nextjs-december-2026-security-advisories/" target="_blank" rel="noopener">Brandefense</a> · <a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026" target="_blank" rel="noopener">Next.js pre-release notice</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Breach</span>
+            <span class="ver">Dec 9–15</span>
+            <h3>AI-assisted attackers broke into about 80 agencies through a Microsoft IIS bug, starting one day after the fix</h3>
+          </div>
+          <div class="story-body">
+            <p>A Microsoft IIS flaw nicknamed NemesIIS (CVE-2026-142748) was reported to Microsoft by Searchlight and OpenAI on December 2 and patched in the December 8 Patch Tuesday release. Exploitation started December 9. Reuters counted 81 federal, state and local agencies hit, including NASA, the Department of Energy and the Patent Office. Researchers suspect the open-source tool ARTEX was used, though that is unconfirmed. SOCRadar found the attackers set up access that survives patching, so updating alone does not remove them. CISA gave federal agencies until December 12 to patch.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Your stack does not run IIS, but some clients' old sites and back-office servers might. Add one question to discovery calls: "Anything running on a Windows server you host yourself?" A yes is a migration lead. The broader point is that you now get about a day between a patch and attacks.</div>
+          <div class="refs"><a href="https://www.technology.org/2026/12/15/ai-powered-hacks-nasa-energy-department-patent-office-iis-flaw/" target="_blank" rel="noopener">Technology.org</a> · <a href="https://cybersecuritynews.com/nasa-us-government-ai-cyberattack-iis-flaw/" target="_blank" rel="noopener">Cybersecurity News</a> · <a href="https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/" target="_blank" rel="noopener">Reuters</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Your stack</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Improve</span>
+            <span class="ver">Dec 14–15</span>
+            <h3>Vercel builds finish faster; Supabase stops re-bundling unchanged functions</h3>
+          </div>
+          <div class="story-body">
+            <p>Vercel says builds now finish about 600ms faster on average and 8 seconds faster at the 99th percentile, with larger gains for projects with big build outputs. Supabase changed Edge Functions so a redeploy skips bundling when the source code has not changed, which speeds up deploys of multi-function projects. Both items come from release-note aggregators and were not checked against the official changelogs.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Nothing to do; it happens automatically. It does help on patch days like today, when you are pushing the same small change to every client.</div>
+          <div class="refs"><a href="https://releasebot.io/updates/vercel" target="_blank" rel="noopener">Releasebot: Vercel</a> · <a href="https://releasebot.io/updates/supabase" target="_blank" rel="noopener">Releasebot: Supabase</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Chips and big tech money</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Business</span>
+            <span class="ver">Dec 14–15</span>
+            <h3>Nvidia gives Amazon up to a year to pay, and pauses some China shipments</h3>
+          </div>
+          <div class="story-body">
+            <p>The Financial Times reported that Nvidia gave Amazon up to 364 days to pay for tens of billions of dollars of AI chips and gave Meta 90 days. Separately, Semafor reported that Nvidia stopped shipping some US-approved AI chips to Chinese customers; the reason and duration are not public. Nvidia closed down 3.56% on Tuesday while Oracle rose 9.86% on its cloud forecast. Investors are rewarding one company's AI plan and marking down the chip supplier.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> When the biggest buyers need a year of credit, the AI build-out is being financed on promises. Expect cloud and API pricing to stay competitive while the providers fight for usage. Lock in what works now and don't assume today's prices hold for two years.</div>
+          <div class="refs"><a href="https://semiengineering.com/chip-industry-week-in-review-148/" target="_blank" rel="noopener">Semiconductor Engineering week in review</a> · <a href="https://www.semafor.com/article/12/15/2026/chipmaking-giant-nvidia-turns-away-from-chinese-customers" target="_blank" rel="noopener">Semafor: Nvidia and China</a> · <a href="https://swingfolio.com/daily/us/2026-12-15/afternoon" target="_blank" rel="noopener">Dec 15 close</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Smaller items</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag new qh-tag">Funding</span><span class="txt">All Purpose, a startup that coordinates multiple AI agents, raised $180 million, reportedly at a valuation over $1 billion. <a href="https://semiengineering.com/chip-industry-week-in-review-148/" target="_blank" rel="noopener">Roundup</a> <span class="ver">this week</span></span></li>
+            <li><span class="tag improve qh-tag">Policy</span><span class="txt">Lawmakers advanced the two-party Chip Security Act, which would require tracking technology in advanced chips to catch diversion to China. <a href="https://semiengineering.com/chip-industry-week-in-review-148/" target="_blank" rel="noopener">Roundup</a> <span class="ver">this week</span></span></li>
+            <li><span class="tag new qh-tag">Earnings</span><span class="txt">Micron reports Thursday, December 17. It is the next read on memory prices for AI servers. <a href="https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-14/" target="_blank" rel="noopener">Gotrade</a> <span class="ver">Dec 17</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Confirm your exact Next.js version against the GitHub advisories before you call a client patched.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

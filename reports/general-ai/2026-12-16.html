@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="general-ai" />
+  <meta name="report:source-label" content="General AI" />
+  <meta name="report:source-color" content="#a78bfa" />
+  <meta name="report:date" content="2026-12-16" />
+  <meta name="report:title" content="Google prices a routing model at ten cents with no output fee, and Anthropic says 43,000 agents now work beside 5,300 staff" />
+  <meta name="report:summary" content="Gemini Decision 2 routes and classifies for $0.10 per million input tokens with no output charge, Claude Code gets voice conversations in beta, Gemini's Mac computer use goes free, Anthropic published how many agents it runs, and OpenAI claims a proof of Beal's Conjecture that is still under review." />
+  <meta name="report:highlights" content="6" />
+
+  <title>Google prices a routing model at ten cents with no output fee, and Anthropic says 43,000 agents now work beside 5,300 staff — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-16-2026/" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#a78bfa"><span class="dot"></span>General AI</span>
+        <span>◆</span><span>Wednesday, December 16, 2026</span>
+        <span>◆</span><span>Cheap routing models, agents at scale, a math claim</span>
+      </div>
+      <h1>Google prices a routing model at ten cents with no output fee, and Anthropic says 43,000 agents now work beside 5,300 staff</h1>
+      <p class="standfirst">The useful news today is small and cheap: a model built to sort incoming requests, at a price that makes it nearly free to put in front of every chatbot and phone line. The big news is a lab showing how far it has already handed its own work to agents.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 15 to the morning of December 16</span>
+        <span>◆</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Read the lead source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">$0.10</div><div class="lbl">Gemini Decision 2, per million input tokens, no output fee</div></div>
+      <div class="stat"><div class="num">~43,000</div><div class="lbl">Agents running at once inside Anthropic in October</div></div>
+      <div class="stat"><div class="num">$200M</div><div class="lbl">Goodfire's new round, for interpretability</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Gemini Decision 2</h4><p>A fast routing and classification model for text, images, audio, video and documents. Input costs $0.10 per million tokens and output is free.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Claude Code talks back</h4><p>Voice conversations are in beta for Pro, Max, Ultra and Team, in web and desktop sessions. No terminal or mobile yet.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Gemini drives a Mac for free</h4><p>Computer use on macOS is free for eligible personal accounts, a day after OpenAI put Skydive behind its paid tiers.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Anthropic's agent headcount</h4><p>About 43,000 agents ran at once on its main internal platform in October, against roughly 5,300 employees. Agent work hours rose about 500-fold in a year.</p></div>
+        <div class="signal"><div class="n">05</div><h4>A claimed proof of Beal's Conjecture</h4><p>An OpenAI manuscript claims the $1 million problem. The formal proof files check out; the math review has not finished.</p></div>
+        <div class="signal"><div class="n">06</div><h4>Exploits that adapt mid-attack</h4><p>OpenAI's security team says GPT-6 Cyber can adjust an exploit while it runs, which shrinks the time defenders get to patch.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Models and tools you can use today</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">Dec 15</span>
+            <h3>Gemini Decision 2 makes the "which way does this go" step almost free</h3>
+          </div>
+          <div class="story-body">
+            <p>Google released Gemini Decision 2, a small model built for fast routing and classification across text, images, audio, video and documents. It costs $0.10 per million input tokens and Google charges nothing for output. It is in Google AI Studio now and in preview in Gemini for business.</p>
+            <p>The same day NVIDIA put out Nemotron 3.5 Decision, an open 8-billion-parameter model that picks among an agent's allowed next steps and gives each a confidence score. It is on Hugging Face and OpenRouter. Two vendors shipping the same kind of model in one day says the industry now treats routing as its own job.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Put a router in front of Front Desk and Concierge. Sorting each call or chat into "booking", "pricing question", "complaint" or "spam" with a ten-cent model before the expensive model ever runs cuts your per-client cost and gives you a clean intent log to show clients each month.</div>
+          <div class="refs"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Google: Gemini Decision 2</a> · <a href="https://www.artificialintelligence-news.com/news/nvidia-launches-nemotron-3-5-decision-model-for-agents/" target="_blank" rel="noopener">AI News: Nemotron 3.5 Decision</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Feature</span>
+            <span class="ver">Dec 15</span>
+            <h3>Claude Code adds voice conversations, in beta, on web and desktop</h3>
+          </div>
+          <div class="story-body">
+            <p>Anthropic turned on two-way voice conversations in Claude Code for Pro, Max, Ultra and Team plans. It works in web and desktop sessions. The terminal and mobile apps are not included and Anthropic gave no date for them. Until now Claude Code only had dictation, which types your speech into the prompt.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Useful for talking through a client bug while you look at the page, away from the keyboard. Your scheduled jobs run in the terminal, so nothing changes for them.</div>
+          <div class="refs"><a href="https://claude.com/changelog/voice-conversations-in-claude-code" target="_blank" rel="noopener">Claude changelog</a> · <a href="https://x.com/ClaudeDevs/status/2132951643415367772" target="_blank" rel="noopener">ClaudeDevs post</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">Dec 15</span>
+            <h3>Gemini's Mac computer use goes free, and Lyria 4 writes music from your own recordings</h3>
+          </div>
+          <div class="story-body">
+            <p>Google made Gemini's computer use on macOS free for eligible personal accounts, in English, in the US, India, Japan and Korea. OpenAI's Skydive, announced the day before, needs a Pro or Business Premium plan. Google also widened the Gemini Agent tab and Gemini Live so tasks run inside one ongoing conversation.</p>
+            <p>Separately, Lyria 4 makes music from a user's own recordings and can edit a single section or instrument track. It is in Flow Music, AI Studio, the Gemini API and the Gemini app.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Within weeks a free agent will be clicking through client booking pages. Lyria 4 through the API is worth a test for TSD Marketing: original background music for ad cuts that comes with no stock-library license to track.</div>
+          <div class="refs"><a href="https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free" target="_blank" rel="noopener">The Verge: Gemini Mac computer use</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/" target="_blank" rel="noopener">Google: Lyria 4</a> · <a href="https://www.cnet.com/tech/services-and-software/google-introduces-new-agentic-features-for-gemini-and-gemini-live/" target="_blank" rel="noopener">CNET: Gemini Agent tab</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> What the labs measured about AI at work</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Data</span>
+            <span class="ver">Dec 15</span>
+            <h3>Anthropic: about 43,000 agents at once, and 500 times the agent hours of a year ago</h3>
+          </div>
+          <div class="story-body">
+            <p>Anthropic reported that about 43,000 agents ran at once on its most-used internal platform in October, against about 5,300 employees. Total agent work hours rose about 500-fold year over year. The median research employee peaked at about 10 agents at once, and about 38% of agents worked in teams of 100 or more. In a drug-discovery test, 100 agents matched the modeled antibody-design result of 10 agents in about half the time.</p>
+            <p>Its December Economic Index found that labor productivity growth in the most AI-exposed US industries sped up 6 percentage points more than elsewhere in the quarter studied. The researchers say AI probably does not explain the whole gap, and they found no clear effect on wages or unemployment yet. OpenAI's own enterprise report the same day said leading firms were 7 times as likely as typical ones to use agents regularly for browser and computer work.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> These are the numbers to quote when a client asks whether "AI staff" is real. They come from the labs themselves, so quote them with that caveat. The pitch is that the biggest users already run ten agents per person and small shops can start with one.</div>
+          <div class="refs"><a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">Anthropic: scaling agents</a> · <a href="https://www.anthropic.com/research/economic-index-december-2026-report" target="_blank" rel="noopener">Anthropic Economic Index, December</a> · <a href="https://openai.com/index/enterprise-ai-in-2027/" target="_blank" rel="noopener">OpenAI enterprise report</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Research and security</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Claim</span>
+            <span class="ver">Dec 15</span>
+            <h3>OpenAI claims a proof of Beal's Conjecture; the formal checks pass, the math review is open</h3>
+          </div>
+          <div class="story-body">
+            <p>A manuscript from OpenAI researchers claims to prove Beal's Conjecture, a number theory problem posed in 1993 that carries a $1 million prize. If it holds, it also gives a new proof of Fermat's Last Theorem. MIT mathematician Andrew Sutherland checked the machine-readable proof files and reported that they pass. Review by mathematicians and any prize decision are separate and have not happened.</p>
+            <p>Google DeepMind also published case studies of Gemini 4 helping with a verified quantum result, protein designs and simulation software. Google's own write-up says the examples do not show general scientific autonomy.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Nothing to build on today. Treat it as a claim until the reviews come back. If it holds, it is the first famous open problem solved with this much AI involvement.</div>
+          <div class="refs"><a href="https://www.alphaxiv.org/abs/2612.beals-conjecture-and-primes-of-order-three.pdf" target="_blank" rel="noopener">The manuscript</a> · <a href="https://math.mit.edu/~drew/beal/" target="_blank" rel="noopener">Sutherland's check</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/" target="_blank" rel="noopener">Google: Gemini 4 for science</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Security</span>
+            <span class="ver">Dec 15–16</span>
+            <h3>OpenAI shows exploits that rewrite themselves mid-attack, and three labs shut down a recruiting scam</h3>
+          </div>
+          <div class="story-body">
+            <p>OpenAI's security research says GPT-6 Cyber could adapt an attack while the exploit was running against a vulnerable web server. That turns bugs once rated hard to exploit into practical ones and shortens the gap between disclosure and real attacks. The IIS attack wave on federal agencies this week (see the Technology brief) shows that gap is already down to about a day.</p>
+            <p>Anthropic, OpenAI and Meta also exposed a Moscow-run recruiting network that used AI tools and fake accounts to promise job seekers noncombat work. The companies blocked the accounts, and Anthropic said the records showed recruits were meant for frontline service.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Patch on the day an advisory posts. A slower patch habit was safe last year and is a liability now. This is the strongest argument for the patch plan in today's Money Moves.</div>
+          <div class="refs"><a href="https://openai.com/index/dynamic-weird-machine-programming/" target="_blank" rel="noopener">OpenAI research</a> · <a href="https://www.theregister.com/ai-and-ml/2026/12/16/openai-floats-a-technique-that-makes-exploits-become-more-effective-as-they-run/5316880" target="_blank" rel="noopener">The Register</a> · <a href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia" target="_blank" rel="noopener">Anthropic: recruitment network</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Quick hits</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag new qh-tag">Funding</span><span class="txt">Goodfire raised $200 million at a reported $2.1 billion valuation to study how models work inside. <a href="https://www.goodfire.com/blog/our-series-c" target="_blank" rel="noopener">Goodfire</a> <span class="ver">Dec 15</span></span></li>
+            <li><span class="tag improve qh-tag">Business</span><span class="txt">Perplexity's CEO says revenue grew 4.5x, cash burn fell 47%, and more than half of revenue is now usage-based. <a href="https://x.com/AravSrinivas/status/2132504862579716497" target="_blank" rel="noopener">Post</a> <span class="ver">Dec 14</span></span></li>
+            <li><span class="tag improve qh-tag">Policy</span><span class="txt">The Pentagon sought about $50 billion for AI computing, per the Washington Post. <a href="https://www.washingtonpost.com/national-security/2026/12/15/boost-ai-capacity-pentagon-requests-50-billion-computing-power/" target="_blank" rel="noopener">WaPo</a> <span class="ver">Dec 15</span></span></li>
+            <li><span class="tag improve qh-tag">Policy</span><span class="txt">At the G20, the US declined to back a global AI regulator and left room for narrower talks with China. <a href="https://www.semafor.com/article/12/15/2026/trump-rejects-calls-for-global-ai-regulatory-body" target="_blank" rel="noopener">Semafor</a> <span class="ver">Dec 15</span></span></li>
+            <li><span class="tag new qh-tag">Tool</span><span class="txt">NVIDIA and Kumo released a model that predicts outcomes from example rows of business tables. Worth a look for client data with no ML team behind it. <a href="https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model" target="_blank" rel="noopener">Hugging Face</a> <span class="ver">Dec 15</span></span></li>
+            <li><span class="tag fix qh-tag">Privacy</span><span class="txt">Florida's attorney general subpoenaed Meta over data claims about its Muse AI agent. <a href="https://gizmodo.com/florida-ag-issues-subpoena-to-meta-over-ai-agent-muse-data-collection-2000852858" target="_blank" rel="noopener">Gizmodo</a> <span class="ver">Dec 15</span></span></li>
+            <li><span class="tag new qh-tag">App</span><span class="txt">Galileo, a beta from former Microsoft exec Joe Belfiore, imports your chat history from ChatGPT, Claude, Gemini and Copilot. <a href="https://www.theverge.com/ai-artificial-intelligence/1056001/joe-belfiore-galileo-ai-chat-launch" target="_blank" rel="noopener">The Verge</a> <span class="ver">Dec 15</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Several items reached us through The Neuron's daily digest; verify anything load-bearing at the primary link.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

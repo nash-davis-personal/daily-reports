@@ -1,5 +1,15 @@
 [
   {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
+    "date": "2026-12-16",
+    "title": "Retail sales hold flat as cheap gas hides strong spending, after the Dow wiped out its 2026 gain",
+    "summary": "November retail sales were unchanged at $748.7 billion while sales outside gas stations rose 0.5%; stocks fell for a fifth day on Tuesday as hot core wholesale prices revived rate-hike worries; an AI-assisted attack wave hit about 80 government agencies; and the season's first broad cold blast brings snow from the Plains to New England.",
+    "highlights": 5,
+    "path": "reports/america/2026-12-16.html"
+  },
+  {
     "source": "claude-changelog",
     "sourceLabel": "Claude Code Changelog",
     "sourceColor": "#4cc4ff",
@@ -8,6 +18,36 @@
     "summary": "One release on December 15: /code-review on Opus 5.5 now hides minor findings by default, MEMORY.md loses its instruction weight, headless runs get stricter about shell lines in skills, and five 2.1.347 regressions are fixed, so 2.1.348 is the version to update to.",
     "highlights": 5,
     "path": "reports/claude-changelog/2026-12-16.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-16",
+    "title": "Google prices a routing model at ten cents with no output fee, and Anthropic says 43,000 agents now work beside 5,300 staff",
+    "summary": "Gemini Decision 2 routes and classifies for $0.10 per million input tokens with no output charge, Claude Code gets voice conversations in beta, Gemini's Mac computer use goes free, Anthropic published how many agents it runs, and OpenAI claims a proof of Beal's Conjecture that is still under review.",
+    "highlights": 6,
+    "path": "reports/general-ai/2026-12-16.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-16",
+    "title": "Sell a monthly call-intent report built on a ten-cent router, and use today's patch to close the patch plan",
+    "summary": "Google's Gemini Decision 2 makes sorting every call and chat nearly free, which turns Front Desk and Concierge logs into a monthly report clients can pay for; the Next.js fixes and a one-day patch-to-attack gap make today the day to prove the patch plan; plus a legacy-server audit, original ad music, a holiday refresh for retail clients and an agent-stats explainer.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-16.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-16",
+    "title": "Next.js advisories are out: patch every client to 16.5.2 today",
+    "summary": "Eight Next.js flaws are public with fixes in 16.5.2 and 15.5.31; an AI-assisted attack wave used a Microsoft IIS bug to break into about 80 government agencies a day after the patch; Vercel builds got faster; Nvidia is giving its biggest buyers up to a year to pay.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-16.html"
   },
   {
     "source": "america",
