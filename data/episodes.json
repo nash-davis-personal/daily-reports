@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-16",
+    "title": "TSD Daily — Wednesday, December 16, 2026",
+    "summary": "Next.js fixes are out and attackers now move a day after a patch, Google's ten-cent routing model, Anthropic's agent headcount, flat retail sales with strong spending underneath, and two money moves built on both.",
+    "file": "audio/2026-12-16.mp3",
+    "durationSec": 374,
+    "bytes": 4491117
+  },
+  {
     "date": "2026-12-15",
     "title": "TSD Daily — Tuesday, December 15, 2026",
     "summary": "OpenAI and Google ship agents the same day, today's Next.js patch, Cloudflare and Oracle, cooler producer prices with hot core, and a monthly patch-day plan as the best money move.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-08-19.mp3",
     "durationSec": 391,
     "bytes": 4687245
-  },
-  {
-    "date": "2026-08-17",
-    "title": "TSD Daily — Monday, August 17, 2026",
-    "summary": "Anthropic raises its own misalignment risk and shelves a stronger model, Google kills the Imagen 4 endpoints today, Stripe buys OpenRouter for over $7 billion, July retail sales post their biggest drop in a year while the Fed debates a September hike, and a record heat week makes Charlotte HVAC shops the best sales call on the board.",
-    "file": "audio/2026-08-17.mp3",
-    "durationSec": 508,
-    "bytes": 6098445
   }
 ]
