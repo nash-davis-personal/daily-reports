@@ -1,5 +1,15 @@
 [
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-16",
+    "title": "2.1.348 quiets /code-review, stops treating MEMORY.md as orders, and patches the 2.1.347 regressions",
+    "summary": "One release on December 15: /code-review on Opus 5.5 now hides minor findings by default, MEMORY.md loses its instruction weight, headless runs get stricter about shell lines in skills, and five 2.1.347 regressions are fixed, so 2.1.348 is the version to update to.",
+    "highlights": 5,
+    "path": "reports/claude-changelog/2026-12-16.html"
+  },
+  {
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",

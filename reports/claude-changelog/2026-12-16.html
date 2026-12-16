@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-16" />
+  <meta name="report:title" content="2.1.348 quiets /code-review, stops treating MEMORY.md as orders, and patches the 2.1.347 regressions" />
+  <meta name="report:summary" content="One release on December 15: /code-review on Opus 5.5 now hides minor findings by default, MEMORY.md loses its instruction weight, headless runs get stricter about shell lines in skills, and five 2.1.347 regressions are fixed, so 2.1.348 is the version to update to." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.348 quiets /code-review, stops treating MEMORY.md as orders, and patches the 2.1.347 regressions — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Wednesday, December 16, 2026</span>
+        <span>◆</span><span>1 release: 2.1.348</span>
+      </div>
+      <h1>2.1.348 quiets /code-review, stops treating MEMORY.md as orders, and patches the 2.1.347 regressions</h1>
+      <p class="standfirst">One release landed on December 15: 10 additions, 16 changes, 7 improvements and 72 fixes. If you were going to update to 2.1.347 after yesterday's briefing, go straight to 2.1.348 instead. It fixes five regressions 2.1.347 introduced, including HTTP MCP servers dropping their tools. The changes that touch how you work are a quieter /code-review on Opus 5.5 and a demotion of MEMORY.md.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers releases after 2.1.347 (Dec 14) through Dec 15</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">2.1.348</div><div class="lbl">Newest release (npm latest)</div></div>
+      <div class="stat"><div class="num">5</div><div class="lbl">2.1.347 regressions fixed</div></div>
+      <div class="stat"><div class="num">2.1.316</div><div class="lbl">Terminal CLI on this Mac</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>/code-review hides nits on Opus 5.5</h4><p>Below max effort it now hunts for missed bugs and hides minor findings. <code>--include-nits</code> brings them back.</p></div>
+        <div class="signal"><div class="n">02</div><h4>MEMORY.md is no longer read as instructions</h4><p>Auto memory stops presenting MEMORY.md as rules Claude must follow exactly. Strict rules belong in CLAUDE.md.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Skip 2.1.347, take 2.1.348</h4><p>Fixes HTTP MCP servers losing tools and gateway 400/403 failures, all regressions from 2.1.347.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Stopped jobs stay stopped</h4><p>Claude no longer restarts a background command, agent or MCP call you stopped after the app restarts.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Headless skills run fewer shell lines</h4><p>In <code>claude -p</code>, <code>!</code> lines in skills that take piped arguments beyond one plain word are left for Claude to run.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Review and memory behave differently</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Changed</span>
+            <span class="ver">2.1.348</span>
+            <h3>/code-review on Opus 5.5 and Fable now looks for missed bugs and hides minor findings</h3>
+          </div>
+          <div class="story-body">
+            <p>In the terminal and in cloud sessions, <code>/code-review</code> on Opus 5.5 or Fable below max effort now focuses on bugs it would otherwise miss and hides minor findings. <code>--include-nits</code> or <code>--include-pre-existing</code> shows them again. A separate fix stops <code>/code-review &lt;number&gt;</code> in cloud sessions from reviewing the checked-out branch instead of the PR you named, which happened with a newer GitHub CLI.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Your default model is Opus 5.5, so every review gets shorter after the update. That suits client PRs. If you ran /eval-builder against a REVIEW.md after yesterday's briefing, rerun it on 2.1.348, because the baseline moved. Add <code>--include-nits</code> when you're doing a final polish pass on a site before handoff.</p>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.348, Changed + Bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Changed</span>
+            <span class="ver">2.1.348</span>
+            <h3>Auto memory's MEMORY.md loses its "follow exactly" weight</h3>
+          </div>
+          <div class="story-body">
+            <p>Claude is no longer told that <code>MEMORY.md</code> holds instructions it must follow exactly. The changelog says to put strict rules in <code>CLAUDE.md</code>. Another fix restores passwords and codes Claude had stripped from auto memory after you asked it to remember them, in conversations started on 2.1.341 through 2.1.346.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Your setup already fits this. The always-on rules (likeness gate pause, Vercel scopes, git identity) live in <code>~/.claude/CLAUDE.md</code>, and MEMORY.md only points at the command vault. Leave it that way. If a scheduled task's prompt leans on something only MEMORY.md says, move that line into the task file or CLAUDE.md.</p>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.348, Changed + Bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Unattended runs and automation</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Changed</span>
+            <span class="ver">2.1.348</span>
+            <h3>Headless runs: stricter skill shell lines, an account-switch stop, and a config self-repair flag</h3>
+          </div>
+          <div class="story-body">
+            <p>In <code>claude -p</code> and piped runs, <code>!</code> shell lines in skills and commands that take piped arguments beyond one plain word now wait for Claude to run them; the changelog says to pass trusted arguments in the prompt. <code>claude -p</code> also stops before a Claude plan's chat continues on a Console API key (<code>--fork-session</code> or <code>--allow-account-switch</code> to go on). New: <code>CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP</code> lets <code>claude -p</code> restore a damaged <code>~/.claude.json</code> from its newest good backup, and a stderr warning appears when a managed hook fails but the run continues.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Your scheduled scouts and launchd jobs are exactly this kind of run. After updating, watch the first round of task logs for skills that suddenly stall on a <code>!</code> line. Consider setting the restore flag in the launchd plists, so a corrupted config gets restored and the 7 a.m. run still happens.</p>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.348, Added + Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Improved</span>
+            <span class="ver">2.1.348</span>
+            <h3>Auto mode gets less obstructive and stops undoing your stops</h3>
+          </div>
+          <div class="story-body">
+            <p>After auto mode blocks a command, commands with pipes or <code>&amp;&amp;</code> can now be allowed for the whole session. Auto mode no longer blocks steps of a plan you just approved, no longer refuses the first edit to files like <code>package.json</code> just because your hooks mention them (2.1.346 regression), and no longer flags some harmless Bash commands as dangerous removals. Claude also stops restarting a background command, agent, monitor or MCP call you had stopped once the app restarts or you reopen the session.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> The approved-plan fix and the package.json fix remove two common dead stops on Next.js and Vite builds. The restart fix matters for paid jobs: a Higgsfield or Seedance call you killed on purpose will no longer come back and spend credits after you reopen Desktop.</p>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.348, Improvements + Bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.348</span>
+            <h3>UserPromptSubmit hooks now see attached images and documents</h3>
+          </div>
+          <div class="story-body">
+            <p>The input to <code>UserPromptSubmit</code> hooks now includes <code>attachments</code>: the images and documents sent with the prompt, with a file path for each image.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> A hook can now file every reference still or client photo you drop into a chat into the right project folder automatically. That's useful for commercial production, where references currently live only in the transcript.</p>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.348, Added</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Regressions and data-loss fixes</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.348</span>
+            <h3>Five 2.1.347 regressions fixed, plus several ways to lose work</h3>
+          </div>
+          <div class="story-body">
+            <p>2.1.347 regressions fixed: some HTTP MCP servers losing their tools after a short network loss; every message failing behind a gateway that refuses a new beta header with a 403; auto mode resending a message up to 13 times on a gateway 400/422; resumed sessions failing with 400s on non-Claude gateway models; and deleting a background Remote Control session signing you out. Other fixes: plugin marketplace updates no longer delete your unpushed changes in the marketplace folder; a slow commit moved to the background can no longer let a failing hook erase Claude's next edits; a resume right after compaction no longer overwrites file backups, which had made rewinds restore the wrong text; and Claude no longer signs you out of <code>gh</code> 2.103+ by stopping a call mid-token-refresh.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Most of your work depends on HTTP MCP servers (Vercel, Supabase, Higgsfield, the TSD portal), so the tools-dropping regression alone is reason to skip 2.1.347. If you've seen <code>gh</code> logged out for no reason in a session, the token-refresh fix is the likely explanation.</p>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.348, Bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag fix qh-tag">Update</span><span class="txt">The terminal CLI on this Mac is still 2.1.316. npm stable is 2.1.345 and latest is 2.1.348. None of the above applies until you update. <span class="ver">npm dist-tags, Dec 16</span></span></li>
+            <li><span class="tag breaking qh-tag">Change</span><span class="txt">Signing out in a container that mounts <code>.credentials.json</code> now signs out the host too and erases its saved plugin secrets. <span class="ver">2.1.348</span></span></li>
+            <li><span class="tag improve qh-tag">Change</span><span class="txt">The Artifact tool now publishes pages and files up to 23 MiB, up from 16 MiB for pages and text. <span class="ver">2.1.348</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Bash no longer runs in the wrong folder when a shell startup file changes directory. <span class="ver">2.1.348</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Claude in Chrome setup no longer hangs, and <code>/chrome</code> detects the extension, on macOS 27. <span class="ver">2.1.348</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Messages typed during <code>/compact</code> or a <code>!</code> command are no longer sent as separate turns. <span class="ver">2.1.348</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY</code> now actually limits parallel tool calls. Some workflows no longer fail with "parallel() expects an array of functions". <span class="ver">2.1.348</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Subagents now load the new folder's <code>CLAUDE.md</code> after <code>/cd</code>. <span class="ver">2.1.348</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt">Startup is faster in sessions with many plugin skills. Remote Control and cloud sessions show how far the branch is behind its base. <span class="ver">2.1.348</span></span></li>
+            <li><span class="tag improve qh-tag">VS Code</span><span class="txt">A new message-bubble layout. Bash-made file changes in auto/bypass mode now show in Review Session Changes. Permission prompts are no longer answered by stray keystrokes. <span class="ver">2.1.348</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
