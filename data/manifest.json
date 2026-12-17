@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-17.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-17",
+    "title": "2.1.349 more than triples the subagent cap, stops a closed MacBook from burning usage overnight, and tightens the sandbox",
+    "summary": "Three releases on December 16 (2.1.349 to 2.1.351): the subagent limit goes from 20 to 64, a closed-lid MacBook no longer resends long requests at every wake, sandboxed shells stop loading project aliases, MCP servers can push events, and 58 bugs are fixed.",
+    "highlights": 5,
+    "path": "reports/claude-changelog/2026-12-17.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",

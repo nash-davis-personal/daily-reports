@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-17" />
+  <meta name="report:title" content="2.1.349 more than triples the subagent cap, stops a closed MacBook from burning usage overnight, and tightens the sandbox" />
+  <meta name="report:summary" content="Three releases on December 16 (2.1.349 to 2.1.351): the subagent limit goes from 20 to 64, a closed-lid MacBook no longer resends long requests at every wake, sandboxed shells stop loading project aliases, MCP servers can push events, and 58 bugs are fixed." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.349 more than triples the subagent cap, stops a closed MacBook from burning usage overnight, and tightens the sandbox — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Thursday, December 17, 2026</span>
+        <span>◆</span><span>3 releases: 2.1.349 to 2.1.351</span>
+      </div>
+      <h1>2.1.349 more than triples the subagent cap, stops a closed MacBook from burning usage overnight, and tightens the sandbox</h1>
+      <p class="standfirst">Three releases landed on December 16. All the substance is in 2.1.349 (6 additions, 19 changes, 5 improvements, 58 fixes); 2.1.350 and 2.1.351 are unlabeled bug-fix builds. Update straight to 2.1.351. The changes that touch your setup are the higher subagent cap, the overnight usage fix for a sleeping MacBook, and a stricter sandbox that can break headless jobs.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers releases after 2.1.348 (Dec 15) through Dec 16</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">2.1.351</div><div class="lbl">Newest release (npm latest)</div></div>
+      <div class="stat"><div class="num">64</div><div class="lbl">Default concurrent subagents, up from 20</div></div>
+      <div class="stat"><div class="num">2.1.316</div><div class="lbl">Terminal CLI on this Mac</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Subagent cap: 20 to 64</h4><p>Parallel fan-outs stop queuing at 20. Parallel web fetches no longer mix up facts between pages.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Closed-lid usage burn fixed</h4><p>A sleeping MacBook was resending long requests at every wake and draining usage overnight.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Sandbox stops loading project aliases</h4><p>Sandboxed shells run startup files in an empty folder; inline variable-setting is refused in <code>claude -p</code>.</p></div>
+        <div class="signal"><div class="n">04</div><h4>MCP servers can push events (beta)</h4><p>Opt-in on Pro, Max and Ultra. Sign-in prompts now appear when a server needs auth mid-call.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Background jobs can outlast their limits</h4><p>Cloud, <code>-p</code> and SDK sessions can keep waiting on or resume a command past its two-hour limit.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Throughput and overnight reliability</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Changed</span>
+            <span class="ver">2.1.349</span>
+            <h3>Subagent limit goes from 20 to 64, and subagents get a batch of reliability fixes</h3>
+          </div>
+          <div class="story-body">
+            <p>The default cap on subagents running at once in a session rises from 20 to 64, or 32 on machines with 4 GB of memory or less. <code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code> sets another number. The same release fixes subagents mixing up facts between web pages they fetched at the same time, subagents being unable to stop the background agents they started, Ctrl+C at an idle prompt killing background agents for good (they can now be resumed, also after <code>claude --resume</code>), and subagents losing a very large starting prompt to auto-compaction.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Wide fan-outs (a site audit across every Bisque product page, parallel research for a Sonderwerks pitch) stop queuing at 20. The cross-page fact mixing fix matters more than the cap: any multi-page research you ran through parallel subagents before this version could have swapped details between sources, so recheck load-bearing facts from those runs. The MacBook Air has more than 4 GB, so it gets 64; if parallel runs slow the machine down, set the env var lower.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.349, Changed + Bug fixes</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.349</span>
+            <h3>A MacBook with its lid closed no longer burns usage overnight</h3>
+          </div>
+          <div class="story-body">
+            <p>On macOS, a MacBook with its lid closed was sending the same long request again at each short wake, which used up usage overnight and then failed the turn. Fixed in 2.1.349. Separately, a resumed session no longer reruns a command or edit after Claude Code was killed or crashed mid-reply; Claude is now told the action may already have run.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> This Mac runs the scouts and Nash OS jobs, and it sleeps with the lid shut. If you have seen usage limits hit by morning, or overnight scheduled runs failing for no visible reason, this is a likely cause, and it only goes away after updating. The crash-resume fix matters for anything that deploys or spends credits: a resumed session will no longer blindly repeat a <code>vercel deploy</code> or a paid generation call.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.349, Bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Sandbox and permission changes that can break headless runs</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Changed</span>
+            <span class="ver">2.1.349</span>
+            <h3>Sandboxed shells run startup files in an empty folder, and unknown sites fail at once</h3>
+          </div>
+          <div class="story-body">
+            <p>On macOS and Linux, sandboxed sessions now run shell startup files in an empty folder, so project-only aliases and functions don’t load, and neither do variables set in Claude Desktop; the changelog says to set <code>env</code> in settings instead. If your shell reads a startup file such as <code>.zshenv</code> for every command, a Bash command that sets a variable now asks before running outside the sandbox, and is refused in <code>claude -p</code>. A command to a site you haven’t allowed now fails immediately; a card asks after the turn (<code>Ctrl+X O</code> for this session, <code>Ctrl+X Y</code> for always) and Claude retries. <code>allowRead</code>/<code>allowWrite</code> paths ending in a space now match only that exact name.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Only matters where the sandbox is on. If it is on for any scheduled task, check its first run after updating: a <code>claude -p</code> job that sets a variable inline can now be refused outright, and env vars you set in Claude Desktop won’t reach sandboxed commands. Move those into the <code>env</code> block of settings.json.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.349, Changed</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Changed</span>
+            <span class="ver">2.1.349</span>
+            <h3>Claude’s own git status, diff and log now ask first outside auto mode</h3>
+          </div>
+          <div class="story-body">
+            <p>Claude running <code>git status</code>, <code>git diff</code> or <code>git log</code> now asks first, except in auto mode, where you trust only a folder inside the repository. The changelog says to trust the repository’s top folder, or use <code>--add-dir ~</code> if the repo is your home folder.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Expect a few more prompts in interactive sessions that aren’t in auto mode. For client repos run in auto mode, trust the repo root (for example the Bisque or Sonderwerks checkout) so status and diff checks don’t stall a build loop.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.349, Changed</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Improved</span>
+            <span class="ver">2.1.349</span>
+            <h3>Long-running commands can now wait out their limits</h3>
+          </div>
+          <div class="story-body">
+            <p>Commands with a long <code>sleep</code> now run on every provider instead of being blocked, and move to the background at their timeout or when you send a message. In cloud, <code>-p</code> and Agent SDK sessions, a background command that reaches its two-hour limit can now be kept waiting or resumed, and a command stopped for low memory can be restarted. One side effect: <code>PostToolUse</code> hooks get little or no output from a backgrounded <code>sleep</code> command.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Useful for jobs that wait on something slow, such as a Seedance render, a Vercel build or a long Supabase migration, in a headless run. If any of your PostToolUse hooks parse command output, check them against commands that include <code>sleep</code>.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.349, Changed + Improvements</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> New capability: MCP events and API docs</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.349</span>
+            <h3>MCP servers can push events to a session (beta), and sign-in prompts appear mid-tool-call</h3>
+          </div>
+          <div class="story-body">
+            <p>Claude Code can now subscribe to events from MCP servers, an opt-in beta on Pro, Max and Ultra (see the <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">MCP docs</a>). When an MCP server or claude.ai connector asks for authentication during a tool call, a sign-in prompt now appears. Fixes: an MCP server no longer loses all its tools because one tool is malformed (on Bedrock, Vertex, Foundry, API keys, and servers on the newest MCP protocol), and MCP sign-in now asks for the scope the server names.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Events are the piece to watch for client work. Your own TSD portal MCP could push a new lead or a booking into a session instead of a scheduled task polling for it. Don’t sell it to a client while it is a beta; try it on the TSD portal server first. The sign-in prompt should also help the Higgsfield and Vercel servers that currently fail with auth errors and need a manual <code>/mcp</code>.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.349, Added + Bug fixes</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.349</span>
+            <h3>Built-in Claude Platform plugin searches the Claude API docs while you build</h3>
+          </div>
+          <div class="story-body">
+            <p>A built-in plugin called Claude Platform now searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions. Turn it off in <code>/plugin</code>. Also new: <code>CLAUDE_CODE_WEB_SEARCH_MODEL</code> picks the model that runs web searches and summarizes results.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Helps on the AI builds you sell (chat assistants, intake bots) by grounding API calls in current docs. The web search model setting is a cost lever: pointing it at a smaller model could cut usage on research-heavy scouts like this one, at some risk to summary quality.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.349, Added</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag breaking qh-tag">Change</span><span class="txt"><code>/design-sync</code> now publishes only to Design System artifacts, and <code>/design-login</code>, <code>/design consent</code> and <code>/design revoke</code> are removed, because standalone Claude Design has closed. <span class="ver">2.1.349</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Claude no longer turns written unicode escapes such as <code>\u00e9</code> into literal characters in files, edits and commands. Worth knowing for i18n strings and JSON in client code. <span class="ver">2.1.349</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Claude no longer overwrites an edit you saved in a small file when you @-mention other lines of it after a resume or a formatter hook. <span class="ver">2.1.349</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Skills with <code>context: fork</code> no longer return "Skill execution completed" instead of their last text in <code>-p</code>, SDK, desktop app and cloud sessions. <span class="ver">2.1.349</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Bash commands over 10,000 characters are no longer blocked because a quoted heredoc (such as a commit message) mentions a denied command. Regression from 2.1.347. <span class="ver">2.1.349</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Linux: Claude Code no longer uses up the system’s file watches, which was stopping dev servers with "No space left on device". <span class="ver">2.1.349</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">A scheduled task’s cloud run is no longer shown as failed after you cancel it. <span class="ver">2.1.349</span></span></li>
+            <li><span class="tag improve qh-tag">Change</span><span class="txt">Prompt suggestions in cloud, desktop and VS Code appear less often after 8 turns in a row started by background tasks, to save usage. <span class="ver">2.1.349</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">2.1.350 and 2.1.351 list only "Bug fixes and reliability improvements". <span class="ver">2.1.350, 2.1.351</span></span></li>
+            <li><span class="tag fix qh-tag">Update</span><span class="txt">The terminal CLI on this Mac is still 2.1.316. npm stable is 2.1.345; latest and next are 2.1.351. None of the above applies until you update. <span class="ver">npm dist-tags, Dec 17</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
