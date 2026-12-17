@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-17",
+    "title": "Stocks snap a five-day slide on chips while bond yields and oil keep climbing",
+    "summary": "The S&P 500 rose 1.2% on chipmakers as the 10-year yield hit 4.90% and Brent jumped 3.6%, jobless claims and Micron earnings land today, four states and the FTC moved against AI companies, and forecasters flag a Christmas-week storm pattern from December 18 to 26.",
+    "highlights": 5,
+    "path": "reports/america/2026-12-17.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-17",
+    "title": "Google ships a voice model that listens and talks at once, and four states ask a court to halt the frontier labs",
+    "summary": "Gemini Live Duplex 1 tops the speech-to-speech rankings and Live 1 lifts voice task completion to 88%, Google gates a cyber model that found 140 Chrome bugs, four state attorneys general sue nine AI labs including Anthropic, Google settles with the FTC for $1 billion over Gemini and kids, and DeepSeek's new Flash model codes for 13 cents a task.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-17.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-17",
+    "title": "Record a call where the caller interrupts, and sell a kids-safe chatbot setup off Google's $1 billion fine",
+    "summary": "Google's new interrupt-handling voice models give Front Desk a demo that closes, the FTC's $1 billion Gemini settlement opens a compliance setup for youth-facing businesses, and the states' lawsuit, the Christmas-week storms and a cheap coding model each point at a smaller move.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-17.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-17",
+    "title": "Day two of the Next.js patch window, an AI agent spends six hours inside a patched Citrix box, and Apple buys US-made memory from Micron",
+    "summary": "Any client still below Next.js 16.5.2 is now a day behind a public advisory, an AI pentest agent showed how fast a fresh patch gets tested, Micron and Apple signed an $8.5 billion US chip deal that led the best market day in weeks, and the FAA cleared Starship Flight 16 for a December 20 double catch.",
+    "highlights": 4,
+    "path": "reports/general-tech/2026-12-17.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-16",
     "title": "Retail sales hold flat as cheap gas hides strong spending, after the Dow wiped out its 2026 gain",
     "summary": "November retail sales were unchanged at $748.7 billion while sales outside gas stations rose 0.5%; stocks fell for a fifth day on Tuesday as hot core wholesale prices revived rate-hike worries; an AI-assisted attack wave hit about 80 government agencies; and the season's first broad cold blast brings snow from the Plains to New England.",
