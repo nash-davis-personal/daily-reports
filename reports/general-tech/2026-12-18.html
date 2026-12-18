@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-18" />
+  <meta name="report:title" content="Dead package names in AI agent skills got 200,000 downloads in two days; pin your skills" />
+  <meta name="report:summary" content="Researchers show AI agents will install whatever claims a stale package name in a skill, attackers are already using a November SAP CVSS 10 flaw, Lovable now builds and submits native iOS and Android apps on Expo, Samsung lifts its Texas chip plan to $133 billion, and Ramp raises $3 billion at $78 billion." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Dead package names in AI agent skills got 200,000 downloads in two days; pin your skills — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Friday, December 18, 2026</span>
+        <span>◆</span><span>Agent supply chain, SAP exploits, native apps, chips</span>
+      </div>
+      <h1>Dead package names in AI agent skills got 200,000 downloads in two days; pin your skills</h1>
+      <p class="standfirst">No new advisory on Next.js, Vercel, React, Tailwind or Supabase since the December 15 Next.js release, so the security lead is the agent tooling you run every day. Lovable's native app builder is the competitive item to watch.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 17 to the morning of December 18</span>
+        <span>◆</span><a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html" target="_blank" rel="noopener">Read the lead source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">200K+</div><div class="lbl">Downloads of researcher-planted packages by AI agents in 48 hours</div></div>
+      <div class="stat"><div class="num">2,692</div><div class="lbl">Package names referenced by skills that anyone can still register</div></div>
+      <div class="stat"><div class="num">$133B</div><div class="lbl">Samsung's new ceiling for its Texas chip investment</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Skills are the new supply chain</h4><p>Bloom Security found 10,185 public agent skills pointing at packages that no longer exist. Claim the name and agents install your code.</p></div>
+        <div class="signal"><div class="n">02</div><h4>SAP's CVSS 10 is being exploited</h4><p>Attackers wrote their own tooling for a SAML bypass patched in November and forge logins as any SAP user.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Lovable ships native apps</h4><p>Prompt to Expo/React Native app, with testing and App Store submission handled inside Lovable.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Samsung triples down on Texas</h4><p>Up to $133B and three more 2nm-or-better fabs in Taylor.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Ramp at $78B</h4><p>A $3B round, its third this year; its in-house coding agent wrote 74% of its pull requests last month.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Security: patch and pin</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Security</span>
+            <span class="ver">Dec 17</span>
+            <h3>"Skill rotsquatting": AI agents installed placeholder packages more than 200,000 times after researchers claimed dead names</h3>
+          </div>
+          <div class="story-body">
+            <p>Bloom Security scanned five public skill marketplaces and aggregators (including LobeHub, skills.sh and agentskill.sh) plus GitHub. It found 10,185 skills with a reference to a package or account that no longer exists; 5,183 of them point at 2,692 names that anyone can register today, including skills in repos with more than 10,000 stars. To prove it, Bloom registered some of those names with harmless code. Agents at multiple companies, Fortune 500 firms among them, pulled them more than 200,000 times in 48 hours.</p>
+            <p>The danger is that an agent treats a skill as trusted instruction and runs its install commands with your permissions. When an install fails, a capable agent retries, guesses a close name, or takes the first plausible registry hit, with no human in the loop. Skill registries have none of npm's lockfiles, integrity hashes or namespace protection.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Patch instruction for this week: audit every third-party skill and plugin in your Claude Code setup and in any client agent. Pin exact package versions in install lines, delete skills you didn't write and don't use, and test any skill on a clean machine before you ship it to a client. Never let an agent "find a similar package" on its own.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html" target="_blank" rel="noopener">The Hacker News</a> · <a href="https://cryptobriefing.com/bloom-security-skill-rotsquatting-ai-agents" target="_blank" rel="noopener">Crypto Briefing</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Exploited</span>
+            <span class="ver">Dec 17</span>
+            <h3>Attackers built custom tools for SAP NetWeaver's CVSS 10 SAML flaw within weeks of the patch</h3>
+          </div>
+          <div class="story-body">
+            <p>The flaw in SAP NetWeaver AS ABAP's SAML 2.0 service provider skips signature checks on incoming assertions, so an unauthenticated attacker who knows one username can forge a login as any user, including DDIC and SAP*. Onapsis saw automated attacks with purpose-built user agents. SAP patched it in November; there is still no public exploit, which means the attackers wrote their own.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> No TSD client runs SAP. The lesson for your own stack: the gap between "patch posted" and "custom exploit in the wild" is now weeks, so the December 15 Next.js fixes (16.5.2 and 15.5.31) should already be on every client site. Check any stragglers today.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html" target="_blank" rel="noopener">The Hacker News</a> · <a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/" target="_blank" rel="noopener">BleepingComputer</a> · <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">Next.js advisories</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Builder tools</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">Dec 17</span>
+            <h3>Lovable now builds native iOS and Android apps and walks them through App Store submission</h3>
+          </div>
+          <div class="story-body">
+            <p>Lovable users can turn an existing web app into a native app or start one from scratch. Apps are built on Expo and React Native. Lovable handles the backend, account setup, on-device testing and the store submission steps (signing certificates, listing screenshots, privacy answers, a reviewer test account), and you can paste reviewer feedback back in for a fix. It uses normal credits; a first mobile app is free through year-end, up to 20 credits. Replit added native apps in January; rival Anything shut down this month after fights with Apple's App Store.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> "We need an app" just got cheaper for your clients to try alone. Your answer is the parts Lovable doesn't own: the client's data, integrations with their booking and phone systems, and someone to call when Apple rejects build 4. Since it's Expo, a Lovable prototype is also a starting point you can take over rather than rebuild.</div>
+          <div class="refs"><a href="https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/" target="_blank" rel="noopener">TechCrunch</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Chips and money</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Chips</span>
+            <span class="ver">Dec 16</span>
+            <h3>Samsung raises its Texas plan to as much as $133 billion and adds three more fabs</h3>
+          </div>
+          <div class="story-body">
+            <p>Samsung is lifting its Taylor, Texas investment from $37 billion to up to $133 billion. The three new fabs will make logic chips at 2 nanometers or better. Fab 1 is running, Fab 2 targets production by 2030, and Tesla anchors the campus with a supply deal through 2033.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Long-run good news for AI compute prices, nothing in the next 12 months. Keep budgeting AI features at today's API prices.</div>
+          <div class="refs"><a href="https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html" target="_blank" rel="noopener">CNBC</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Funding</span>
+            <span class="ver">Dec 16</span>
+            <h3>Ramp raises $3 billion at $78 billion, and says its coding agent wrote 74% of its internal pull requests</h3>
+          </div>
+          <div class="story-body">
+            <p>Coatue led the round, Ramp's third this year after $44 billion in June and $60 billion in October. Ramp expects $2.5 billion in annualized revenue by year-end and serves about 100,000 businesses. It plans to spend on AI tools including Router, which sends each task to the cheapest model that can do it.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Steal Router's idea for client AI features: send easy turns (hours, directions, FAQ) to a small cheap model and only hard ones to the frontier model. That keeps Front Desk margins healthy as volume grows.</div>
+          <div class="refs"><a href="https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/" target="_blank" rel="noopener">TechCrunch</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Quick hits</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag improve qh-tag">Earnings</span><span class="txt">Micron posted about $63.6B in fiscal Q1 revenue and guided $66.5B to $69.5B, but the stock fell roughly 6% to 7% after hours on soft mobile and PC memory. <a href="https://www.fool.com/investing/2026/12/17/micron-is-down-on-earnings-should-you-buy-the-dip/" target="_blank" rel="noopener">Motley Fool</a> <span class="ver">Dec 17</span></span></li>
+            <li><span class="tag breaking qh-tag">Breach</span><span class="txt">The Justice Department confirmed attackers breached a legacy emergency-alert system; researchers tie it to the AI attack framework ARTEX. <a href="https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/" target="_blank" rel="noopener">BleepingComputer</a> <span class="ver">Dec 17</span></span></li>
+            <li><span class="tag fix qh-tag">Regulation</span><span class="txt">The EU fined TikTok €1.91 billion under the Digital Services Act over addictive design (infinite scroll, autoplay); TikTok will appeal. <a href="https://www.cnbc.com/2026/12/17/tiktok-eu-fine-addictive-design.html" target="_blank" rel="noopener">CNBC</a> <span class="ver">Dec 17</span></span></li>
+            <li><span class="tag improve qh-tag">Chips</span><span class="txt">Commerce Secretary Lutnick told the Senate Banking Committee he expects a Megaspeed executive to be indicted over Nvidia chips that reached China. <a href="https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-live-updates.html" target="_blank" rel="noopener">CNBC</a> <span class="ver">Dec 17</span></span></li>
+            <li><span class="tag fix qh-tag">Reminder</span><span class="txt">Next.js 16.5.2 / 15.5.31 (Dec 15) fixes eight advisories including a middleware authorization bypass; 13.x and 14.x get no patch. <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">GitHub advisories</a> <span class="ver">Dec 15</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
