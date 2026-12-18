@@ -1,5 +1,25 @@
 [
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-18",
+    "title": "2.1.352 lets you lock down one parameter of an MCP tool, reviews stacked branches in one run, and stops headless runs losing their answers",
+    "summary": "One release on December 17 (2.1.352): settings can deny or ask on a single MCP tool parameter, /code-review takes a whole branch stack, workflow agents resume after a usage limit, claude -p stops truncating results, and 73 bugs are fixed.",
+    "highlights": 5,
+    "path": "reports/claude-changelog/2026-12-18.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-18",
+    "title": "Claude learns to take dictation in any app, and Anthropic puts $100 million behind biology ideas its agents found",
+    "summary": "Anthropic ships Quick Write dictation and voice tasks in 50 languages and opens Claude Conjectures with up to $100M in research grants, Mistral releases open-weight 5 Flash and 5 Nano, Physical Intelligence shows a robot model that works for nearly seven minutes alone and reportedly raises $1.5B, and Amazon and Microsoft join the White House's voluntary AI safety pact.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-18.html"
+  },
+  {
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",

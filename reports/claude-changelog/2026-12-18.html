@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-18" />
+  <meta name="report:title" content="2.1.352 lets you lock down one parameter of an MCP tool, reviews stacked branches in one run, and stops headless runs losing their answers" />
+  <meta name="report:summary" content="One release on December 17 (2.1.352): settings can deny or ask on a single MCP tool parameter, /code-review takes a whole branch stack, workflow agents resume after a usage limit, claude -p stops truncating results, and 73 bugs are fixed." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.352 lets you lock down one parameter of an MCP tool, reviews stacked branches in one run, and stops headless runs losing their answers — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Friday, December 18, 2026</span>
+        <span>◆</span><span>1 release: 2.1.352</span>
+      </div>
+      <h1>2.1.352 lets you lock down one parameter of an MCP tool, reviews stacked branches in one run, and stops headless runs losing their answers</h1>
+      <p class="standfirst">One release landed on December 17, and it is a big one: 16 additions, 17 changes, 6 improvements and 73 fixes. The parts that touch your setup are per-parameter MCP permission rules, a stack mode for <code>/code-review</code>, and a set of fixes for the headless and multi-account sessions your scheduled jobs run in. The terminal CLI on this Mac is still on 2.1.316, so none of it reaches those runs until you update.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers releases after 2.1.351 (Dec 16) through Dec 17</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">2.1.352</div><div class="lbl">Newest release (npm latest)</div></div>
+      <div class="stat"><div class="num">73</div><div class="lbl">Bug fixes in this release</div></div>
+      <div class="stat"><div class="num">2.1.316</div><div class="lbl">Terminal CLI on this Mac</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Permission rules on one MCP parameter</h4><p>Deny or ask on a single argument, such as <code>mcp__github__create_pull_request(repo:acme*)</code>. A real guard for the Vercel scope problem.</p></div>
+        <div class="signal"><div class="n">02</div><h4><code>/code-review --stack</code></h4><p>Reviews a branch and the branches under it in one run, findings grouped per branch; <code>--comment</code> posts each to its own PR.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Headless runs stop losing work</h4><p><code>claude -p</code> no longer returns only the tail of an answer; workflow agents continue after a usage-limit reset.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Desktop stops switching your terminal's account</h4><p>Claude Desktop was overwriting the signed-in account in <code>~/.claude.json</code>, flipping other sessions to another org.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Sandbox can reach chosen localhost ports</h4><p><code>sandbox.network.allowLocalPorts</code> on macOS lets sandboxed commands hit a dev server without opening everything.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Guardrails you can actually use</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.352</span>
+            <h3>Deny and ask rules can now target one parameter of an MCP tool</h3>
+          </div>
+          <div class="story-body">
+            <p>Settings files accept deny and ask rules on a single parameter of an MCP tool. The changelog's example is <code>mcp__github__create_pull_request(repo:acme*)</code>, which matches only calls whose <code>repo</code> starts with <code>acme</code>. Until now a rule covered the whole tool or nothing.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> This is the first mechanical fix for the Bisque scope mistake you have made twice. Add a deny rule on the Vercel MCP's deploy and create-project tools for the Bisque team scope, set in your user settings, so a non-Bisque session can't deploy there even when Claude guesses wrong. Check the exact tool and parameter names in <code>/mcp</code> first; the changelog doesn't list them for Vercel. The same pattern can block GitHub writes to <code>bisqueimports/*</code> from sessions that have no business there.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.352, Added</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Changed</span>
+            <span class="ver">2.1.352</span>
+            <h3>Auto mode now blocks a flagged recursive delete even when an ask rule covers it</h3>
+          </div>
+          <div class="story-body">
+            <p>If auto mode's safety check flags a recursive delete, it blocks the command even where an ask rule would have let you approve it; the rule's prompt opens once you allow a retry. Related fix: after you answer No to a dangerous <code>rm</code>, Claude is now told why it was flagged on Opus 5.5 and later, so it stops retrying blind.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Fewer ways for a cleanup step in a client repo to take out <code>public/</code> or a build folder by accident. Expect one extra click on legitimate <code>rm -rf node_modules .next</code> resets in auto mode.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.352, Changed + Bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Review and build throughput</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.352</span>
+            <h3><code>/code-review --stack</code> reviews a whole branch stack, and <code>/diff</code> handles several repos</h3>
+          </div>
+          <div class="story-body">
+            <p><code>/code-review --stack</code> reviews a branch and the branches it is stacked on in one run, with findings grouped by branch; with <code>--comment</code> each finding lands on its own branch's pull request. In <code>claude -p</code> and VS Code, on Opus 5.5 and Fable below max effort, <code>/code-review</code> now hunts for missed bugs and hides minor findings unless you pass <code>--include-nits</code> or <code>--include-pre-existing</code>. <code>/diff</code> gets tabs for each repository in the session, including ones added with <code>/add-dir</code>.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If you split a client feature into stacked branches (schema, API, UI on a Next.js build), one review pass now covers all of it. If a headless review job feeds a report and suddenly looks quieter, that is the nits filter; add <code>--include-nits</code> if you want the old output. The multi-repo <code>/diff</code> fits sessions started from <code>~/Documents</code> that touch two client repos at once.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.352, Added + Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.352</span>
+            <h3>Sandboxed commands can reach specific localhost ports on macOS</h3>
+          </div>
+          <div class="story-body">
+            <p><code>sandbox.network.allowLocalPorts</code> lets sandboxed commands on macOS connect to the localhost ports you list. Also: when Node's <code>fetch</code> or <code>https</code> can't reach an allowed host inside the sandbox, Claude is told to retry with <code>NODE_USE_ENV_PROXY=1</code>, which sandbox auto-allow now accepts.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If you run the sandbox, allow 3000 (Next.js) and 5173 (Vite) so test scripts and curl checks against a local dev server work without turning the network rules off. Leave Supabase's local ports out unless a task needs them.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.352, Added + Improvements</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Headless and multi-account reliability</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.352</span>
+            <h3>Headless runs stop truncating results, losing history on resume, or restarting workflows</h3>
+          </div>
+          <div class="story-body">
+            <p>Fixed: <code>claude -p</code> results holding only the last part of Claude's answer, or nothing when the reply ends in thinking. Fixed: headless, SDK and cloud sessions losing their earlier conversation on resume. Fixed: workflow agents starting over after a usage-limit reset or a resume; they now continue from where they stopped. Fixed: very long sessions' transcripts growing by gigabytes because every compaction saved another list of all tool calls. Fixed: wake-ups Claude schedules for itself often running as a <code>/loop</code> nobody started.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> The scouts, loose-ends sweep and Nash OS jobs all run headless. If one ever reported a half-sentence summary or an empty result, the truncation bug is the likely cause. The workflow resume fix means a multi-agent run that hits a usage limit no longer burns the whole run again from step one. Update the terminal CLI on this Mac (2.1.316) so the scheduled jobs get these.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.352, Bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.352</span>
+            <h3>Claude Desktop no longer switches other sessions to a different account, and connectors stop repeating actions</h3>
+          </div>
+          <div class="story-body">
+            <p>Claude Desktop sessions were overwriting the signed-in account in <code>~/.claude.json</code>, which could switch a terminal or VS Code session on the same machine to another account or organization. Fixed. Also fixed: Claude repeating a connector's action, such as sending an email, when a new message from you cut it off; and synced plugins disappearing on a computer signed in to two accounts or organizations.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> You run Desktop and terminal sessions side by side on this Mac. A scheduled job that suddenly hit the wrong org's limits or lost a plugin could have been this. The connector fix matters for Gmail and Calendar: interrupting Claude mid-send no longer risks a second copy of an email reaching a client.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog 2.1.352, Bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag breaking qh-tag">Change</span><span class="txt">From January 5, 2027 or later, paid subscriptions behind a proxy or custom CA send some requests to paths under <code>/v1/messages/</code>; proxy rules should match the prefix. No action unless you run one. <span class="ver">2.1.352</span></span></li>
+            <li><span class="tag improve qh-tag">Change</span><span class="txt">MCP event subscriptions no longer end after 30 minutes in Remote Control, VS Code and Claude Desktop. <span class="ver">2.1.352</span></span></li>
+            <li><span class="tag improve qh-tag">Change</span><span class="txt">The Artifact tool now publishes pages and files up to 32 MiB, up from 23 MiB. <span class="ver">2.1.352</span></span></li>
+            <li><span class="tag improve qh-tag">Improved</span><span class="txt"><code>/mcp</code> lists a project's <code>.mcp.json</code> servers that are pending approval or were rejected, with what to do about each. <span class="ver">2.1.352</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt"><code>/doctor</code> warns when macOS's file-watching service uses too much memory or your shell is slow to start. <span class="ver">2.1.352</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Pressing Esc after a command or edit had started no longer tells Claude it was rejected, which could make it do the work twice. <span class="ver">2.1.352</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">npm updates no longer replace a working Claude Code with one that won't start when the download was cut off. <span class="ver">2.1.352</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Removing a worktree no longer deletes files of a disk or folder mounted inside it (Linux and WSL). <span class="ver">2.1.352</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>/goal</code> now respects turn limits such as "or stop after 20 turns". <span class="ver">2.1.352</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Regressions from 2.1.349 fixed: git commands prompting every time under a home folder that is a repo, and Claude in Chrome replacing a page you were filling in after <code>/compact</code>. <span class="ver">2.1.352</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">The <code>/claude-api</code> skill now covers Rust; fast mode comes to Opus 5.5 and the newest Fable on Google Cloud (Anthropic managed), except in Claude Desktop. <span class="ver">2.1.352</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
