@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "TSD Daily — Saturday, December 19, 2026",
+    "summary": "Gemini Helium replaces Hydrogen, Meta prices real-time voice at two cents a minute, Redis is breached through build tokens, stocks cap a 3% week, and a cheaper receptionist tier to test this weekend.",
+    "file": "audio/2026-12-19.mp3",
+    "durationSec": 297,
+    "bytes": 3567789
+  },
+  {
     "date": "2026-12-18",
     "title": "TSD Daily — Friday, December 18, 2026",
     "summary": "Claude gets dictation in any app and a $100M science program, AI agents fall for dead package names, stocks jump 3% as jobless claims hit a 57-year low, and a paid voice-setup offer for the trades.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-08-22.mp3",
     "durationSec": 393,
     "bytes": 4713165
-  },
-  {
-    "date": "2026-08-21",
-    "title": "TSD Daily — Friday, August 21, 2026",
-    "summary": "Claude designed protein binders that worked in a real wet lab, Vercel pre-announced a critical Next.js fix landing Wednesday, Walmart posted its slowest US sales growth in six years, and the best money move on the board is turning that patch date into a monthly retainer.",
-    "file": "audio/2026-08-21.mp3",
-    "durationSec": 371,
-    "bytes": 4448205
   }
 ]
