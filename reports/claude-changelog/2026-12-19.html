@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-19" />
+  <meta name="report:title" content="2.1.353 points Code Review at runtime bugs, ships MCP skills to everyone, and closes three ways Claude could wipe your files" />
+  <meta name="report:summary" content="One release on December 18 (2.1.353): Code Review drops type-checker noise, skills from MCP servers go GA, claude -p returns earlier turns' answers, workflows survive restarts in cloud sessions, and 90 bugs are fixed, several of them file-loss bugs." />
+  <meta name="report:highlights" content="5" />
+
+  <title>2.1.353 points Code Review at runtime bugs, ships MCP skills to everyone, and closes three ways Claude could wipe your files — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Saturday, December 19, 2026</span>
+        <span>◆</span><span>1 release · 2.1.353</span>
+      </div>
+      <h1>2.1.353 points Code Review at runtime bugs, ships MCP skills to everyone, and closes three ways Claude could wipe your files</h1>
+      <p class="standfirst">One release landed on December 18. The parts that touch your week: Code Review stops repeating what <code>tsc</code> already tells you, headless <code>claude -p</code> runs keep answers they used to drop, and a <code>find -prune -delete</code> bug that deleted files in the folder you meant to skip is now refused outright.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: after 2.1.352 (Dec 17) through 2.1.353 (Dec 18)</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">2.1.353</div><div class="lbl">Newest release</div></div>
+      <div class="stat"><div class="num">90</div><div class="lbl">Bug fixes in this release</div></div>
+      <div class="stat"><div class="num">8</div><div class="lbl">Listed improvements</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Code Review skips type errors</h4><p>It no longer hunts for what the compiler or type checker catches. Comments should now be about bugs that show up when the code runs.</p></div>
+        <div class="signal"><div class="n">02</div><h4>File-loss bugs closed</h4><p><code>find</code> with <code>-prune</code> and <code>-delete</code> is refused; <code>/rewind</code> and @-mention edits no longer overwrite your saved work.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Headless runs keep every answer</h4><p><code>claude -p</code> JSON gains <code>earlier_results</code>; empty results after a model fallback and missing <code>structured_output</code> are fixed.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Skills from MCP servers are GA</h4><p>An MCP server can now ship skills to every client, out of preview.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Workflows survive a restart</h4><p>In cloud and Remote Control sessions a workflow continues on its own after a restart and stops rerunning agents that had already finished.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Review quality and file safety</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Improve</span>
+            <span class="ver">2.1.353 · Dec 18</span>
+            <h3>Code Review drops compiler and type-checker findings</h3>
+          </div>
+          <div class="story-body">
+            <p>Code Review "stop[s] looking for errors your compiler or type checker would catch," so its comments focus on runtime bugs. Admins also get a per-pull-request row in the cost CSV, with review count and cost for each PR in a date range.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> On the Next.js and Vite repos, run <code>tsc --noEmit</code> in CI and let review spend its budget on logic. If you start reviewing client PRs under a Team seat, the per-PR CSV is how you would bill review time back to a client.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog · 2.1.353 Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.353 · Dec 18</span>
+            <h3>Three fixes for Claude deleting or overwriting your files</h3>
+          </div>
+          <div class="story-body">
+            <p>A Bash <code>find</code> using both <code>-prune</code> and <code>-delete</code> could delete files inside the pruned folder on macOS and Linux; those commands are now refused. <code>/rewind</code> after <code>/resume</code> into a conversation with no checkpoints could overwrite or delete files only the earlier conversation touched. And Claude could overwrite your saved edits to a small file after you @-mentioned other lines of it. <code>claude purge</code> also stopped deleting memory shared with a similarly named project.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Update today. You run long autonomous cleanups across client repos and the Documents tree; the <code>find</code> case is exactly the kind of command an agent writes for build-folder cleanup. Commit before any <code>/rewind</code> on an older resumed session until you've confirmed you're on 2.1.353.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog · 2.1.353 Bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Automation and headless runs</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.353 · Dec 18</span>
+            <h3><code>claude -p</code> returns earlier turns, and stops coming back empty</h3>
+          </div>
+          <div class="story-body">
+            <p><code>claude -p --output-format json</code> adds <code>earlier_results</code>, the answers of earlier turns when background work starts another turn. Fixed alongside it: an empty result when a reply switched to a fallback model partway through, and <code>structured_output</code> missing under <code>--json-schema</code> when a later turn started.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Your scheduled scouts and the Nash OS jobs parse headless output. If any of them read only <code>result</code>, check <code>earlier_results</code> too, or a run that kicked off background work will look blank. Worth a one-line change in whichever wrapper parses the JSON.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog · 2.1.353 Added / Bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Improve</span>
+            <span class="ver">2.1.353 · Dec 18</span>
+            <h3>Workflows resume after restarts; cloud tasks say when a run fails</h3>
+          </div>
+          <div class="story-body">
+            <p>In cloud and Remote Control sessions, workflows now continue by themselves after a restart, and a resumed one no longer reruns agents that had finished out of order. Claude Code on the web can now notify you when a scheduled run starts and then fails (usage limits aside), usually once until a run works again. Cloud setup scripts get <code>with-network-secrets</code>, which runs one command with the environment's network secrets, for a private registry. Listing cloud scheduled tasks no longer stops at 20.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Turn on the failure notification for any cloud scheduled task you rely on; a silent failed run is the worst failure mode for unattended jobs. If a client build needs a private npm registry in a cloud session, <code>with-network-secrets</code> is the clean way in.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog · 2.1.353 Improvements</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">GA</span>
+            <span class="ver">2.1.353 · Dec 18</span>
+            <h3>Skills from MCP servers are generally available</h3>
+          </div>
+          <div class="story-body">
+            <p>The changelog lists it in one line: "Skills from MCP servers are now generally available." Related MCP fixes in the same release: tool calls no longer fail with "transport dropped mid-call" when only an HTTP server's notification stream dropped, Claude Code reconnects after "Invalid session ID" errors, and a case where an MCP tool call could run twice is fixed.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> The TSD portal MCP can now carry its own how-to skills (pipeline etiquette, disposition rules), so every Mac and cloud session gets them with the connector. That is also a sellable shape: a client's MCP server that ships its own operating instructions.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog · 2.1.353 Changed</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Permissions and settings</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Heads-up</span>
+            <span class="ver">2.1.353 · Dec 18</span>
+            <h3>Auto mode now sees your deny rules; proxy auth header changed</h3>
+          </div>
+          <div class="story-body">
+            <p>Auto mode now shows Claude the block rules from your settings (<code>permissions.deny</code>, <code>autoMode.soft_deny</code>, <code>autoMode.hard_deny</code>) so it runs into them less. Separately, with <code>ANTHROPIC_AUTH_TOKEN</code> and a custom <code>ANTHROPIC_BASE_URL</code>, the <code>x-api-key</code> header is now set only by <code>ANTHROPIC_API_KEY</code>, <code>apiKeyHelper</code> or a custom header; set one if your proxy answers 401. User-level <code>disableAllHooks</code> and <code>disableSkillShellExecution</code> now beat a project's <code>.claude/settings.json</code>, and <code>mcp_tool</code> hooks may now block their action when the server connection drops unless you set <code>"onFailure": "continue"</code>.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Your Vercel-scope and Bisque guard rules are now shown to auto mode before it acts, so it should trip them less. If any <code>mcp_tool</code> hook guards a routine action, add <code>onFailure</code> deliberately so a flaky server doesn't stall an overnight run.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog · 2.1.353 Changed</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">An invalid managed <code>sandbox</code> value such as <code>false</code> turned the sandbox on and blocked all sites on macOS (regression in 2.1.352). <span class="ver">2.1.353</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Subagents started in an empty folder after the launch folder was renamed or removed (regression in 2.1.348). <span class="ver">2.1.353</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Tool calls queued after a short <code>sleep</code> or Playwright's <code>browser_wait_for</code> ran before the wait ended, showing a stale page. <span class="ver">2.1.353</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Desktop Code tab re-ran slow login files like <code>~/.zprofile</code> before every Bash command. <span class="ver">2.1.353</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Background sessions couldn't edit files in a git repo with no commits; they now edit the folder directly. <span class="ver">2.1.353</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Auto mode denied some actions because its safety check failed on Opus 5. <span class="ver">2.1.353</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Remote Control: blocked-site prompts now reach your other devices; commands sent mid-turn answer right away. <span class="ver">2.1.353</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt"><code>ctrl+x d</code> denies a blocked site or command and moves to the next prompt. <span class="ver">2.1.353</span></span></li>
+            <li><span class="tag new qh-tag">New</span><span class="txt">Image thumbnails and link-hover tooltips in the fullscreen transcript (Ghostty, kitty). <span class="ver">2.1.353</span></span></li>
+            <li><span class="tag improve qh-tag">Change</span><span class="txt">Claude Opus 4.1 retirement warnings: Bedrock retires it January 8, 2027; Vertex retired it September 14, 2026. <span class="ver">2.1.353</span></span></li>
+            <li><span class="tag improve qh-tag">Change</span><span class="txt">Desktop notifications on most claude.ai accounts now show the session name and the start of the reply; toggle in <code>/config</code>. <span class="ver">2.1.353</span></span></li>
+            <li><span class="tag improve qh-tag">Change</span><span class="txt">Lower CPU during a turn, most of all with many permission rules. <span class="ver">2.1.353</span></span></li>
+            <li><span class="tag breaking qh-tag">Heads-up</span><span class="txt">Cloud sessions' connections to servers supporting only DSA or original Diffie-Hellman end on or after January 4, 2027. <span class="ver">2.1.353</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
