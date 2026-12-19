@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-19" />
+  <meta name="report:title" content="Redis says attackers took backups of 26 customer databases through stolen GitHub tokens" />
+  <meta name="report:summary" content="Redis discloses a breach that ran from a test-results service into its build pipeline and reached 26 entry-level customer database backups; Commerce says it is drafting a rule to put location trackers in advanced chips; Nvidia's RTX Spark mini PCs go on sale from $4,399; and Abbott's cancer-diagnostics breach is reported at 14.5 million people." />
+  <meta name="report:highlights" content="4" />
+
+  <title>Redis says attackers took backups of 26 customer databases through stolen GitHub tokens — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Saturday, December 19, 2026</span>
+        <span>◆</span><span>Supply-chain breach, chip trackers, local AI boxes</span>
+      </div>
+      <h1>Redis says attackers took backups of 26 customer databases through stolen GitHub tokens</h1>
+      <p class="standfirst">The Redis breach is small in bytes and large in lesson: the attacker walked from a test-results service into the build pipeline and out with customer backups. Elsewhere, Washington says chips may soon carry location trackers, and Nvidia's desktop AI boxes are finally for sale.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 16 disclosures to the morning of December 19</span>
+        <span>◆</span><a href="https://bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups" target="_blank" rel="noopener">Read the lead source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">26</div><div class="lbl">Redis customer database backups accessed (8.4 MB)</div></div>
+      <div class="stat"><div class="num">$4,399</div><div class="lbl">Starting price reported for an RTX Spark mini PC</div></div>
+      <div class="stat"><div class="num">14.5M</div><div class="lbl">People in Abbott's breach, per breach trackers</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>CI tokens were the door</h4><p>Redis traced the breach from a test-results service to its build pipelines via compromised GitHub tokens. Only one entry-level tier was touched; client libraries were not.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Trackers inside chips</h4><p>Commerce Secretary Lutnick says a rule is being drafted to require location trackers in advanced chips, with chips that land in China shut off.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Local AI on a desk</h4><p>Asus, Dell and MSI are now selling RTX Spark mini PCs with up to 128GB unified memory, about one petaflop of AI compute, from $4,399.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Vishing still works</h4><p>Abbott's cancer-diagnostics breach, started by voice phishing in June, is now reported at 14.5 million people with SSNs and medical records.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Security</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Breach</span>
+            <span class="ver">Disclosed Dec 16</span>
+            <h3>Redis breach ran from a test service into the build pipeline and out with customer backups</h3>
+          </div>
+          <div class="story-body">
+            <p>Redis's CISO says an attacker used compromised GitHub tokens to move from a test-results service into Redis's build pipelines, then accessed 8.4 MB of backup data from 26 entry-level customer databases. Redis has contacted every affected owner and says official client libraries were not touched. It has not said what the backups contained or whether data left beyond being accessed.</p>
+            <p>Redis's advice to affected customers: rotate any passwords and tokens that were stored in the database at backup time, invalidate stored sessions, and search logs for use of those credentials.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If any client project uses Redis Cloud's entry tier, open a support ticket with the subscription and database IDs today to confirm you are not one of the 26. Then do the general lesson on your own repos: list every GitHub token and Vercel deploy hook with write access, delete the ones nothing uses, and set expiry dates on the rest.</div>
+          <div class="refs"><a href="https://bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups" target="_blank" rel="noopener">BleepingComputer</a> · <a href="https://csoonline.com/article/4262596/redis-breach-exposes-customer-backups-and-ci-cd-secrets-across-github-repos.html" target="_blank" rel="noopener">CSO Online</a> · <a href="https://securityweek.com/redis-development-systems-hacked-customer-data-exposed" target="_blank" rel="noopener">SecurityWeek</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Breach</span>
+            <span class="ver">Notices from Dec 11</span>
+            <h3>Abbott's cancer-diagnostics breach is reported at 14.5 million people</h3>
+          </div>
+          <div class="story-body">
+            <p>Abbott said December 11 it had finished reviewing the data taken from its Cancer Diagnostics business (formerly Exact Sciences) and began notifying people. Breach trackers built from regulatory filings put the count at 14,458,982; SecurityWeek could not independently confirm it, and Texas alone lists about 1.3 million residents. Reported data includes names, Social Security numbers, birth dates, financial details and medical records. The intrusion began around June 19 through voice phishing; ShinyHunters claimed it.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> A phone call beat a Fortune 500 company's controls. When you pitch Front Desk or any staff-facing AI to medical and dental clients, include a one-line "we never read back patient data over the phone" rule in the build spec; it answers the first question their compliance person will ask.</div>
+          <div class="refs"><a href="https://securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people" target="_blank" rel="noopener">SecurityWeek</a> · <a href="https://www.malwarebytes.com/blog/news/2026/07/healthcare-giant-abbott-probes-two-cyber-incidents-amid-extortion-claims" target="_blank" rel="noopener">Malwarebytes (July background)</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Chips and hardware</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Policy</span>
+            <span class="ver">Dec 17</span>
+            <h3>Commerce says it is drafting a rule to put location trackers inside advanced chips</h3>
+          </div>
+          <div class="story-body">
+            <p>Commerce Secretary Howard Lutnick said his department is writing a rule that would require chipmakers to build location trackers into advanced chips, and that chips found in China would have to be shut down, Reuters reported. Nvidia has already said it will require some non-US customers to use location verification. A congressional version, the Chip Security Act, is folded into a defense bill that has stalled. Critics, including a former official, say tracking at scale may not be reliable.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> No direct effect on what you build. It is one more reason GPU supply and pricing stay political into 2027, so keep client AI features on hosted APIs you can switch between instead of committing anyone to their own hardware.</div>
+          <div class="refs"><a href="https://srnnews.com/lutnick-says-chip-tracking-requirement-in-the-works/" target="_blank" rel="noopener">Reuters via SRN News</a> · <a href="https://www.thestandard.com.hk/world/article/351709/" target="_blank" rel="noopener">The Standard</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Hardware</span>
+            <span class="ver">This week</span>
+            <h3>RTX Spark mini PCs from Asus, Dell and MSI go on sale</h3>
+          </div>
+          <div class="story-body">
+            <p>Nvidia's RTX Spark desktops are shipping. MSI's EdgeMesa N AI+ is reported at $4,399 with 64GB and $7,499 with 128GB; Asus's ProArt GR1X starts at $4,499; Dell has an XPS version, price not found. The desktop chip runs at 140 watts for up to one petaflop of AI compute, with 10Gb Ethernet and up to 128GB of unified memory. Acer, Gigabyte, HP and a Microsoft developer box are due later.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> This is the first credible "AI in a box on the office shelf" product for clients who refuse to send data to the cloud (law, medical, accounting). Don't buy one yet; note the price so you can quote a private-model option with real numbers when that client shows up.</div>
+          <div class="refs"><a href="https://thenextweb.com/news/nvidia-rtx-spark-compact-desktops-asus-dell-msi-local-ai" target="_blank" rel="noopener">The Next Web</a> · <a href="https://www.pcworld.com/article/3292486/nvidia-launches-the-first-ai-mini-computers-featuring-rtx-spark.html" target="_blank" rel="noopener">PCWorld</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Quick hits</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag fix qh-tag">Patch</span><span class="txt">Still open on your list: the December 15 Next.js release. Anything below 16.5.2 (or 15.5.31 on the 15 line) is exposed to eight published advisories; no new Next.js, Vercel or Supabase advisory turned up since. <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">GitHub advisories</a> <span class="ver">Dec 15</span></span></li>
+            <li><span class="tag improve qh-tag">Policy</span><span class="txt">FTC and DOJ now require a 30-day premerger notice for "reverse acquihires." <a href="https://vectorwire.ai/article/ftc-and-department-of-justice-subject-reverse-acquihires-to-mandatory-30-day-pre-155a49" target="_blank" rel="noopener">Vector Wire</a> <span class="ver">Dec 17</span></span></li>
+            <li><span class="tag new qh-tag">Space</span><span class="txt">SpaceX's Starship Flight 16 is cleared for a December 20 attempt to catch both stages. <a href="../general-tech/2026-12-17.html">Earlier brief</a> <span class="ver">Sun</span></span></li>
+            <li><span class="tag fix qh-tag">Robotaxi</span><span class="txt">Tesla paused Robotaxi in Round Rock, Texas, after an empty Cybercab hit a highway guardrail on Dec 15. <a href="https://vectorwire.ai/article/tesla-suspends-robotaxi-service-in-round-rock-after-cybercab-hits-highway-guardr-e4ee1e" target="_blank" rel="noopener">Vector Wire</a> <span class="ver">Dec 15</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
