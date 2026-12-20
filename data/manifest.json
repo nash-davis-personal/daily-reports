@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-20.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-20",
+    "title": "Quiet window: no Claude Code release since 2.1.353, and four January dates already on the books",
+    "summary": "Nothing new on the changelog since 2.1.353 (December 18); this short briefing lists the four dated changes for early January 2027 that the last two releases already announced.",
+    "highlights": 0,
+    "path": "reports/claude-changelog/2026-12-20.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",
