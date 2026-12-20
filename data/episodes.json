@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "TSD Daily — Sunday, December 20, 2026",
+    "summary": "Anthropic's next Opus will block AI-research work, two cheap open models arrive, Next.js sets a date to drop webpack, a storm lines up with peak Christmas travel, and a private Concierge leads the money moves.",
+    "file": "audio/2026-12-20.mp3",
+    "durationSec": 372,
+    "bytes": 4464333
+  },
+  {
     "date": "2026-12-19",
     "title": "TSD Daily — Saturday, December 19, 2026",
     "summary": "Gemini Helium replaces Hydrogen, Meta prices real-time voice at two cents a minute, Redis is breached through build tokens, stocks cap a 3% week, and a cheaper receptionist tier to test this weekend.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-08-23.mp3",
     "durationSec": 384,
     "bytes": 4605741
-  },
-  {
-    "date": "2026-08-22",
-    "title": "TSD Daily — Saturday, August 22, 2026",
-    "summary": "Nvidia scored a perfect 100 on ARC-AGI-3 by wrapping Claude in a memory-and-supervisor harness, OpenAI cut frontier API prices by a fifth, a critical Next.js patch lands Wednesday, US business activity hit a four-year high while federal debt passed 40 trillion, and Amazon raised device prices on memory costs.",
-    "file": "audio/2026-08-22.mp3",
-    "durationSec": 393,
-    "bytes": 4713165
   }
 ]
