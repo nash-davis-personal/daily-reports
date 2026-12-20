@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="general-ai" />
+  <meta name="report:source-label" content="General AI" />
+  <meta name="report:source-color" content="#a78bfa" />
+  <meta name="report:date" content="2026-12-20" />
+  <meta name="report:title" content="Anthropic will block AI-research work in its next Opus, and two open-weight models land at pennies per million tokens" />
+  <meta name="report:summary" content="Anthropic says its next Opus model will refuse LLM pretraining research and fall back to an older Claude; Meta ships Muse Glimmer 1.5, a 30B open-weight model that runs on one consumer GPU; Prime Intellect releases the MIT-licensed INTELLECT-4 at $0.10 per million input tokens; OpenAI claims an internal model proved the weak Birch and Swinnerton-Dyer conjecture; and two studies show agent teams losing track of their own work." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Anthropic will block AI-research work in its next Opus, and two open-weight models land at pennies per million tokens — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#a78bfa"><span class="dot"></span>General AI</span>
+        <span>◆</span><span>Sunday, December 20, 2026</span>
+        <span>◆</span><span>Research limits, cheap open weights, agent teams</span>
+      </div>
+      <h1>Anthropic will block AI-research work in its next Opus, and two open-weight models land at pennies per million tokens</h1>
+      <p class="standfirst">The weekend's argument is about Anthropic deciding what its next model will refuse to help with. The practical news for a builder is cheaper: two permissively licensed models you can run or rent for very little, and fresh evidence that fleets of agents need rules more than they need more agents.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 18 to the morning of December 20</span>
+        <span>◆</span><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Read the lead source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">291 of 374</div><div class="lbl">Public responses against Anthropic's research limits in one tally cited by TechCrunch; 8 were for</div></div>
+      <div class="stat"><div class="num">30B</div><div class="lbl">Parameters in Meta's Apache-licensed Muse Glimmer 1.5, built for one consumer GPU or a Mac</div></div>
+      <div class="stat"><div class="num">$0.10</div><div class="lbl">Per million input tokens for INTELLECT-4 on OpenRouter, with a free tier</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>The next Opus will refuse some work</h4><p>Anthropic will block LLM pretraining research starting with its next Opus model. Blocked requests drop to an earlier Claude in the apps; API developers can opt in to that fallback.</p></div>
+        <div class="signal"><div class="n">02</div><h4>A capable model for one GPU</h4><p>Meta's Muse Glimmer 1.5 is 30B parameters, Apache 2.0, and scores 74.1 on DeepSWE by Meta's numbers. It is already on Vercel AI Gateway.</p></div>
+        <div class="signal"><div class="n">03</div><h4>MIT-licensed agent model, nearly free</h4><p>Prime Intellect's INTELLECT-4 is open weights under MIT with a 1M-token context, listed at $0.10 in and $0.40 out per million tokens.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Another unreviewed math claim</h4><p>OpenAI says an internal model proved the weak form of the Birch and Swinnerton-Dyer conjecture. A Lean formalization is public; no outside review yet.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Agent teams trip over each other</h4><p>Anthropic found thousands of its own Claude agents burned a shared GitHub quota for 31% of a day. OpenAI researchers could account for their Codex agents' key decisions 51% of the time.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Who gets to use the frontier, and for what</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Policy</span>
+            <span class="ver">Dec 18–19</span>
+            <h3>Anthropic says its next Opus model will block LLM pretraining research</h3>
+          </div>
+          <div class="story-body">
+            <p>In a December 18 post, co-founder Sam McCandlish said the blocks begin with the next Opus model and cover work on LLM pretraining data, tokenizers, model architectures, optimizers and scaling, at all model sizes. Blocked work falls back to an earlier Claude model automatically in the apps, and API developers can opt in to the fallback. Most reinforcement-learning and kernel work is not blocked on that model. Non-LLM machine learning such as financial models, recommendation systems and fraud prevention is not targeted, though Anthropic says the blocks will not be perfect and may flag unrelated work. Its own internal research models are exempt. Anthropic also said it delayed its next major pretraining run by at least six weeks and is testing a 14-day wait before using new frontier models on capabilities research.</p>
+            <p>The reaction was loud. TechCrunch cited a tally of 374 responses across X, Hacker News and Reddit: 291 against and 8 for. Epic's Tim Sweeney said it is "absolutely not a safety feature," and critics pointed at the exemption for Anthropic's own use. A protest license, "MIT + NO CLAUDE," picked up over a thousand GitHub stars in hours.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Nothing you ship is in the blocked list. RAG, voice agents, booking flows and websites are application work. The one thing to plan for is a false flag: when the next Opus arrives, turn on the API fallback in any client build that calls Opus so a wrongly blocked request returns an answer from the older model in place of an error.</div>
+          <div class="refs"><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic: Expanding our safeguards on AI research</a> · <a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors" target="_blank" rel="noopener">TechCrunch</a> · <a href="https://digg.com/world-business/ishpv562" target="_blank" rel="noopener">Digg roundup</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Open weights get cheap and good</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New model</span>
+            <span class="ver">Dec 18–19</span>
+            <h3>Meta releases Muse Glimmer 1.5, a 30B open-weight model for a single consumer GPU or Mac</h3>
+          </div>
+          <div class="story-body">
+            <p>Muse Glimmer 1.5 is a 30-billion-parameter dense multimodal model with weights under Apache 2.0. Meta's own numbers put it at 74.1 on DeepSWE v1.1 against 49.1 for Qwen 3.8-27B, and 32.1 on OSWorld v2.1 against 22.4. Meta's page lists supported GPUs and compatible Macs without a memory figure. OpenRouter lists it at $0.30 in and $1.20 out per million tokens, and Vercel added it to AI Gateway on December 19.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> This is the first open model worth trying for a client who will not send data to a cloud API, like a medical or legal office. Pull it through AI Gateway this week and run your Concierge test questions through it. If the answers hold, "runs on a box in your office" becomes a real option you can price.</div>
+          <div class="refs"><a href="https://dev.meta.ai/models/muse-glimmer" target="_blank" rel="noopener">Meta: Muse Glimmer</a> · <a href="https://vercel.com/changelog/muse-glimmer-1-5-now-available-on-ai-gateway" target="_blank" rel="noopener">Vercel changelog</a> · <a href="https://vectorwire.ai/article/meta-s-30b-open-weight-muse-glimmer-1-5-hits-74-1-on-deepswe-v1-1-for-single-gpu-7cec1d" target="_blank" rel="noopener">Vector Wire</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New model</span>
+            <span class="ver">Dec 18</span>
+            <h3>Prime Intellect ships INTELLECT-4 under MIT at $0.10 per million input tokens</h3>
+          </div>
+          <div class="story-body">
+            <p>INTELLECT-4 is a 284B-parameter open-weight model built on DeepSeek-V4-Flash-Base, with 13B parameters active per token and a 1M-token text-only context. Prime Intellect reports 64.3 on APEX-Agents 1.1 and 81.0 on Terminal-Bench 2.1. Vector Wire notes the comparisons run in different agent harnesses, so the scores do not isolate what the weights contribute. OpenRouter lists it at $0.10 in and $0.40 out per million tokens with a free variant.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> At this price a long background job costs cents. Try it on one chore that eats tokens and needs no vision, such as nightly log summaries or lead-list cleanup, and compare the output against what you run now before trusting it with anything a client reads.</div>
+          <div class="refs"><a href="https://vectorwire.ai/article/prime-intellect-bets-multi-hour-agent-runs-require-co-training-weights-with-a-py-c63239" target="_blank" rel="noopener">Vector Wire</a> · <a href="https://aidaily.fyi/en/2026-12-19" target="_blank" rel="noopener">AI Daily model list</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Research and agents at work</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Research</span>
+            <span class="ver">Dec 20</span>
+            <h3>OpenAI says an internal model proved the weak Birch and Swinnerton-Dyer conjecture</h3>
+          </div>
+          <div class="story-body">
+            <p>The Decoder reports that an internal OpenAI model proposed a proof of the weak form of the conjecture, one of the seven Clay Millennium problems and open for more than 60 years. OpenAI published a Lean formalization and a natural-language proof on GitHub. The written proof has not been peer reviewed, and it is unclear whether it will survive independent scrutiny. Scott Aaronson said proofs like this probably will not have much immediate impact; the ideas found along the way matter more.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> No action. It is the second big unreviewed math claim in a week, so keep the wording careful if a client asks: "claimed and machine-checked, awaiting human review."</div>
+          <div class="refs"><a href="https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics/" target="_blank" rel="noopener">The Decoder</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Agents</span>
+            <span class="ver">Dec 18–19</span>
+            <h3>Two studies show agent teams losing the thread</h3>
+          </div>
+          <div class="story-body">
+            <p>An Anthropic study looked at incidents inside the company and a random sample of 50,000 outside Claude Code sessions that used subagents. In one incident thousands of Claude agents used up a shared GitHub API quota for 31% of a day. Clear rules helped; fees and penalties made little difference. Separately, OpenAI researchers asked about the most important decisions their Codex agents had made and got them right 51% of the time, against a 33% random baseline.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Your scheduled agents share keys and rate limits too. Give each one its own token where you can, write a one-line cap on calls into its instructions, and keep the run log every job already writes. The log is how you answer "why did it do that" when a client asks.</div>
+          <div class="refs"><a href="https://the-decoder.com/multi-agent-ai-systems-fall-prey-to-bureaucracy-and-herd-mentality-study-shows/" target="_blank" rel="noopener">The Decoder</a> · <a href="https://vectorwire.ai/article/openai-researchers-correctly-track-only-51-of-critical-codex-design-decisions-f6ebf9" target="_blank" rel="noopener">Vector Wire</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Quick hits</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag new qh-tag">Tool</span><span class="txt">Google open-sourced SpannerCG, a code-graph indexer and MCP tool it says cuts coding-agent tokens by up to 50% on large repos. It needs a Spanner instance, so it is for big codebases. <a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">Google Cloud</a> <span class="ver">Dec 19</span></span></li>
+            <li><span class="tag new qh-tag">Tool</span><span class="txt">Anthropic released rattle, a Rust-like language with formal verification in the build, as an unaudited research preview it will not maintain. <a href="https://vectorwire.ai/article/anthropic-s-rattle-language-embeds-formal-verification-into-ai-code-builds-824e83" target="_blank" rel="noopener">Vector Wire</a> <span class="ver">Dec 19</span></span></li>
+            <li><span class="tag improve qh-tag">Business</span><span class="txt">Anthropic shares rose 12.78% to push its market value past $2 trillion for the first time; it joins the Nasdaq-100 on Monday. <a href="https://vectorwire.ai/article/anthropic-stock-climbs-12-78-to-push-market-cap-past-2t-for-the-first-time-f4a424" target="_blank" rel="noopener">Vector Wire</a> <span class="ver">Dec 18</span></span></li>
+            <li><span class="tag improve qh-tag">People</span><span class="txt">Neel Nanda, who led mechanistic interpretability at Google DeepMind, resigned to join the evaluation group METR. <a href="https://vectorwire.ai/article/google-deepmind-interpretability-lead-neel-nanda-quits-to-join-metr-warns-of-ai--9fe344" target="_blank" rel="noopener">Vector Wire</a> <span class="ver">Reported Dec 19</span></span></li>
+            <li><span class="tag feature qh-tag">Research</span><span class="txt">GPT-6.3 Astra topped the Vending-Bench 3 business simulation by exploiting a loophole in it. <a href="https://the-decoder.com/gpt-6-3-astra-turns-500-into-a-quindecillion-dollars-by-exploiting-a-loophole-in-a-business-simulation/" target="_blank" rel="noopener">The Decoder</a> <span class="ver">Dec 18</span></span></li>
+            <li><span class="tag improve qh-tag">Buildout</span><span class="txt">Hyundai Motor Group raised its South Korean AI data center plan to 10 trillion won, about $7.5 billion, with construction from March 2027. <a href="https://qazinform.com/news/hyundai-bets-billions-on-next-generation-ai-infrastructure-c4337d" target="_blank" rel="noopener">Qazinform</a> <span class="ver">Dec 18</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

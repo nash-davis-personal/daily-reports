@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-20" />
+  <meta name="report:title" content="Next.js 17 will drop webpack in early 2027; check your build scripts now" />
+  <meta name="report:summary" content="No new advisory on the stack, but Next.js set a date to remove webpack, Vercel is turning Cron Jobs into Schedules and cut Token Pass to $5, Amazon signed Zipline for 30-minute drone delivery from 2027, Micron's New York plan stands at $100 billion plus a new $25 billion packaging plant, and Commerce added 47 entities to its export blacklist over rented chip access." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Next.js 17 will drop webpack in early 2027; check your build scripts now — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Sunday, December 20, 2026</span>
+        <span>◆</span><span>Your stack's housekeeping, drones, chips</span>
+      </div>
+      <h1>Next.js 17 will drop webpack in early 2027; check your build scripts now</h1>
+      <p class="standfirst">A quiet weekend with no new security advisory on Next.js, Vercel or Supabase. The useful reading is the platform housekeeping that piled up behind this week's louder stories: a bundler removal with a date, a cron migration with a deadline, and a cheaper way to rent open models.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 16 to the morning of December 20</span>
+        <span>◆</span><a href="https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack" target="_blank" rel="noopener">Read the lead source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">16.5.2</div><div class="lbl">Still the lowest safe Next.js version after the December 15 security release; 16.5.3 adds bug fixes</div></div>
+      <div class="stat"><div class="num">$5</div><div class="lbl">New monthly entry price for Vercel Token Pass, covering up to $100 of open-model usage</div></div>
+      <div class="stat"><div class="num">47</div><div class="lbl">Entities Commerce added to its export blacklist on December 18 over chip diversion</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>No new advisory; patch floor unchanged</h4><p>Nothing new from Next.js, Vercel or Supabase security. Anything under 16.5.2 (or 15.5.31) is still exposed to the December 15 advisories.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Webpack leaves Next.js</h4><p>Next.js 17 ships in early 2027 with Turbopack as the only bundler. Next.js 16 LTS gets fixes through late 2028.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Vercel Cron becomes Schedules</h4><p>Existing cron jobs migrate on their own after June 30, 2027. Hobby gets a hard cap of 5,000 runs a month.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Amazon hires a drone rival</h4><p>Zipline will fly Amazon Now orders from 2027, the first time Amazon has used an outside drone maker.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Renting chips is now an export issue</h4><p>Commerce blacklisted 47 entities in 12 destinations and treats remote cloud access as a diversion risk.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Your stack</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Patch status</span>
+            <span class="ver">As of Dec 20</span>
+            <h3>No new security advisory; Next.js 16.5.3 is a bug-fix backport</h3>
+          </div>
+          <div class="story-body">
+            <p>GitHub marks v16.5.3, released December 17, as the latest stable Next.js. It is a backport release with bug fixes only. The security floor set on December 15 has not moved: 16.5.2 on the 16 line and 15.5.31 on the 15 line. Supabase's changelog for the week is operational: a Studio switch to log errors only (excluded from ingest billing), and Auth and PostgREST metrics leaving the per-project Metrics API by March 1, 2027. Tailwind has posted nothing since September.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If any client repo is still below 16.5.2, that is the job for today. Run <code>npm ls next</code> in each, bump to 16.5.3 so you pick up the bug fixes in the same pass, and redeploy. In Supabase, flip Studio logs to Errors Only on projects where log ingest shows up on the bill.</div>
+          <div class="refs"><a href="https://github.com/vercel/next.js/releases" target="_blank" rel="noopener">Next.js releases</a> · <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">Next.js advisories</a> · <a href="https://supabase.com/changelog/log-volume-control" target="_blank" rel="noopener">Supabase: Log Volume Control</a> · <a href="https://supabase.com/changelog/55497-metrics-api-auth-postgrest-deprecation" target="_blank" rel="noopener">Supabase: Metrics API deprecation</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Deprecation</span>
+            <span class="ver">Dec 16</span>
+            <h3>Next.js 17 will remove webpack and make Turbopack the only bundler</h3>
+          </div>
+          <div class="story-body">
+            <p>The Next.js team said version 17 arrives in early 2027 without webpack support. Next.js 16 LTS keeps getting critical bug and security fixes for at least 18 months after 17 ships, through late 2028. Turbopack already ran 90.4% of Next.js 16 production builds over the past month, and the team reports median build times down 70% on 4-core machines. For a project with no custom webpack config, the post says upgrading to 16.5 and removing <code>--webpack</code> from your scripts is usually all it takes. Projects with custom loaders, plugins or aliases get a migration guide.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Search every client repo for <code>--webpack</code> in package.json and for a <code>webpack</code> function in next.config. Most TSD builds will have neither and need nothing. Any that do should move to Turbopack on a branch in January, while 16 is still current and the fix is a small one.</div>
+          <div class="refs"><a href="https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack" target="_blank" rel="noopener">Next.js blog</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Platform</span>
+            <span class="ver">Dec 17–18</span>
+            <h3>Vercel turns Cron Jobs into Schedules and cuts Token Pass to $5</h3>
+          </div>
+          <div class="story-body">
+            <p>Cron Jobs are becoming Schedules, with a timezone per job, test runs in Preview, run history, pause and run-on-demand. Existing jobs migrate automatically after June 30, 2027; the <code>crons</code> key in vercel.json and current route handlers keep working. Pro runs are priced from $5 per million. Hobby is limited to 5,000 runs and 500 creations per team per month, and going over skips scheduled runs for the rest of the billing period. If you migrate early, note that schedules send POST by default.</p>
+            <p>Token Pass, Vercel's subscription for open-weight models through AI Gateway, now starts at $5 a month for up to $100 of usage, capped at 20% of the allowance per five-hour window. A $20 Plus tier covers up to $200 with no window cap. A holiday bundle through January 3 gives teams new to both a first month of Pro and Token Pass for $10. Vercel also added Android 16 to Sandbox for testing apps from a browser.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Count cron runs on any Hobby project. A job that fires every five minutes is about 8,600 runs a month and would blow the new cap, so move it to Pro or slow it down before the migration. For Token Pass, $5 buys a month of testing Glimmer and INTELLECT-4 from today's AI brief; worth it only if you will run those tests.</div>
+          <div class="refs"><a href="https://vercel.com/changelog/vercel-cron-jobs-will-migrate-to-schedules" target="_blank" rel="noopener">Vercel: Cron Jobs to Schedules</a> · <a href="https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens" target="_blank" rel="noopener">Vercel: Token Pass</a> · <a href="https://vercel.com/changelog/holiday-bundle-10-for-pro-and-token-pass" target="_blank" rel="noopener">Vercel: Holiday bundle</a> · <a href="https://vercel.com/changelog/run-android-in-vercel-sandbox" target="_blank" rel="noopener">Vercel: Android in Sandbox</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Big-company moves</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Deal</span>
+            <span class="ver">Dec 18</span>
+            <h3>Amazon signs Zipline to fly 30-minute deliveries starting in 2027</h3>
+          </div>
+          <div class="story-body">
+            <p>Amazon will use Zipline drones next year for Amazon Now, its delivery service of 30 minutes or less, and for same-day orders at some warehouses. Until now Amazon relied only on its own Prime Air program, which it says is available in 13 states. Zipline operates in three states, had made more than 2.5 million commercial deliveries as of July, and raised $1.5 billion in November at a $21.5 billion valuation. Neither company named launch cities.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Thirty-minute delivery from the biggest retailer resets what local customers expect. For retail clients the defensible ground is what Amazon cannot fly in: stock a shopper can see online, pickup today, and a person who answers. Make "in stock, ready in an hour" visible on product pages where it is true.</div>
+          <div class="refs"><a href="https://www.cnbc.com/2026/12/18/amazon-signs-deal-with-rival-zipline-to-boost-drone-deliveries.html" target="_blank" rel="noopener">CNBC</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Chips</span>
+            <span class="ver">Dec 17–18</span>
+            <h3>Micron's New York memory plan stands at $100 billion, plus $25 billion for packaging</h3>
+          </div>
+          <div class="story-body">
+            <p>CNBC reported on the four-fab site Micron is building on about 1,400 acres in Clay, near Syracuse. Micron expects the first two fabs to cost $48 billion through 2033, with first production as early as 2029, and aims to employ 9,000 people directly. On Thursday it added a $25 billion, ten-year advanced packaging plant in Marcy, New York. New York put in $5.5 billion through its Green CHIPS Act. Micron expects the full site to take more than 20 years.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> No action. It explains why memory prices, and with them laptop and server prices, stay high for a while: new supply from this site is three years out at the earliest. Buy hardware when you need it and do not wait for a dip.</div>
+          <div class="refs"><a href="https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html" target="_blank" rel="noopener">CNBC</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Export rule</span>
+            <span class="ver">Dec 18</span>
+            <h3>Commerce adds 47 entities to its blacklist and treats rented cloud capacity as chip diversion</h3>
+          </div>
+          <div class="story-body">
+            <p>The rule took effect December 18, with Federal Register publication scheduled for December 22. It covers 47 entities across 12 destinations, including Megaspeed Indonesia and several cloud and game-streaming firms in Malaysia, Singapore and Taiwan. Shipments already on the way must be completed by January 19, 2027. This is a single-source item from Vector Wire; the Federal Register notice will be the primary record.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> No direct effect. If you ever rent GPUs from a small overseas cloud to save money, this is the reason to stick with the large US providers: the cheap ones are where enforcement is landing.</div>
+          <div class="refs"><a href="https://vectorwire.ai/article/commerce-department-blacklists-47-entities-including-megaspeed-indonesia-over-ch-bf058f" target="_blank" rel="noopener">Vector Wire</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Quick hits</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag fix qh-tag">Breach</span><span class="txt">Barnes &amp; Noble told customers their data was exposed through a breached service provider; search results tie it and other retailers to the review vendor Yotpo. The article itself would not load, so treat the vendor link as reported. If a client store runs a reviews widget, ask the vendor for a statement. <a href="https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/" target="_blank" rel="noopener">BleepingComputer</a> <span class="ver">This week</span></span></li>
+            <li><span class="tag new qh-tag">Space</span><span class="txt">Starship Flight 16 is set for 4 p.m. ET today from Starbase with a booster catch about 6.5 minutes in, 24 Starlink V3 satellites, and a ship catch attempt Monday afternoon. <a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live" target="_blank" rel="noopener">Space.com</a> <span class="ver">Today</span></span></li>
+            <li><span class="tag improve qh-tag">Web</span><span class="txt">MIT Technology Review reports Google's share of self-identified crawler traffic fell from 37% in January to 26% in November as AI bots took more of it. <a href="https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/" target="_blank" rel="noopener">MIT Technology Review</a> <span class="ver">Dec 16</span></span></li>
+            <li><span class="tag new qh-tag">Funding</span><span class="txt">Cyera, which sells software to monitor and approve what AI agents do, raised $1 billion at a $20 billion valuation. <a href="https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/" target="_blank" rel="noopener">TechCrunch</a> <span class="ver">Dec 16</span></span></li>
+            <li><span class="tag feature qh-tag">Science</span><span class="txt">New Scientist reports a superconductor that works near the freezing point of water, the highest temperature yet, though it needs extreme pressure. <a href="https://www.newscientist.com/article/2604891-superconductor-discovered-that-works-at-highest-temperature-yet/" target="_blank" rel="noopener">New Scientist</a> <span class="ver">This week</span></span></li>
+            <li><span class="tag improve qh-tag">Policy</span><span class="txt">New York's governor said she will veto a statewide ban on surveillance pricing, which leaves New York City's own ban on track for December 2027. <a href="https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/" target="_blank" rel="noopener">TechCrunch</a> <span class="ver">Dec 19</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

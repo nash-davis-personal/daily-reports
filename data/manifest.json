@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-20",
+    "title": "A cross-country storm lines up with the busiest Christmas travel week in 20 years",
+    "summary": "A storm now in the West is forecast to reach the East on Wednesday, the peak day of a record holiday travel week; markets head into a shortened week with GDP and inflation data Wednesday; the 10-year yield sits at 4.98% and a 30-year mortgage at 7.15% as homebuilder Lennar misses badly; Starship attempts its first double catch today; and the Charlotte region counts 466 new jobs, 204 of them at a first U.S. plant in Gastonia.",
+    "highlights": 5,
+    "path": "reports/america/2026-12-20.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-20",
+    "title": "Anthropic will block AI-research work in its next Opus, and two open-weight models land at pennies per million tokens",
+    "summary": "Anthropic says its next Opus model will refuse LLM pretraining research and fall back to an older Claude; Meta ships Muse Glimmer 1.5, a 30B open-weight model that runs on one consumer GPU; Prime Intellect releases the MIT-licensed INTELLECT-4 at $0.10 per million input tokens; OpenAI claims an internal model proved the weak Birch and Swinnerton-Dyer conjecture; and two studies show agent teams losing track of their own work.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-20.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-20",
+    "title": "Offer a private Concierge for offices that won't send data to the cloud",
+    "summary": "Six moves ranked by fit: a private Concierge on Meta's new single-GPU open model or a zero-retention route, a model-fallback line in the Managed AI retainer before Anthropic's next Opus starts refusing some work, a Next.js 17 and cron readiness check, a hello to the British manufacturer bringing 204 jobs to Gastonia, a trade briefing run on ten-cent tokens, and a third-party widget audit for client stores.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-20.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-20",
+    "title": "Next.js 17 will drop webpack in early 2027; check your build scripts now",
+    "summary": "No new advisory on the stack, but Next.js set a date to remove webpack, Vercel is turning Cron Jobs into Schedules and cut Token Pass to $5, Amazon signed Zipline for 30-minute drone delivery from 2027, Micron's New York plan stands at $100 billion plus a new $25 billion packaging plant, and Commerce added 47 entities to its export blacklist over rented chip access.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-20.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-19",
     "title": "Stocks rise a third straight day to cap a 3% week, and consumer sentiment hits a 10-month high",
     "summary": "The S&P 500 gained 1.46% to 7,301.33 and finished the week up 3.33%, the University of Michigan's sentiment index rose to 56.4 with one-year inflation expectations easing to 3.5%, two Fed officials said more rate hikes are likely in 2027, the Conference Board's leading index fell 0.5% in November, and police near Los Angeles recovered an estimated $200 million in stolen Nvidia chips.",
