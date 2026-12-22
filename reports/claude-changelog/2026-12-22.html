@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="claude-changelog" />
+  <meta name="report:source-label" content="Claude Code Changelog" />
+  <meta name="report:source-color" content="#4cc4ff" />
+  <meta name="report:date" content="2026-12-22" />
+  <meta name="report:title" content="Opus 5.6 and Sonnet 5.6 take over at the same list price, and your saved effort level resets to medium" />
+  <meta name="report:summary" content="Two releases (2.1.354 on December 21, 2.1.355 on December 22): Opus 5.6 and Sonnet 5.6 become the defaults on most plans, effort restarts at medium, claude -p gets a run of unattended-job fixes, and several worktree data-loss bugs are closed." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Opus 5.6 and Sonnet 5.6 take over at the same list price, and your saved effort level resets to medium — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#4cc4ff"><span class="dot"></span>Claude Code Changelog</span>
+        <span>◆</span><span>Tuesday, December 22, 2026</span>
+        <span>◆</span><span>2 releases · 2.1.354 and 2.1.355</span>
+      </div>
+      <h1>Opus 5.6 and Sonnet 5.6 take over at the same list price, and your saved effort level resets to medium</h1>
+      <p class="standfirst">Update the CLI, then set your effort level again before judging the new models. 2.1.354 also fixes a run of bugs in unattended <code>claude -p</code> jobs and agent worktrees, which is where most of the practical value is for you.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Window: after 2.1.353 (Dec 18) through 2.1.355 (Dec 22)</span>
+        <span>◆</span><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">2</div><div class="lbl">New releases in this window</div></div>
+      <div class="stat"><div class="num">99</div><div class="lbl">Bug fixes listed in 2.1.354</div></div>
+      <div class="stat"><div class="num">$4/$20</div><div class="lbl">Opus 5.6 list price per Mtok, same as 5.5</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Opus 5.6 and Sonnet 5.6 are the new defaults</h4><p>Same list prices as 5.5. Saved 5.5 picks move over; model IDs in settings and code stay.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Effort resets to medium</h4><p>Your saved 5.5 effort level and auto-compact window do not carry over to 5.6.</p></div>
+        <div class="signal"><div class="n">03</div><h4>claude -p is safer to leave alone</h4><p>Fixes for early exits, a 10-minute kill, runs that hang open and false success.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Worktree data-loss bugs closed</h4><p>Deleted sessions, resumed subagents and failed Remote Control starts could all cost you work.</p></div>
+        <div class="signal"><div class="n">05</div><h4>/code-review --base is fixed</h4><p>From 2.1.349 it often reviewed the base branch. Rerun any sign-off that relied on it.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> New default models</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">New</span>
+            <span class="ver">2.1.354 · Dec 21</span>
+            <h3>Opus 5.6 and Sonnet 5.6 are the defaults on most plans</h3>
+          </div>
+          <div class="story-body">
+            <p>Opus 5.6 (<code>claude-opus-5-6</code>) lists at $4 in and $20 out per million tokens. Sonnet 5.6 (<code>claude-sonnet-5-6</code>) lists at $2 and $10. Both have a 1M context window, and both match the list prices the changelog gave for 5.5.</p>
+            <p>Opus 5.5 and Sonnet 5.5 picks saved to your account move to 5.6. Model IDs written in settings stay where they are. <code>/model claude-opus-5-5</code> takes you back. The changelog makes no quality or speed claim for either model, so this briefing makes none.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Your scripts and client code that name a model ID will not move by themselves. Project code on this Mac still names IDs as old as Sonnet 4.6 alongside 5.5. Pick one low-risk internal script, switch it to 5.6, compare the output, then decide on client builds. The updated <code>/claude-api</code> skill includes migration guidance for this.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog · 2.1.354 Added, Changed</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Check this</span>
+            <span class="ver">2.1.354 · Dec 21</span>
+            <h3>Effort restarts at medium on 5.6, and one thinking setting now errors</h3>
+          </div>
+          <div class="story-body">
+            <p>An effort level or auto-compact window you saved for Opus 5.5 or Sonnet 5.5 does not carry over. Set them again with <code>/effort</code> or <code>/autocompact</code>. Shift+Up/Down now changes effort from the keyboard (Ctrl+X then = or - in Apple Terminal).</p>
+            <p>The entry marked breaking: Sonnet 5.6 returns an error if <code>CLAUDE_CODE_EXTRA_BODY</code> sets thinking to <code>disabled</code> or <code>between_tools</code>.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If you ran 5.5 above medium, run <code>/effort</code> once on 5.6 before the next heavy build. Otherwise you will be judging the new model at a lower setting than the old one. The breaking change only matters if you set that variable; your user settings file has no env entries.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog · 2.1.354 Changed</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Unattended runs and agents</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.354 · Dec 21</span>
+            <h3>claude -p stops quitting early, hanging open and reporting false success</h3>
+          </div>
+          <div class="story-body">
+            <p>Fixed in this release: <code>claude -p</code> exiting before a background subagent reported back, killing background subagents and workflows after 10 minutes while a scheduled wakeup still held the run open, staying open after the work was done, and exiting 1 when a usage-limit update arrived after the result.</p>
+            <p>Two structured-output bugs also went. <code>--json-schema</code> reported success when the content filter had stopped the reply (a 2.1.353 regression), and returned nothing when <code>--agent</code> named an agent with a <code>tools</code> list.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Any launchd or cron job that shells out to <code>claude -p</code> needs this, but the terminal CLI on this Mac is at 2.1.316, installed October 31. Run <code>claude update</code>, confirm with <code>claude --version</code>, and find out why it stopped updating. Several fixes below are for bugs newer than 2.1.316, so you may never have hit those.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog · 2.1.354 Bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.354 · Dec 21</span>
+            <h3>Four ways parallel agents could lose or misplace work are closed</h3>
+          </div>
+          <div class="story-body">
+            <p>Deleting a background session could remove its worktree along with uncommitted changes from another stopped session started inside it. A background subagent with its own worktree could edit your main checkout after resuming from a usage or turn limit. A failed Remote Control start could delete a returning session&#39;s worktree and unpushed commits. Saves over sshfs could empty or corrupt a file when the server could not store the new content.</p>
+            <p>Subagents resumed after a usage limit are now also told that files may have changed, so they are less likely to overwrite edits you made while waiting.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> You run agents in worktrees across client repos and drive sessions from your phone, so the first three apply directly. Until you are updated, commit before deleting background sessions, and check <code>git status</code> on the main checkout after any subagent resumes from a limit.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog · 2.1.354 Improvements, Bug fixes</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Review, goals and files</h2>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Fix</span>
+            <span class="ver">2.1.354 · Dec 21</span>
+            <h3>/code-review --base was often reviewing the wrong branch</h3>
+          </div>
+          <div class="story-body">
+            <p>Since 2.1.349, <code>/code-review --base &lt;branch&gt;</code> often reviewed the base branch instead of your own changes. That is fixed. Code Review admin settings also gained optional monthly spend limits per repository, with a default and per-repository overrides.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If you signed off client work on a clean <code>--base</code> review from 2.1.349 through 2.1.353, rerun it. If you use the hosted Code Review, set a low default cap so one busy client repo cannot spend the month&#39;s budget.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog · 2.1.354 Added, Bug fixes</a></div>
+        </article>
+
+        <article class="story">
+          <div class="story-head">
+            <span class="tag feature">Feature</span>
+            <span class="ver">2.1.354 · Dec 21</span>
+            <h3>Claude can send local files to connectors and save the files they offer</h3>
+          </div>
+          <div class="story-body">
+            <p>Connectors that support it can now receive local files, and files they offer are saved in <code>connector-downloads</code> under <code>~/.claude/projects</code>. It works in the terminal, VS Code and the desktop app, and is excluded from <code>-p</code>. Claude asks before the first file to each connector. On Team and Enterprise an owner has to turn on File transfers.</p>
+            <p><code>/goal</code> also got longer: up to 8,000 characters from 4,000, and Claude stops sooner once the goal is met.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Try it on one real handoff, such as a client asset going to a connector you already use. The changelog does not list which connectors support it, so test before you promise it in a workflow. Scheduled jobs that use <code>-p</code> still need their own upload step.</div>
+          <div class="refs"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Changelog · 2.1.354 Added, Improvements</a></div>
+        </article>
+      </div>
+
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Fixes &amp; smaller changes</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag improve qh-tag">Release</span><span class="txt">2.1.355 lists only bug fixes and reliability improvements, with no detail. <span class="ver">2.1.355</span></span></li>
+            <li><span class="tag improve qh-tag">Usage</span><span class="txt"><code>/usage</code> Stats showed token totals two to three times too high. Expect your numbers to drop. <span class="ver">2.1.354</span></span></li>
+            <li><span class="tag improve qh-tag">Memory</span><span class="txt">A start-up warning and a <code>/status</code> line appear when <code>MEMORY.md</code> passes its 200-line or 25KB load limit. <span class="ver">2.1.354</span></span></li>
+            <li><span class="tag improve qh-tag">Sessions</span><span class="txt">You get a notice when you resume a conversation that is still open in the desktop app or another terminal. <span class="ver">2.1.354</span></span></li>
+            <li><span class="tag improve qh-tag">Doctor</span><span class="txt"><code>/doctor prompt-audit</code> now checks saved memories and flags writing-style rules that make Claude&#39;s writing worse. <span class="ver">2.1.354</span></span></li>
+            <li><span class="tag feature qh-tag">Sandbox</span><span class="txt"><code>sandbox.filesystem.ask</code> lists paths that sandboxed commands cannot open until you allow them. <span class="ver">2.1.354</span></span></li>
+            <li><span class="tag improve qh-tag">Hooks</span><span class="txt"><code>mcp_tool</code> hooks now retry after a dropped server, so they may run twice. Set <code>&quot;onFailure&quot;: &quot;block&quot;</code> to block if the retry fails. <span class="ver">2.1.354</span></span></li>
+            <li><span class="tag breaking qh-tag">Reverted</span><span class="txt"><code>SubagentStop</code> hooks can no longer block or read structured output, a 2.1.353 addition. Use <code>PreToolUse</code> on <code>StructuredOutput</code>. <span class="ver">2.1.354</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Reminders and <code>/loop</code> ran twice when a session was open in two windows. <span class="ver">2.1.354</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt">Idle sessions could log you out when a sleeping laptop woke briefly. <span class="ver">2.1.354</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>grep -vE</code> filters in the Bash tool could hide lines or keep blank ones. <span class="ver">2.1.354</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>claude mcp login</code> signed you out of the server when run without a terminal, such as in CI. <span class="ver">2.1.354</span></span></li>
+            <li><span class="tag fix qh-tag">Fix</span><span class="txt"><code>fnm use</code> had no effect in the desktop app&#39;s Code tab on Macs with fnm set up in <code>~/.zshrc</code>. <span class="ver">2.1.354</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
