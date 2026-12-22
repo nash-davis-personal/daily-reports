@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-22",
+    "title": "Up to three inches of rain is forecast for Charlotte on Wednesday, the busiest flying day of the season",
+    "summary": "A holiday storm reaches the Carolinas, stocks and long-term yields rise together, Congress passes chip export controls, and a Fort Mill solar manufacturer seeks creditor protection.",
+    "highlights": 5,
+    "path": "reports/america/2026-12-22.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-22",
+    "title": "Claude Opus 5.6 and Sonnet 5.6 arrive at the old prices, with request changes that can break a live app",
+    "summary": "Anthropic releases Opus 5.6 and Sonnet 5.6 at unchanged prices, OpenAI opens a restricted program and halts a misconfigured experiment, and an AWS survey shows where small-business AI projects fail.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-22.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-22",
+    "title": "Fix small product photos before Google starts rejecting them on January 31",
+    "summary": "Six moves ranked by fit, led by a flat-fee product photo fix ahead of Google's January 31 image rule.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-22.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-22",
+    "title": "Supabase fixed a pooler login hole; check your database roles for missing or expired passwords",
+    "summary": "A Supabase pooler security fix to check, January deadlines from Google Merchant Center and Shopify, chip export controls on the president&#x27;s desk, and a caught Starship booster.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-22.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-20",
     "title": "A cross-country storm lines up with the busiest Christmas travel week in 20 years",
     "summary": "A storm now in the West is forecast to reach the East on Wednesday, the peak day of a record holiday travel week; markets head into a shortened week with GDP and inflation data Wednesday; the 10-year yield sits at 4.98% and a 30-year mortgage at 7.15% as homebuilder Lennar misses badly; Starship attempts its first double catch today; and the Charlotte region counts 466 new jobs, 204 of them at a first U.S. plant in Gastonia.",

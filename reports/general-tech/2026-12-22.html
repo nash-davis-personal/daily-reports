@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="general-tech" />            
+  <meta name="report:source-label" content="Technology" />     
+  <meta name="report:source-color" content="#2dd4bf" />     
+  <meta name="report:date" content="2026-12-22" />
+  <meta name="report:title" content="Supabase fixed a pooler login hole; check your database roles for missing or expired passwords" />
+  <meta name="report:summary" content="A Supabase pooler security fix to check, January deadlines from Google Merchant Center and Shopify, chip export controls on the president&#x27;s desk, and a caught Starship booster." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Supabase fixed a pooler login hole; check your database roles for missing or expired passwords — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://supabase.com/changelog/pgbouncer-pooler-cve-2026-145680" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Tuesday, December 22, 2026</span>
+        <span>◆</span><span>Supabase security, store deadlines, chips, Starship</span>
+      </div>
+      <h1>Supabase fixed a pooler login hole; check your database roles for missing or expired passwords</h1>
+      <p class="standfirst">The fix went out last week and Sunday's edition missed it. Most projects need no action, but a role that relied on the old behavior can now fail to log in. The other urgent items are two platform deadlines that land in January.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 20 to the morning of December 22, plus two late catches</span>
+        <span>◆</span><a href="https://supabase.com/changelog/pgbouncer-pooler-cve-2026-145680" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">16.5.3</div><div class="lbl">Latest stable Next.js; the security floor is still 16.5.2</div></div>
+      <div class="stat"><div class="num">Jan 1</div><div class="lbl">Shopify's cutoff for IP allowlists on custom apps installed outside your organization</div></div>
+      <div class="stat"><div class="num">500 × 500</div><div class="lbl">Minimum product image size Google Merchant Center enforces from January 31</div></div>
+    </div>
+
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Supabase pooler fix</h4><p>Before December 16, the dedicated pooler could accept logins for some roles without a valid password. Check for roles with no password or an expired one.</p></div>
+        <div class="signal"><div class="n">02</div><h4>Google will reject small product photos</h4><p>From January 31, Merchant Center requires images of at least 500 by 500 pixels on every product.</p></div>
+        <div class="signal"><div class="n">03</div><h4>Shopify locks down agency-built apps</h4><p>Custom apps installed on stores outside your organization need an IP allowlist by the end of January 1.</p></div>
+        <div class="signal"><div class="n">04</div><h4>Chip controls pass 331 to 0</h4><p>The House sent the president a package with location tracking on advanced chips. It is unclear whether he will sign.</p></div>
+        <div class="signal"><div class="n">05</div><h4>Starship booster caught</h4><p>SpaceX recovered a third-generation booster on Monday. The ship's catch attempt is due this afternoon.</p></div>
+      </div>
+    </section>
+
+    <section class="stories">
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Your stack</h2>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Security</span>
+            <span class="ver">Fixed Dec 16</span>
+            <h3>Supabase closes a login hole in its dedicated connection pooler</h3>
+          </div>
+          <div class="story-body">
+            <p>The flaw, CVE-2026-145680, affected PgBouncer versions before 1.26.2. A role with no password, or one whose password had expired, could be accepted through the dedicated pooler even though Postgres would refuse it directly. Supabase says it found no sign that anyone used it. Most hosted projects need no action. Anyone running their own PgBouncer should upgrade to 1.26.2 or later.</p>
+            <p>The fix has a side effect: a service that was connecting with an expired or missing password will now be refused.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> On each Supabase project that uses the dedicated pooler, list the login roles and look for any without a password or with a past expiry. Set a password where one is missing. For an expired role, set a new <code>valid until</code> date too, because a new password alone does not clear the expiry.</div>
+          <div class="refs"><a href="https://supabase.com/changelog/pgbouncer-pooler-cve-2026-145680" target="_blank" rel="noopener">Supabase changelog</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag improve">Patch status</span>
+            <span class="ver">As of Dec 22</span>
+            <h3>No new Next.js advisory; 16.5.3 is still the version to run</h3>
+          </div>
+          <div class="story-body">
+            <p>The newest Next.js advisories are the ones published December 15, fixed in 16.5.2 and 15.5.31. Version 16.5.3 adds bug fixes. Vercel added both new Claude models to AI Gateway on Monday, and its BotID bot check now reports why it flagged a visitor, on Priority projects only. Schedules can now run a container, in public beta on all plans.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If every client repo is at 16.5.2 or later, there is nothing to patch today. If one is below, upgrade it to 16.5.3 before the holiday.</div>
+          <div class="refs"><a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">Next.js advisories</a> · <a href="https://github.com/vercel/next.js/releases" target="_blank" rel="noopener">Next.js releases</a> · <a href="https://vercel.com/changelog/botid-checks-now-include-reason-categories" target="_blank" rel="noopener">Vercel: BotID</a> · <a href="https://vercel.com/changelog/vercel-schedules-now-supports-the-container-runtime" target="_blank" rel="noopener">Vercel: Schedules</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Store deadlines</h2>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Deadline</span>
+            <span class="ver">Jan 31</span>
+            <h3>Google Merchant Center will require 500 by 500 pixel product images</h3>
+          </div>
+          <div class="story-body">
+            <p>The current minimum is 100 by 100 pixels for most products and 250 by 250 for clothing. Google's help page says enforcement of the larger size begins January 31, 2027, and that products with the wrong image size are disapproved. Google's automatic improvement tool may not fix every image. A trade roundup says some merchants were told that tool switches on January 14; Google's page does not give that date.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Any retail client with a Google product feed needs a check now. Open Merchant Center, look for the "image too small" warning, and pull larger originals from the owner while there is still time to reshoot.</div>
+          <div class="refs"><a href="https://support.google.com/merchants/answer/12159030?hl=en" target="_blank" rel="noopener">Google Merchant Center help</a> · <a href="https://www.jxtgroup.com/this-week-google-meta-ads-dec-21-2026/" target="_blank" rel="noopener">JXT weekly roundup</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag breaking">Deadline</span>
+            <span class="ver">Jan 1</span>
+            <h3>Shopify requires an IP allowlist on custom apps that agencies install for clients</h3>
+          </div>
+          <div class="story-body">
+            <p>The rule already covers new installs. From 11:59 p.m. ET on January 1 it covers existing ones. It applies to custom apps installed on stores outside the organization that owns the app. Apps a merchant created in its own admin, apps used only inside your own organization, and public apps are excluded. One app without an allowlist will affect your ability to install any app on outside stores.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> If TSD owns a custom app on any client's Shopify store, set its allowed IPs in the Dev Dashboard this week. If you have none, this is still worth asking about when a prospect's store was wired up by a freelancer.</div>
+          <div class="refs"><a href="https://shopify.dev/changelog/posts/ip-allowlists-are-now-required-for-custom-apps-installed-outside-your-organization" target="_blank" rel="noopener">Shopify developer changelog</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Chips and rockets</h2>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Policy</span>
+            <span class="ver">Dec 21</span>
+            <h3>Congress sends chip export controls to the president</h3>
+          </div>
+          <div class="story-body">
+            <p>The House passed the Export Controls Modernization Act 331 to 0 on Monday, a day after the Senate. It limits exports of the most advanced AI chips to China, Iran, Cuba and North Korea, requires security features that can detect diverted chips, and restricts sales of chipmaking equipment. NBC reports it was unclear on Monday whether the president will sign. JPMorgan analysts estimated the equipment section would cut ASML's revenue by about 10%.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> No action. It is a supply-chain story for now, and it could affect hardware prices later if China answers with limits on rare earths.</div>
+          <div class="refs"><a href="https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html" target="_blank" rel="noopener">CNBC</a> · <a href="https://www.nbcnews.com/business/economy/house-passes-ai-chip-export-limits-trump-nvidia-rcna615847" target="_blank" rel="noopener">NBC News</a></div>
+        </article>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag new">Space</span>
+            <span class="ver">Dec 21</span>
+            <h3>SpaceX catches a Starship booster; the ship's turn is today</h3>
+          </div>
+          <div class="story-body">
+            <p>Flight 16 lifted off at 4:13 p.m. ET Monday after a propellant leak on the ground scrubbed Sunday's attempt. The tower caught the booster about six and a half minutes later, the first recovery of the third-generation version. The ship was still in orbit at last report, and SpaceX hopes to catch it this afternoon. No result was available when this was filed.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> No action. If the ship is caught too, it is the first full recovery of an orbital rocket, and cheaper launches mean more satellite internet for rural customers over time.</div>
+          <div class="refs"><a href="https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/" target="_blank" rel="noopener">Spaceflight Now</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Breaches</h2>
+        <article class="story">
+          <div class="story-head">
+            <span class="tag fix">Breach</span>
+            <span class="ver">Dec 18–21</span>
+            <h3>Quest Diagnostics and Coinbase disclosures both involve sensitive identity data</h3>
+          </div>
+          <div class="story-body">
+            <p>Quest Diagnostics says an October intrusion into a system doctors use to order tests exposed data on about 2.45 million people, according to coverage of its December 18 filing. Exposed details vary by person and may include Social Security numbers and test results. The filing itself was not read for this brief.</p>
+            <p>Separately, Coinbase customers had names, birth dates, ID numbers and links to ID images exposed through Au10tix, an outside identity-checking vendor. A Texas filing lists 17,382 people there; Coinbase has not given a worldwide count.</p>
+          </div>
+          <div class="so-what"><b>So what for TSD:</b> Collect less. Look at each client intake form and drop any field the business does not use, especially birth dates and ID uploads. Data you never stored cannot leak.</div>
+          <div class="refs"><a href="https://cryptobriefing.com/quest-diagnostics-cyberattack-2-45-million/" target="_blank" rel="noopener">Crypto Briefing: Quest</a> · <a href="https://techbytes.app/tech-pulse-daily/2026/december/21/" target="_blank" rel="noopener">Tech Bytes: Coinbase</a></div>
+        </article>
+      </div>
+      <div class="story-group">
+        <h2><span class="diamond">◆</span> Quick hits</h2>
+        <div class="quickhits">
+          <ul>
+            <li><span class="tag improve qh-tag">Security</span><span class="txt">Palo Alto Networks agreed to buy Clutch Security, which tracks the logins and keys used by AI agents. Press reports put the price near $500 million; the company has not confirmed it. <a href="https://www.prnewswire.com/news-releases/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise-302970246.html" target="_blank" rel="noopener">PR Newswire</a> <span class="ver">Dec 17</span></span></li>
+            <li><span class="tag improve qh-tag">Commerce</span><span class="txt">Adobe introduced tools that let a store decide which products and prices a shopper's AI agent can see, and whether it can buy. <a href="https://www.techrepublic.com/article/news-adobe-commerce-ai-shopping-agents/" target="_blank" rel="noopener">TechRepublic</a> <span class="ver">Dec 16</span></span></li>
+            <li><span class="tag improve qh-tag">Google</span><span class="txt">Software that receives Business Profile alerts through the API must verify its setup by January 31 or the alerts stop. Owners' own email alerts are not mentioned as affected. <a href="https://developers.google.com/my-business/content/latest-updates" target="_blank" rel="noopener">Google</a> <span class="ver">Updated Dec 15</span></span></li>
+            <li><span class="tag improve qh-tag">Breach</span><span class="txt">Konami says a December 16 intrusion at its online store may have exposed about 2.24 million customer records. Passwords were reportedly not taken. <a href="https://techbytes.app/tech-pulse-daily/2026/december/21/" target="_blank" rel="noopener">Tech Bytes</a> <span class="ver">Dec 21</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
