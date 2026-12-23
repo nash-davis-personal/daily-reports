@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "TSD Daily — Wednesday, December 23, 2026",
+    "summary": "AI startups that lost money on model bills, a help-desk breach that skips your second factor, a storm on the busiest Christmas flying day, and a connected-app cleanup worth selling.",
+    "file": "audio/2026-12-23.mp3",
+    "durationSec": 362,
+    "bytes": 4346253
+  },
+  {
     "date": "2026-12-22",
     "title": "TSD Daily — Tuesday, December 22, 2026",
     "summary": "New Claude models at the old price, a Supabase login fix to check, heavy rain headed for Charlotte, and a product photo deadline worth selling against.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-08-26.mp3",
     "durationSec": 390,
     "bytes": 4684941
-  },
-  {
-    "date": "2026-08-24",
-    "title": "TSD Daily — Monday, August 24, 2026",
-    "summary": "Treasury details its Iran sanctions package at 2 p.m. with gas at $4.09, the MCP roadmap rewrites how agents connect, a 27B model beats two frontier systems at paper replication, Vercel Sandbox goes multi-region, and Wednesday's critical Next.js patch plus Google's finished spam update give TSD two dated cold-call openings.",
-    "file": "audio/2026-08-24.mp3",
-    "durationSec": 398,
-    "bytes": 4779981
   }
 ]
