@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-23.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-23",
+    "title": "Quiet window: 2.1.356 and 2.1.357 ship with no details, and 2.1.354 is still the update that matters",
+    "summary": "Two releases since the last briefing (2.1.356 on December 22, 2.1.357 on December 23), both listed only as bug fixes and reliability improvements; the open job is updating the terminal CLI on this Mac, which is still on 2.1.316.",
+    "highlights": 0,
+    "path": "reports/claude-changelog/2026-12-23.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",
