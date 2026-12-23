@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  
+  <meta name="report:source" content="general-tech" />            
+  <meta name="report:source-label" content="Technology" />     
+  <meta name="report:source-color" content="#2dd4bf" />     
+  <meta name="report:date" content="2026-12-23" />
+  <meta name="report:title" content="Vite patches a script-injection flaw in its legacy plugin, and a help-desk breach shows the risk in connected apps" />
+  <meta name="report:summary" content="Update @vitejs/plugin-legacy if you use it; Ivanti takes its help-desk cloud offline after stored customer logins were stolen; Vercel adds discounted batch jobs; SpaceX recovers a whole Starship." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Vite patches a script-injection flaw in its legacy plugin, and a help-desk breach shows the risk in connected apps — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://github.com/vitejs/vite/security/advisories/GHSA-5wmx-27cc-3x7g" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Wednesday, December 23, 2026</span>
+        <span>◆</span><span>Vite patch, breaches, Vercel, Starship</span>
+      </div>
+      <h1>Vite patches a script-injection flaw in its legacy plugin, and a help-desk breach shows the risk in connected apps</h1>
+      <p class="standfirst">The Vite flaw affects only sites that use the optional legacy-browser plugin, so checking takes a minute. The bigger lesson today is from Ivanti, where stolen app credentials let attackers into customer Microsoft 365 accounts with no password prompt.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 22 to the morning of December 23</span>
+        <span>◆</span><a href="https://github.com/vitejs/vite/security/advisories/GHSA-5wmx-27cc-3x7g" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    
+    <div class="stats"><div class="stat"><div class="num">8.2.7</div><div class="lbl">Fixed version of @vitejs/plugin-legacy on the 8.x line</div></div><div class="stat"><div class="num">13</div><div class="lbl">Ivanti environments listed under major outage on December 23</div></div><div class="stat"><div class="num">1st</div><div class="lbl">Full recovery of an orbital launch system, both stages caught</div></div></div>
+<section class="signals"><div class="signals-label">◆ Top signals — read these first</div><div class="signal-grid"><div class="signal"><div class="n">01</div><h4>Patch the Vite legacy plugin</h4><p>Versions before 8.2.7, 7.2.2 and 6.1.2 can run an attacker's script. Plain Vite is unaffected by this one.</p></div>
+<div class="signal"><div class="n">02</div><h4>Ivanti pulls its help-desk cloud</h4><p>Every commercial customer was told to treat stored credentials as compromised.</p></div>
+<div class="signal"><div class="n">03</div><h4>Hijacked screens mined crypto</h4><p>Yodeck's cloud was breached and bad code went out to customers' displays.</p></div>
+<div class="signal"><div class="n">04</div><h4>Batch jobs come to AI Gateway</h4><p>Cheaper overnight processing, with no payloads stored on Vercel.</p></div>
+<div class="signal"><div class="n">05</div><h4>Starship comes back whole</h4><p>SpaceX caught the ship on Tuesday, a day after the booster.</p></div>
+</div></section>
+<section class="stories">
+<div class="story-group"><h2><span class="diamond">◆</span> Your stack</h2>
+<article class="story">
+          <div class="story-head"><span class="tag breaking">Patch</span> <span class="ver">Dec 22</span><h3>Vite's legacy plugin can be tricked into running an attacker's script</h3></div>
+          <div class="story-body"><p>The advisory, rated medium, covers <code>@vitejs/plugin-legacy</code>, an optional add-on that supports older browsers. If a site shows content from users, such as comments or Markdown, an attacker can plant an element with a matching ID and the plugin's loader will run their script. The same trick can stop the app from loading.</p><p>It affects visitors on older browsers, such as Chrome 105 or Safari 16.4 and below on the 8.x line. It also affects apps that turn off modern bundles or whose security policy blocks <code>data:</code> scripts. Fixes are in 8.2.7, 7.2.2 and 6.1.2.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Run <code>npm ls @vitejs/plugin-legacy</code> in each Vite repo. If it appears, update to the fixed version on your major line and redeploy. No package.json under this Mac's Projects folder names it, so there may be nothing to do; repos kept elsewhere were not checked.</div>
+          <div class="refs"><a href="https://github.com/vitejs/vite/security/advisories/GHSA-5wmx-27cc-3x7g" target="_blank" rel="noopener">Vite advisory</a> · <a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Vite releases</a></div>
+        </article>
+<article class="story">
+          <div class="story-head"><span class="tag feature">Beta</span> <span class="ver">Dec 22</span><h3>Vercel AI Gateway adds batch processing at provider batch prices</h3></div>
+          <div class="story-body"><p>You can submit text jobs in bulk and get results within 24 hours. Vercel adds no markup and says it stores no prompts or responses. Existing OpenAI or Anthropic batch code works by changing the base URL. The AI providers do hold batch data until results are collected or expire, so batches fail if zero data retention is switched on.</p><p>Separately, teams created from December 22 no longer get 10 free Vercel Agent investigations with Observability Plus. Existing teams keep theirs. No Next.js advisory has been published since December 15, so 16.5.3 remains the version to run.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Move anything that can wait overnight to batch: product descriptions, review tagging, test runs. Keep live chat, phone calls and any zero-retention client on the normal route.</div>
+          <div class="refs"><a href="https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway" target="_blank" rel="noopener">Vercel: batch</a> · <a href="https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus" target="_blank" rel="noopener">Vercel: investigations</a> · <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">Next.js advisories</a></div>
+        </article></div>
+<div class="story-group"><h2><span class="diamond">◆</span> Breaches</h2>
+<article class="story">
+          <div class="story-head"><span class="tag breaking">Breach</span> <span class="ver">Dec 17–23</span><h3>Ivanti shuts its help-desk cloud after attackers reach stored customer logins</h3></div>
+          <div class="story-body"><p>Ivanti says an automated attack using AI tools reached a database of the credentials that connect its platform to customers' email, login systems and apps. Hundreds of customers have reported attempts to use them. Ivanti does not believe an unknown software flaw was involved, and it has no date for coming back.</p><p>Microsoft says the attackers signed in as the connected app, a route that never triggers a second-factor prompt. In some accounts they searched mailboxes for words like "password" and "VPN."</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Few of your clients will run Ivanti. All of them have old apps connected to Microsoft 365 or Google. Review that list for TSD first, remove what nobody uses, and rotate secrets that have never changed.</div>
+          <div class="refs"><a href="https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/" target="_blank" rel="noopener">Help Net Security</a></div>
+        </article>
+<article class="story">
+          <div class="story-head"><span class="tag fix">Breach</span> <span class="ver">Dec 19–22</span><h3>Yodeck breach puts crypto-mining code on customers' screens</h3></div>
+          <div class="story-body"><p>Yodeck runs the displays in lobbies, shops and offices. Attackers got into its cloud on December 19 and pushed code that blanked screens and, according to a support reply posted by a customer, mined cryptocurrency. Names, emails, phone numbers, addresses and device locations were accessed. Yodeck says payment details were not.</p><p>The dashboard returned on December 22 from a December 19 backup. Yodeck still advises against uploading confidential content or connecting outside services.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Ask any client with a menu board or lobby screen what runs it. If it is Yodeck, they should change every password and key connected to it and watch for phishing.</div>
+          <div class="refs"><a href="https://helpnetsecurity.com/2026/12/22/yodeck-breach-customer-data-exposed" target="_blank" rel="noopener">Help Net Security</a></div>
+        </article></div>
+<div class="story-group"><h2><span class="diamond">◆</span> Rockets</h2>
+<article class="story">
+          <div class="story-head"><span class="tag new">Milestone</span> <span class="ver">Dec 22</span><h3>SpaceX catches the ship too, completing the first full Starship recovery</h3></div>
+          <div class="story-body"><p>The upper stage came back to the launch tower at 2:45 p.m. ET Tuesday, after more than 22 hours in orbit. The booster was caught Monday despite one engine failing to relight. SpaceX had caught each stage before, but never both on one flight.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Nothing to do. If the hardware can be reflown quickly, launch costs should fall, and more satellite capacity follows. How soon either stage flies again is the number to watch.</div>
+          <div class="refs"><a href="https://gizmodo.com/watch-live-as-spacex-tries-to-complete-the-first-double-starship-catch-today-2000855204" target="_blank" rel="noopener">Gizmodo</a></div>
+        </article></div>
+<div class="story-group"><h2><span class="diamond">◆</span> Quick hits</h2><div class="quickhits"><ul><li><span class="tag improve qh-tag">Analytics</span><span class="txt">Vercel Web Analytics events now accept 64 properties and 4 KB of data on Pro and Enterprise. Events over the property limit are thrown away whole. <a href="https://vercel.com/changelog/web-analytics-custom-events-now-support-up-to-64-properties" target="_blank" rel="noopener">Vercel</a> <span class="ver">Dec 22</span></span></li>
+<li><span class="tag feature qh-tag">Supabase</span><span class="txt">A new package checks Supabase logins in ASP.NET Core APIs. It is useful only if a client runs .NET. <a href="https://supabase.com/changelog" target="_blank" rel="noopener">Supabase</a> <span class="ver">Dec 23</span></span></li>
+<li><span class="tag improve qh-tag">Chips</span><span class="txt">The president told the Wall Street Journal the chip export bill would likely cause a trade war. He has not said whether he will sign. More in the America brief. <a href="https://thenextweb.com/news/trump-chip-bill-blackwell-trade-war-china-rare-earths" target="_blank" rel="noopener">The Next Web</a> <span class="ver">Dec 23</span></span></li>
+<li><span class="tag fix qh-tag">Settlement</span><span class="txt">AT&amp;T will pay $59 million to states over two breaches that affected 73 million accounts, a daily brief reports. <a href="https://bytebrief.ai/brief/2026-12-22" target="_blank" rel="noopener">ByteBrief</a> <span class="ver">Dec 22</span></span></li>
+</ul></div></div>
+</section>
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

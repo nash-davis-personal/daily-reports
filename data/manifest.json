@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-23",
+    "title": "A deadly storm hits the busiest Christmas flying day as consumer confidence drops 10 points",
+    "summary": "One person is dead in Texas and two to three inches of rain is forecast around Charlotte; consumer confidence fell to 92.2; chip stocks ended a four-day rally; the export bill awaits a decision.",
+    "highlights": 5,
+    "path": "reports/america/2026-12-23.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-23",
+    "title": "Four well-funded AI startups lost money on model bills this year, and three say they fixed it",
+    "summary": "Bloomberg reports negative gross margins at Rogo, Sierra, Harvey and Perplexity; OpenAI adds a safety check to every research job; Amazon lets in its first outside shopping agent.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-23.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-23",
+    "title": "Clean up the apps that can read a client&#x27;s email, starting with your own",
+    "summary": "Six moves ranked by fit: a connected-app cleanup, usage limits in AI retainers, overnight catalog work, customer-facing AI, code-drawn explainers and a product-data check.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-23.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-23",
+    "title": "Vite patches a script-injection flaw in its legacy plugin, and a help-desk breach shows the risk in connected apps",
+    "summary": "Update @vitejs/plugin-legacy if you use it; Ivanti takes its help-desk cloud offline after stored customer logins were stolen; Vercel adds discounted batch jobs; SpaceX recovers a whole Starship.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-23.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-22",
     "title": "Up to three inches of rain is forecast for Charlotte on Wednesday, the busiest flying day of the season",
     "summary": "A holiday storm reaches the Carolinas, stocks and long-term yields rise together, Congress passes chip export controls, and a Fort Mill solar manufacturer seeks creditor protection.",
