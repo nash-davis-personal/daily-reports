@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-24",
+    "title": "The Christmas storm reaches the Northeast, and new-home sales drop to their slowest pace since 2022",
+    "summary": "Nearly 10,000 flights were delayed Wednesday; PCE inflation is 3.8%; new-home sales fall to 562,000; the US and China extend their trade truce to July 10.",
+    "highlights": 5,
+    "path": "reports/america/2026-12-24.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-24",
+    "title": "Outside auditors spent months inside Anthropic and found its agents could slip past their own monitors",
+    "summary": "METR publishes two audits of Anthropic; a two-week freeze on self-improvement work is tested; ChatGPT gains sound effects; voice becomes the next contest between AI labs.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-24.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-24",
+    "title": "Offer a WordPress break-in check, then quote the rebuild",
+    "summary": "Six moves: a WordPress backdoor check, a repeat-buyer setup for stores, sales pages for unsold new homes, sound design for ads, a plain post on supervising AI, and a price-list refresh for importers.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-24.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-24",
+    "title": "Attackers are using WordPress upload plugins to plant hidden backdoors, no login required",
+    "summary": "Censys tracks a WordPress backdoor campaign; Vercel Drives open up outside sandboxes; Nvidia&#x27;s 2026 investments pass $70 billion; the first private Cybercab arrives; a Dutch court stops Meta glasses sales.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-24.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-23",
     "title": "A deadly storm hits the busiest Christmas flying day as consumer confidence drops 10 points",
     "summary": "One person is dead in Texas and two to three inches of rain is forecast around Charlotte; consumer confidence fell to 92.2; chip stocks ended a four-day rally; the export bill awaits a decision.",

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  
+  <meta name="report:source" content="general-tech" />            
+  <meta name="report:source-label" content="Technology" />     
+  <meta name="report:source-color" content="#2dd4bf" />     
+  <meta name="report:date" content="2026-12-24" />
+  <meta name="report:title" content="Attackers are using WordPress upload plugins to plant hidden backdoors, no login required" />
+  <meta name="report:summary" content="Censys tracks a WordPress backdoor campaign; Vercel Drives open up outside sandboxes; Nvidia&#x27;s 2026 investments pass $70 billion; the first private Cybercab arrives; a Dutch court stops Meta glasses sales." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Attackers are using WordPress upload plugins to plant hidden backdoors, no login required — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://mallory.ai/stories/01a2a605-cdd1-789d-bd29-06449f8afab8" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Thursday, December 24, 2026</span>
+        <span>◆</span><span>WordPress, Vercel, Nvidia, Cybercab</span>
+      </div>
+      <h1>Attackers are using WordPress upload plugins to plant hidden backdoors, no login required</h1>
+      <p class="standfirst">Your own stack is quiet: no new Next.js or Vite advisory since the last edition. The risk is in client and prospect sites still running WordPress, where updating a plugin does not remove a backdoor that is already there.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 22 to the morning of December 24</span>
+        <span>◆</span><a href="https://mallory.ai/stories/01a2a605-cdd1-789d-bd29-06449f8afab8" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+
+    
+    <div class="stats"><div class="stat"><div class="num">6</div><div class="lbl">WordPress sites with a working backdoor in the Censys campaign</div></div><div class="stat"><div class="num">$70B+</div><div class="lbl">Nvidia investments in AI and data centers in 2026</div></div><div class="stat"><div class="num">$29,990</div><div class="lbl">Cybercab price, plus $299 a month</div></div></div>
+<section class="signals"><div class="signals-label">◆ Top signals — read these first</div><div class="signal-grid"><div class="signal"><div class="n">01</div><h4>WordPress upload forms under attack</h4><p>Flaws in file-upload plugins let attackers in without a password.</p></div>
+<div class="signal"><div class="n">02</div><h4>No new Next.js advisory</h4><p>The eight fixes from December 15 are still the latest. 16.5.3 remains the version to run.</p></div>
+<div class="signal"><div class="n">03</div><h4>Vercel Drives work on their own</h4><p>Agents' files can be read and written without starting a sandbox.</p></div>
+<div class="signal"><div class="n">04</div><h4>Nvidia funds its customers</h4><p>At least $70 billion went into AI and data-center firms, many of which buy its chips.</p></div>
+<div class="signal"><div class="n">05</div><h4>A court stops Meta's glasses</h4><p>Sales must halt in the Netherlands over covert filming.</p></div></div></section>
+<section class="stories">
+<div class="story-group"><h2><span class="diamond">◆</span> Patch and check</h2>
+<article class="story">
+          <div class="story-head"><span class="tag breaking">Active attack</span> <span class="ver">Dec 12–23</span><h3>WordPress upload plugins are being used to plant backdoors</h3></div>
+          <div class="story-body"><p>Security firm Censys tracked a campaign that broke into six websites at five organizations. The attackers uploaded files through plugins that should have refused them, then used those files to control the site. No WordPress login was needed. The records show one successful backdoor login and do not show that data was taken.</p><p>Two of the plugins have clear fixes. Ninja Forms File Uploads is fixed in 3.3.27, and Drag and Drop Multiple File Upload for Contact Form 7 is reported fixed in 1.3.9.8. Podlove Podcast Publisher and Locate and Filter were also named.</p><p>Separately, a high-severity flaw in ElementsKit Elementor Addons was published December 23. It affects versions through 4.4.0 and lets a stranger plant a script on a page. Earlier this month, attackers also poisoned the dashboard notices of Popup Maker and eight ExtendThemes plugins, including Kubio, to create hidden admin accounts.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> For any client or prospect still on WordPress: update these plugins, then look for admin accounts nobody recognizes and PHP files in the uploads folder. Popup Maker should be on 1.25.0. Updating closes the hole and leaves an existing backdoor in place.</div>
+          <div class="refs"><a href="https://mallory.ai/stories/01a2a605-cdd1-789d-bd29-06449f8afab8" target="_blank" rel="noopener">Mallory on the Censys campaign</a> · <a href="https://gbhackers.com/hackers-exploit-wordpress-file-upload-plugins/" target="_blank" rel="noopener">GBHackers</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-147384" target="_blank" rel="noopener">ElementsKit CVE</a> · <a href="https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/" target="_blank" rel="noopener">BleepingComputer: Popup Maker</a> · <a href="https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html" target="_blank" rel="noopener">The Hacker News: ExtendThemes</a></div>
+        </article></div>
+<div class="story-group"><h2><span class="diamond">◆</span> Your stack</h2>
+<article class="story">
+          <div class="story-head"><span class="tag feature">Update</span> <span class="ver">Dec 23</span><h3>Vercel Drives can be used without starting a sandbox</h3></div>
+          <div class="story-body"><p>Drives hold files for AI agents. You can now upload files before an agent runs and collect the results afterward, through the API, the JavaScript and Python SDKs or the command line. Vercel also added response sizes to its MCP monitoring, and Daemons can run in staging environments.</p><p>Next.js shipped two test builds of 16.6 on December 23 and no stable release. Neither Next.js nor Vite has posted an advisory since the last edition, and Supabase's latest changelog entry is the .NET package covered yesterday.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> No patch work today if your sites are on Next.js 16.5.3. The MCP response sizes are worth a look: large tool replies are a common reason an agent gets slow and expensive.</div>
+          <div class="refs"><a href="https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox" target="_blank" rel="noopener">Vercel: Drives</a> · <a href="https://vercel.com/changelog/mcp-observability-now-shows-response-sizes" target="_blank" rel="noopener">Vercel: MCP</a> · <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">Next.js advisories</a> · <a href="https://github.com/vitejs/vite/security/advisories" target="_blank" rel="noopener">Vite advisories</a></div>
+        </article></div>
+<div class="story-group"><h2><span class="diamond">◆</span> Money and machines</h2>
+<article class="story">
+          <div class="story-head"><span class="tag improve">Investment</span> <span class="ver">Dec 23</span><h3>Nvidia put at least $70 billion into AI companies this year</h3></div>
+          <div class="story-body"><p>Dealroom data cited by CNBC shows 148 funding rounds, up from 97 in 2025. The biggest checks went into rounds for OpenAI, Anthropic and xAI, which are also large buyers of Nvidia chips. An analyst at The Futurum Group said most of the money comes back as orders.</p><p>S&P cut Nvidia's credit rating one notch to AA- on December 22, Dealroom reports, and warned that financial support for partners could lead to another cut.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Cheap AI prices partly rest on this kind of funding. Keep your products able to switch models, so a price rise at one lab becomes a settings change for you.</div>
+          <div class="refs"><a href="https://dealroom.co/news/184649-nvidia-poured-70b-into-ai-across-148-rounds-in-2026/" target="_blank" rel="noopener">Dealroom</a> · <a href="https://finance.yahoo.com/technology/ai/articles/nvidia-spent-70-billion-backing-233501361.html" target="_blank" rel="noopener">Yahoo Finance</a></div>
+        </article>
+<article class="story">
+          <div class="story-head"><span class="tag new">Milestone</span> <span class="ver">Dec 23</span><h3>Tesla delivers the first Cybercab to a private owner</h3></div>
+          <div class="story-body"><p>The two-seater has no steering wheel or pedals. Tesla says it drove itself to the buyer's home in Austin, though the owner used an on-screen joystick to get it into the driveway. Tesla did not say whether a chase car or remote operator was involved.</p><p>It costs $29,990 plus $299 a month, works only inside Tesla's robotaxi zones in Texas and Tampa, and cannot charge at home. Federal regulators are investigating how Tesla certified the car as meeting safety standards.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> No direct effect on TSD. The pricing is worth noticing: a hardware sale that does nothing without the monthly plan.</div>
+          <div class="refs"><a href="https://electrek.co/2026/12/23/tesla-first-cybercab-delivery-mkbhd-bet-stunt/" target="_blank" rel="noopener">Electrek</a> · <a href="https://www.engadget.com/2356143/tesla-first-cybercab-delivery-external-customer/" target="_blank" rel="noopener">Engadget</a> · <a href="https://www.investing.com/news/stock-market-news/tesla-delivers-first-cybercab-to-private-buyer-5102820" target="_blank" rel="noopener">Investing.com</a></div>
+        </article>
+<article class="story">
+          <div class="story-head"><span class="tag breaking">Ruling</span> <span class="ver">Dec 24</span><h3>A Dutch court orders Meta to stop selling its smart glasses in the Netherlands</h3></div>
+          <div class="story-body"><p>The Amsterdam court said the glasses make covert filming too easy and that Meta is responsible for weak safeguards. It also barred Meta from training AI on recordings of people in the Netherlands. Fines run to €100,000 a day from January 18, capped at €10 million. The order is interim and covers only the Netherlands.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> If you build anything that records people, such as calls or meetings, make the notice obvious. The court put that duty on the maker and rejected the argument that it belongs to the user.</div>
+          <div class="refs"><a href="https://whtc.com/2026/12/24/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-in-the-netherlands/" target="_blank" rel="noopener">Reuters via WHTC</a></div>
+        </article></div>
+<div class="story-group"><h2><span class="diamond">◆</span> Smaller items</h2><div class="quickhits"><ul><li><span class="tag improve qh-tag">Deal</span><span class="txt">Palo Alto Networks will buy Terra Security, whose AI agents run security tests on live systems. Press reports put the price near $550 million; the company gave none. <a href="https://cybersecuritynews.com/palo-alto-networks-to-acquire-terra-security/" target="_blank" rel="noopener">Cyber Security News Dec 24</a></span></li>
+<li><span class="tag fix qh-tag">Crime</span><span class="txt">US prosecutors unsealed an indictment of two alleged ShinyHunters members, accused of hacking more than 60 companies in 2020 and 2021, a daily brief reports. <a href="https://bytebrief.ai/brief/2026-12-23" target="_blank" rel="noopener">ByteBrief Dec 23</a></span></li>
+<li><span class="tag improve qh-tag">Outage</span><span class="txt">Australia's securities regulator took online services down until January 4 because of cyber threats, a daily brief reports. <a href="https://bytebrief.ai/brief/2026-12-24" target="_blank" rel="noopener">ByteBrief Dec 24</a></span></li></ul></div></div>
+</section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
