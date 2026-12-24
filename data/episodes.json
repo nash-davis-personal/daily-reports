@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-24",
+    "title": "TSD Daily — Thursday, December 24, 2026",
+    "summary": "Auditors slip staged attacks past Anthropic's agent monitoring, WordPress plugins let in backdoors, the Christmas storm reaches the Northeast, and a $250 site check worth offering.",
+    "file": "audio/2026-12-24.mp3",
+    "durationSec": 312,
+    "bytes": 3739437
+  },
+  {
     "date": "2026-12-23",
     "title": "TSD Daily — Wednesday, December 23, 2026",
     "summary": "AI startups that lost money on model bills, a help-desk breach that skips your second factor, a storm on the busiest Christmas flying day, and a connected-app cleanup worth selling.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-08-27.mp3",
     "durationSec": 427,
     "bytes": 5125005
-  },
-  {
-    "date": "2026-08-26",
-    "title": "TSD Daily — Wednesday, August 26, 2026",
-    "summary": "Anthropic pitches IPO investors a thirty trillion dollar market, Moonshot negotiates Kimi K3 revenue sharing with the three US clouds, Next.js ships two critical remote code execution fixes a day early, consumer confidence hits a seven-month low ahead of Nvidia and PCE, and the day's best money move is a paid security patch sweep.",
-    "file": "audio/2026-08-26.mp3",
-    "durationSec": 390,
-    "bytes": 4684941
   }
 ]
