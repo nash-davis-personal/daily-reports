@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-24.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-24",
+    "title": "Quiet window: 2.1.358 is one Windows fix, and this Mac can skip it",
+    "summary": "One release since the last briefing (2.1.358, December 24) with a single Windows-only change to auto mode; the open job is still updating the terminal CLI on this Mac, which is on 2.1.316.",
+    "highlights": 0,
+    "path": "reports/claude-changelog/2026-12-24.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",
