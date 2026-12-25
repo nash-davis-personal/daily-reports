@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-25" />
+  <meta name="report:title" content="Check your Node version: anything on 26 below 26.15.1 needs a critical update" />
+  <meta name="report:summary" content="Node.js 26 has a critical flaw that Vercel has already patched for hosted functions but self-run copies still need, while card skimmers spread to 300 payment pages and PaperCut servers face attacks with no fix until Monday." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Check your Node version: anything on 26 below 26.15.1 needs a critical update — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://vercel.com/kb/bulletin/node-js-json-parse-vulnerability-cve-2026-143945" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Friday, December 25, 2026</span>
+        <span>◆</span><span>Node.js, card skimmers, PaperCut, iPhone</span>
+      </div>
+      <h1>Check your Node version: anything on 26 below 26.15.1 needs a critical update</h1>
+      <p class="standfirst">Vercel has already fixed its own servers, so this one is about the copies of Node you run yourself. The rest of the day is also security news, and most of it comes down to code that somebody else controls.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 24 to the morning of December 25, plus one missed item</span>
+        <span>◆</span><a href="https://vercel.com/kb/bulletin/node-js-json-parse-vulnerability-cve-2026-143945" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+    <div class="stats"><div class="stat"><div class="num">26.15.1</div><div class="lbl">First safe Node.js 26 release</div></div><div class="stat"><div class="num">300+</div><div class="lbl">Payment pages found with card skimmers</div></div><div class="stat"><div class="num">Dec 28</div><div class="lbl">PaperCut fix due, 6 p.m. ET</div></div></div>
+    <section class="signals"><div class="signals-label">◆ Top signals — read these first</div><div class="signal-grid"><div class="signal"><div class="n">01</div><h4>Update Node.js 26</h4><p>Bad JSON can crash older versions, and in one test it ran an attacker's code.</p></div>
+<div class="signal"><div class="n">02</div><h4>Card skimmers in shared scripts</h4><p>One altered file reached more than 220 furniture and appliance stores.</p></div>
+<div class="signal"><div class="n">03</div><h4>PaperCut has no fix yet</h4><p>Take print servers off the public internet until Monday evening.</p></div>
+<div class="signal"><div class="n">04</div><h4>Update iPhones to 27.3.1</h4><p>A nearby attacker could make a phone open a file with no tap.</p></div>
+<div class="signal"><div class="n">05</div><h4>A Linux backdoor hid for a year</h4><p>It shipped in Ubuntu 26.10 and has now been removed.</p></div></div></section>
+<section class="stories">
+<div class="story-group"><h2><span class="diamond">◆</span> Patch and check</h2>
+<article class="story">
+          <div class="story-head"><span class="tag breaking">Patch now</span> <span class="ver">Dec 16–21</span><h3>A critical Node.js 26 flaw needs a manual update anywhere you run Node yourself</h3></div>
+          <div class="story-body"><p>Every Node.js 26 release before 26.15.1 is affected, including 26.15.0. Someone who can send JSON to an app can crash it without logging in. One private exploit, reproduced by the Node team, ran code on the server. Catching the error in your code does not help. Versions 22 and 24 are safe.</p><p>Vercel has updated its hosted Functions and builds, with no redeploy needed. It names self-hosted Next.js, build machines and local development as places you must fix yourself. Older Vercel Sandboxes and their snapshots need replacing. As of the reports we read, there was no public sign of attacks.</p><p>This was disclosed December 16 and our earlier briefings missed it.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Run <code>node --version</code> on every Mac and server you use. If it shows 26 and is below 26.15.1, update Node and restart everything that uses it, including background jobs. Client sites on Vercel Functions are already covered.</div>
+          <div class="refs"><a href="https://vercel.com/kb/bulletin/node-js-json-parse-vulnerability-cve-2026-143945" target="_blank" rel="noopener">Vercel bulletin</a> · <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" target="_blank" rel="noopener">Node.js advisory</a> · <a href="https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html" target="_blank" rel="noopener">The Hacker News</a></div>
+        </article><article class="story">
+          <div class="story-head"><span class="tag breaking">Active attack</span> <span class="ver">Nov–Dec 25</span><h3>Card skimmers reach more than 300 payment pages through shared scripts</h3></div>
+          <div class="story-body"><p>Guardio Labs tracked an operation across eight countries that hides inside files posing as jQuery or Vue. One altered file from the store platform RenCommerce reached more than 220 furniture and appliance stores. It was still there when Guardio checked on December 23.</p><p>Other groups are doing the same thing. The Hacker News reports altered code in a file that ArrowPOS serves to about 290 restaurant ordering pages. These skimmers pass card data through the browser's video-call technology, which many security tools do not watch. Nobody has established how many cards were stolen. Guardio says Apple Pay, Google Pay and PayPal payments did not pass through the affected forms.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> List every outside script on each client checkout page and remove what is not needed. Where you can, send shoppers to a payment page hosted by the processor, and offer Apple Pay or Google Pay.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html" target="_blank" rel="noopener">The Hacker News</a> · <a href="https://gbhackers.com/hackers-compromise-300-payment-pages/" target="_blank" rel="noopener">GBHackers</a> · <a href="https://www.sansec.io/research" target="_blank" rel="noopener">Sansec on RenCommerce</a></div>
+        </article><article class="story">
+          <div class="story-head"><span class="tag breaking">No fix yet</span> <span class="ver">Dec 24</span><h3>PaperCut print servers are under attack, with fixes due Monday</h3></div>
+          <div class="story-body"><p>PaperCut NG and MF manage printing for offices and schools. Attackers are chaining several unpatched flaws on servers that can be reached from the internet. PaperCut says Anthropic's security lab spotted suspicious activity and used Claude to reproduce the attack.</p><p>Fixes are due December 28 at 6 p.m. ET as versions 26.0.8 and 25.0.15. Version 24 and older will not get one. PaperCut Hive and Pocket are not affected.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Ask any client with managed printers whether they use PaperCut NG or MF. If so, their IT person should block outside access today and look for admin accounts nobody recognizes.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">The Hacker News</a> · <a href="https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers" target="_blank" rel="noopener">Field Effect</a></div>
+        </article><article class="story">
+          <div class="story-head"><span class="tag fix">Update</span> <span class="ver">Dec 21–25</span><h3>iOS 27.3.1 closes an AirDrop hole that opened files without a tap</h3></div>
+          <div class="story-body"><p>A flaw let someone nearby pose as the phone's owner and send a file that opened by itself, even with AirDrop set to contacts only. Apple fixed it Monday, and the security firm Calif explained the AirDrop risk on December 24.</p><p>Calif says a separate bug still allows the same trick on 27.3.1 and that it is reporting it to Apple. It has not published details.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Update every Apple device on your account. Turn AirDrop off when you are not using it, at least until the second bug is fixed.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html" target="_blank" rel="noopener">The Hacker News</a></div>
+        </article><article class="story">
+          <div class="story-head"><span class="tag fix">Backdoor</span> <span class="ver">Dec 25</span><h3>Google finds a year-old backdoor in a Linux scheduling tool</h3></div>
+          <div class="story-body"><p>Someone hid code in Debian's anacron package in December 2025. It would run one specific hidden program with full system control. Ubuntu 26.10 shipped an affected version, and Debian has removed the code in 2.3-53.1. Nobody knows who did it or whether it was used.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> If you run a Linux server or container, update it and check the anacron version. Your Macs and Vercel Functions projects do not call for action here.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html" target="_blank" rel="noopener">The Hacker News</a></div>
+        </article></div>
+<div class="story-group"><h2><span class="diamond">◆</span> Money and machines</h2>
+<article class="story">
+          <div class="story-head"><span class="tag improve">Business</span> <span class="ver">Dec 24</span><h3>Some Oracle leaders want to cut more than 41,000 jobs to help pay for AI</h3></div>
+          <div class="story-body"><p>Business Insider reports that some executives want headcount below 100,000, down from about 141,000 at the end of May. Oracle has not approved the plan and declined to comment. It expects to spend $90 billion to $95 billion on building and equipment this fiscal year.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> No action. If a client depends on Oracle software, ask who their support contact is and keep a recent data export.</div>
+          <div class="refs"><a href="https://particle.news/story/oracle-faces-push-to-cut-more-than-41000-jobs-as-it-ramps-ai-datacenter-buildout" target="_blank" rel="noopener">Particle summary</a></div>
+        </article></div>
+<div class="story-group"><h2><span class="diamond">◆</span> Smaller items</h2><div class="quickhits"><ul><li><span class="tag fix qh-tag">Vite</span><span class="txt">Vite 8.4.6 is out with bug fixes, and 8.5 has entered beta. Stay on the stable version for client work. <a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Vite releases</a> <span class="ver">Dec 24</span></span></li>
+<li><span class="tag improve qh-tag">Next.js</span><span class="txt">No new Next.js advisory since December 15. The only new release is a 16.6 test build. <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">Next.js advisories</a> <span class="ver">Dec 24</span></span></li>
+<li><span class="tag feature qh-tag">Vercel</span><span class="txt">Log and data exports, called Drains, now show whether each one is healthy or failing. <a href="https://vercel.com/changelog/monitor-delivery-health-for-vercel-drains" target="_blank" rel="noopener">Vercel</a> <span class="ver">Dec 24</span></span></li>
+<li><span class="tag breaking qh-tag">Claim</span><span class="txt">The SafePay gang says it stole Apple design files. Apple has not commented, and the claim is unverified. <a href="https://www.gadgetreview.com/ransomware-group-safepay-claims-theft-of-confidential-apple-engineering-files-and-5000-radar-records" target="_blank" rel="noopener">Gadget Review</a> <span class="ver">Dec 21</span></span></li></ul></div></div>
+</section>
+<div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

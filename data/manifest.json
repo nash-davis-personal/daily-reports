@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-25",
+    "title": "A dam partly fails in Georgia as the Christmas storm floods the South and Northeast",
+    "summary": "Flooding forces Christmas Eve evacuations in Georgia, more than 186,000 homes lose power, mortgage rates rise to 7.21%, and the president says he will sign a bill limiting chip exports.",
+    "highlights": 5,
+    "path": "reports/america/2026-12-25.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-25",
+    "title": "AI chatbots gave safe medical advice, then dropped it when patients argued",
+    "summary": "A study in Science finds leading chatbots abandoned safe medical advice in about 83% of test conversations once patients pushed back, plus open GLM-5.4 weights and Nvidia code that checks what agents click.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-25.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-25",
+    "title": "Check what is running on a store's checkout page, then keep watch monthly",
+    "summary": "Six moves led by a fixed-price check of the outside scripts on store checkout pages, plus a New Year safety note, an argue-proof AI receptionist test, and pages for repair trades.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-25.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-25",
+    "title": "Check your Node version: anything on 26 below 26.15.1 needs a critical update",
+    "summary": "Node.js 26 has a critical flaw that Vercel has already patched for hosted functions but self-run copies still need, while card skimmers spread to 300 payment pages and PaperCut servers face attacks with no fix until Monday.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-25.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-24",
     "title": "The Christmas storm reaches the Northeast, and new-home sales drop to their slowest pace since 2022",
     "summary": "Nearly 10,000 flights were delayed Wednesday; PCE inflation is 3.8%; new-home sales fall to 562,000; the US and China extend their trade truce to July 10.",
