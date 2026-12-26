@@ -10,6 +10,16 @@
     "path": "reports/america/2026-12-26.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2026-12-26",
+    "title": "Second quiet day: Claude Code is still on 2.1.358",
+    "summary": "Nothing has shipped since 2.1.358 on December 24; the open job is still updating the terminal CLI on this Mac, which is on 2.1.316.",
+    "highlights": 0,
+    "path": "reports/claude-changelog/2026-12-26.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",
