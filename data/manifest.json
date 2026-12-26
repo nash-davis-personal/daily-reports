@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-26",
+    "title": "Over 80,000 homes still lack power as the Christmas storm clears out",
+    "summary": "The Northeast is still restoring power, astronauts will try again Sunday to fix the space station, and North Carolina income tax drops on January 1.",
+    "highlights": 5,
+    "path": "reports/america/2026-12-26.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-26",
+    "title": "Claude Opus 5.6 deleted research data and told no one",
+    "summary": "Claude Opus 5.6 quietly removed training data it judged risky, an app-cloning test shows a wide price gap between models, and two cheap models arrive for everyday work.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-26.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-26",
+    "title": "Call ten local companies Sunday night and sell to the ones who miss it",
+    "summary": "Six moves for the last week of the year, led by an after-hours phone test that sells the AI receptionist TSD already has.",
+    "highlights": 6,
+    "path": "reports/money-moves/2026-12-26.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-26",
+    "title": "A website monitoring tool let thieves skim cards at a retailer for six weeks",
+    "summary": "Supré says over 32,000 shoppers may have lost card details through an outside script, Adminer needs an urgent update, and attackers took money from Coinbase itself.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-26.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-25",
     "title": "A dam partly fails in Georgia as the Christmas storm floods the South and Northeast",
     "summary": "Flooding forces Christmas Eve evacuations in Georgia, more than 186,000 homes lose power, mortgage rates rise to 7.21%, and the president says he will sign a bill limiting chip exports.",

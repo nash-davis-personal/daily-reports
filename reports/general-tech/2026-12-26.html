@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="report:source" content="general-tech" />              <meta name="report:source-label" content="Technology" />       <meta name="report:source-color" content="#2dd4bf" />       <meta name="report:date" content="2026-12-26" />
+  <meta name="report:title" content="A website monitoring tool let thieves skim cards at a retailer for six weeks" />
+  <meta name="report:summary" content="Supré says over 32,000 shoppers may have lost card details through an outside script, Adminer needs an urgent update, and attackers took money from Coinbase itself." />
+  <meta name="report:highlights" content="5" />
+
+  <title>A website monitoring tool let thieves skim cards at a retailer for six weeks — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Saturday, December 26, 2026</span>
+        <span>◆</span><span>Card theft, Adminer, Coinbase, Java, Freenet</span>
+      </div>
+      <h1>A website monitoring tool let thieves skim cards at a retailer for six weeks</h1>
+      <p class="standfirst">The retailer itself was not broken into; the bad code came through a tool it had added to its site. We found no new advisory for Next.js, React, Supabase or Tailwind overnight, so the urgent patch today is a database tool called Adminer.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 25 to the morning of December 26</span>
+        <span>◆</span><a href="https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+    <div class="stats"><div class="stat"><div class="num">32,000+</div><div class="lbl">Supré customers who may be affected</div></div><div class="stat"><div class="num">6.3.4</div><div class="lbl">First safe version of Adminer</div></div><div class="stat"><div class="num">$80M+</div><div class="lbl">Outside estimates of the Coinbase theft</div></div></div>
+    <section class="signals"><div class="signals-label">◆ Top signals — read these first</div><div class="signal-grid"><div class="signal"><div class="n">01</div><h4>Update or delete Adminer</h4><p>A crafted login request can run code on the server.</p></div>
+<div class="signal"><div class="n">02</div><h4>Six weeks of stolen cards</h4><p>An outside monitoring tool carried the skimmer onto a checkout page.</p></div>
+<div class="signal"><div class="n">03</div><h4>Coinbase loses its own money</h4><p>A deposit bug was used; customer funds were not touched.</p></div>
+<div class="signal"><div class="n">04</div><h4>A Java download was tampered with</h4><p>Someone used a real signing key for about four minutes.</p></div>
+<div class="signal"><div class="n">05</div><h4>Freenet reaches 1.0</h4><p>Apps that run with no central server have a stable base to build on.</p></div></div></section>
+<section class="stories">
+<div class="story-group"><h2><span class="diamond">◆</span> Patch and check</h2>
+<article class="story">
+          <div class="story-head"><span class="tag breaking">Patch now</span> <span class="ver">Dec 25</span><h3>Adminer needs an update to 6.3.4 to close a hole that needs no password</h3></div>
+          <div class="story-body"><p>Adminer is a one-file tool for managing databases, often left on a server after a site is built. A crafted login request can make it run an attacker's code. Its maintainer rates the flaw 9.8 out of 10, and the public advisory includes a working example. No real attacks had been reported at publication.</p><p>All releases through 6.3.3 are listed as affected. The attack needs the PDO driver for PostgreSQL and a few common server settings. On Friday afternoon, the official Docker "latest" image still pointed to the older 6.3.2. Adminer's own plugin for limiting login addresses does not stop this.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Search old client servers for adminer.php, including renamed copies. Delete it where nobody uses it and update to 6.3.4 where they do. Any copy you keep should be blocked from the public internet.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html" target="_blank" rel="noopener">The Hacker News</a></div>
+        </article><article class="story">
+          <div class="story-head"><span class="tag breaking">Card theft</span> <span class="ver">Nov 10–Dec 24</span><h3>Supré shoppers may have lost card details through a third-party tool</h3></div>
+          <div class="story-body"><p>The Australian fashion store says more than 32,000 customers may be affected. ABC News reports that attackers added code through SkyGlue, a website monitoring tool, instead of breaking into the store directly. Supré has switched the tool off.</p><p>A fake checkout form was shown to about 30% of visitors, which made it harder to notice. Outside researchers spotted it on December 23. The ABC's expert saw no sign that Apple Pay, Google Pay or PayPal payments were taken. This follows the 300 payment pages we covered yesterday.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Take analytics, chat, heatmap and monitoring scripts off client checkout pages unless someone can say why each is there. Test checkout several times from different devices, because one clean visit proves little.</div>
+          <div class="refs"><a href="https://www.abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746" target="_blank" rel="noopener">ABC News</a> · <a href="https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html" target="_blank" rel="noopener">The Hacker News</a></div>
+        </article><article class="story">
+          <div class="story-head"><span class="tag fix">Supply chain</span> <span class="ver">Dec 24–25</span><h3>Someone used a real signing key on an altered Java download listing</h3></div>
+          <div class="story-body"><p>Adoptium makes Temurin, a widely used free version of Java. For about four minutes on December 24, its public listing sent Linux users of one Temurin 17 build to an outside address. The change carried valid signatures. Researchers say secret keys had leaked through public build logs.</p><p>Adoptium has replaced the affected keys and taken its download service offline. The actual Temurin files checked by researchers were unchanged, and it is not known whether anyone was served the bad link.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> No action for a Next.js and Vercel stack. The lesson applies to your GitHub Actions: never print a secret in a build log, even in a disguised form, and replace any key that has appeared in one.</div>
+          <div class="refs"><a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener">The Hacker News</a></div>
+        </article></div>
+<div class="story-group"><h2><span class="diamond">◆</span> Money and new ideas</h2>
+<article class="story">
+          <div class="story-head"><span class="tag breaking">Crypto</span> <span class="ver">Dec 25</span><h3>Attackers use a deposit bug to take money from Coinbase</h3></div>
+          <div class="story-body"><p>Coinbase says a flaw in how it processed deposits was used to take "a small amount of our corporate cash." It says the bug is fixed and customer funds were not affected. The company has not given a figure. Outside analysts who track public transactions put it between $80 million and about $86 million.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Payment code should credit an account only after the processor confirms the money arrived. If you handle Stripe or Square webhooks, test duplicates, late messages and mismatched amounts.</div>
+          <div class="refs"><a href="https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million" target="_blank" rel="noopener">CoinDesk</a> · <a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener">The Hacker News</a></div>
+        </article><article class="story">
+          <div class="story-head"><span class="tag new">Just interesting</span> <span class="ver">Dec 25</span><h3>Freenet 1.0 offers a web that runs without servers</h3></div>
+          <div class="story-body"><p>Freenet lets people run apps across each other's computers with no hosting company in the middle. Version 1.0 promises that apps built today will keep working as the system changes. The team says more than 180 apps exist, and that much of the project is still experimental.</p></div>
+          <div class="so-what"><b>So what for TSD:</b> Nothing to sell here yet. It is worth an hour if you are curious about apps with no hosting bill. Keep client work on normal hosting.</div>
+          <div class="refs"><a href="https://freenet.org/about/news/freenet-1-0/" target="_blank" rel="noopener">Freenet</a></div>
+        </article></div>
+<div class="story-group"><h2><span class="diamond">◆</span> Smaller items</h2><div class="quickhits"><ul>
+<li><span class="tag improve qh-tag">Next.js</span><span class="txt">The only new Next.js releases are 16.6 test builds. Yesterday's added better page announcements for screen readers after browser translation. <a href="https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.36" target="_blank" rel="noopener">Next.js releases</a> <span class="ver">Dec 25</span></span></li>
+<li><span class="tag fix qh-tag">Payments</span><span class="txt">European payments firm Nexi says intruders saw data on about 42,000 card transactions, including some security codes. <a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html" target="_blank" rel="noopener">The Hacker News</a> <span class="ver">Dec 26</span></span></li>
+<li><span class="tag breaking qh-tag">Ransomware</span><span class="txt">Check Point counted 1,123 ransomware attacks in November, a record and 54% more than a year earlier. It sells security software. <a href="https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html" target="_blank" rel="noopener">CNBC</a> <span class="ver">Dec 25</span></span></li>
+<li><span class="tag breaking qh-tag">Reminder</span><span class="txt">PaperCut's fixes are due Monday, December 28. Keep print servers off the public internet until then. <a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">The Hacker News</a> <span class="ver">Dec 24</span></span></li>
+</ul></div></div>
+</section>
+<div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
