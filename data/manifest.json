@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-27",
+    "title": "A nor&#x27;easter hits the East Coast tonight as millions head home",
+    "summary": "A nor&#x27;easter brings heavy rain and wind to the East Coast tonight, south Georgia rivers near record levels after a deadly flood, and astronauts retry a space station repair.",
+    "highlights": 5,
+    "path": "reports/america/2026-12-27.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-27",
+    "title": "OpenAI starts switching off older models on January 6, so check your apps",
+    "summary": "OpenAI retires its older voice, chat and realtime models on January 6, 14 and 20, Vercel can now pick a model for each request, and OpenAI claims a bigger math proof.",
+    "highlights": 6,
+    "path": "reports/general-ai/2026-12-27.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-27",
+    "title": "Find the AI tools that stop working in January and fix them first",
+    "summary": "Five moves ranked by fit: an AI shutoff check before January 6, a two-day outage plan, bid-ready pages for Charlotte contractors, cheaper model routing, and a private document helper.",
+    "highlights": 5,
+    "path": "reports/money-moves/2026-12-27.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-27",
+    "title": "Nursing homes went to paper after a care-software company shut itself down",
+    "summary": "PointClickCare confirmed a security incident behind its Christmas outage, Orlando Health blames an AI hacking tool, Proxmox needs a patch, and SK hynix starts making faster AI memory.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-27.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-26",
     "title": "Over 80,000 homes still lack power as the Christmas storm clears out",
     "summary": "The Northeast is still restoring power, astronauts will try again Sunday to fix the space station, and North Carolina income tax drops on January 1.",
