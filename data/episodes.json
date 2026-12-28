@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "TSD Daily — Monday, December 28, 2026",
+    "summary": "A hidden device check in Claude Desktop, a breach of Mistral's coding sandboxes, a US strike on Cuba, a nor'easter in the Northeast, and a simple who-holds-the-keys check you can sell this week.",
+    "file": "audio/2026-12-28.mp3",
+    "durationSec": 317,
+    "bytes": 3805677
+  },
+  {
     "date": "2026-12-27",
     "title": "TSD Daily — Sunday, December 27, 2026",
     "summary": "OpenAI's January model shutoffs, a care-software outage that sent nursing homes to paper, a nor'easter on the East Coast tonight, and a simple AI check you can sell this week.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-08-31.mp3",
     "durationSec": 381,
     "bytes": 4567725
-  },
-  {
-    "date": "2026-08-30",
-    "title": "TSD Daily — Sunday, August 30, 2026",
-    "summary": "Sony and Warner sue Anthropic and name Dario Amodei personally, OpenAI sets a November shutoff for SpaceX-owned Cursor, Boston Scientific still can't ship orders five days after a cyberattack, the Roman Space Telescope leaves the pad, and the one two-hour security offer to sell this week.",
-    "file": "audio/2026-08-30.mp3",
-    "durationSec": 403,
-    "bytes": 4832109
   }
 ]
