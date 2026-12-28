@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Manifest metadata — required, keep accurate ===== -->
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-28" />
+  <meta name="report:title" content="Mistral says an intruder reached customers&#x27; coding sandboxes" />
+  <meta name="report:summary" content="Mistral discloses a November breach of its Vibe coding sandboxes, PaperCut fixes are due at 6 p.m. ET, new chip export limits near law, and the University of Arizona has systems offline." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Mistral says an intruder reached customers&#x27; coding sandboxes — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Monday, December 28, 2026</span>
+        <span>◆</span><span>A code sandbox breach, a print-server patch, chip rules</span>
+      </div>
+      <h1>Mistral says an intruder reached customers' coding sandboxes</h1>
+      <p class="standfirst">The access happened in early November, and affected customers heard on December 24. We found no new Next.js, React or Supabase security advisory today, though PaperCut servers need an update tonight.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 27 to the early morning of December 28</span>
+        <span>◆</span><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+    <div class="stats"><div class="stat"><div class="num">6 p.m. ET</div><div class="lbl">When PaperCut's fixes are expected tonight</div></div><div class="stat"><div class="num">Jan 1</div><div class="lbl">Deadline for the president to act on the chip bill</div></div><div class="stat"><div class="num">16.5.3</div><div class="lbl">Current stable Next.js</div></div></div>
+<section class="signals"><div class="signals-label">◆ Top signals — read these first</div><div class="signal-grid">
+<div class="signal"><div class="n">01</div><h4>Code sandboxes breached</h4><p>Mistral cannot say exactly what was inside each one.</p></div>
+<div class="signal"><div class="n">02</div><h4>Patch print servers tonight</h4><p>PaperCut 26.0.8 and 25.0.15 are expected at 6 p.m. ET.</p></div>
+<div class="signal"><div class="n">03</div><h4>Chip limits are close to law</h4><p>The president says he will let the bill pass unsigned.</p></div>
+<div class="signal"><div class="n">04</div><h4>A university goes offline</h4><p>Arizona cut access to email, Zoom and class tools.</p></div>
+<div class="signal"><div class="n">05</div><h4>SHA-512 still holds</h4><p>A new attack reaches 38 of its 80 steps.</p></div>
+</div></section>
+<section class="stories">
+<div class="story-group"><h2><span class="diamond">◆</span> Act on this</h2>
+<article class="story"><div class="story-head"><span class="tag breaking">Breach</span> <span class="ver">Nov 3–Dec 28</span><h3>An intruder reached some of Mistral's Vibe coding sandboxes</h3></div>
+<div class="story-body"><p>Vibe is Mistral's AI coding tool. It does work in temporary online workspaces called sandboxes. Someone got into a limited number of those created on November 3 and 4. They may have held GitHub code, uploaded files, session history and stored passwords or keys.</p><p>Mistral says it contained the access within hours, revoked stolen credentials and shut the sandboxes down. It told affected customers on December 24 to replace their credentials. It has not said how the intruder got in, when it noticed, or how many customers were affected.</p></div>
+<div class="so-what"><b>So what for TSD:</b> If you used Vibe on those two days, replace every key it could see now. For any cloud coding tool, give it a test database and short-lived keys limited to one project. Keep production secrets out.</div>
+<div class="refs"><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">The Hacker News</a></div></article>
+<article class="story"><div class="story-head"><span class="tag fix">Patch</span> <span class="ver">Due Dec 28</span><h3>PaperCut's print-server fixes are expected tonight</h3></div>
+<div class="story-body"><p>PaperCut NG and MF manage office printing, and attackers are already using unpatched flaws in servers that can be reached from the internet. Versions 26.0.8 and 25.0.15 are expected at 6 p.m. ET. We had not seen them released when this was written.</p><p>Version 24 and older will not get a fix, so those servers need to move to 26. Warning signs include admin accounts nobody recognizes and missing or edited server logs.</p></div>
+<div class="so-what"><b>So what for TSD:</b> Nothing on your stack. Schools, law offices and larger clients may run it, so ask whoever handles their printers. Until it is patched, the server should be off the public internet.</div>
+<div class="refs"><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">The Hacker News</a></div></article>
+</div>
+<div class="story-group"><h2><span class="diamond">◆</span> Chips and institutions</h2>
+<article class="story"><div class="story-head"><span class="tag breaking">Law</span> <span class="ver">Dec 27</span><h3>New chip export limits are set to become law without a signature</h3></div>
+<div class="story-body"><p>Congress passed the Export Controls Modernization Act unanimously and sent it to the president on December 21. He said Sunday that he will neither sign nor veto it. If he does not act by January 1, it becomes law.</p><p>CNBC reports that it bars sales of Nvidia's Blackwell chips to China and requires exported chips to carry location checks or similar protections. China's Commerce Ministry has threatened countermeasures. Nvidia and Micron shares fell before the market opened Monday.</p></div>
+<div class="so-what"><b>So what for TSD:</b> No action today. A trade response could raise the price of computers and parts, so put an expiry date on any quote that includes hardware.</div>
+<div class="refs"><a href="https://www.nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cong-rcna616142" target="_blank" rel="noopener">NBC News</a> · <a href="https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html" target="_blank" rel="noopener">CNBC</a></div></article>
+<article class="story"><div class="story-head"><span class="tag breaking">Outage</span> <span class="ver">Dec 24–27</span><h3>University of Arizona keeps systems offline after a cyber incident</h3></div>
+<div class="story-body"><p>The incident happened on Christmas Eve. The university then cut access to everything behind its main login, including Microsoft 365, Zoom, Box, campus Wi-Fi and its class website. On Sunday evening it said the investigation was in its early stages. It gave no return date and has not said whether data was taken.</p></div>
+<div class="so-what"><b>So what for TSD:</b> One login for everything is convenient, and it also means everything can go dark together. Keep a contact list and an outside phone or email channel that works without the main account.</div>
+<div class="refs"><a href="https://it.arizona.edu/incident" target="_blank" rel="noopener">University of Arizona</a></div></article>
+<article class="story"><div class="story-head"><span class="tag improve">Research</span> <span class="ver">Dec 25</span><h3>Researchers push further into SHA-512, and the full version still stands</h3></div>
+<div class="story-body"><p>SHA-512 makes a digital fingerprint of data and is used across the internet. A new paper reports practical ways to make two inputs share a fingerprint in versions cut down to 37 and 38 steps. The previous mark was 36. The real version uses 80 steps, and there is no known practical attack on it. The paper has not finished formal peer review.</p></div>
+<div class="so-what"><b>So what for TSD:</b> Nothing to change. If a client forwards an alarming headline, the short answer is that the version in use was not broken.</div>
+<div class="refs"><a href="https://eprint.iacr.org/2026/3595" target="_blank" rel="noopener">Cryptology ePrint Archive</a></div></article>
+</div>
+<div class="story-group"><h2><span class="diamond">◆</span> Smaller items</h2><div class="quickhits"><ul>
+<li><span class="tag improve qh-tag">Next.js</span><span class="txt">The newest advisories are still the December 15 batch, fixed in 16.5.2 and 15.5.31. Stable is 16.5.3. Last night's 16.6 test build trims the published package by 28.5 MB. <a href="https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.38" target="_blank" rel="noopener">Next.js releases</a> <span class="ver">Dec 27</span></span></li>
+<li><span class="tag new qh-tag">Vite</span><span class="txt">A first test version of 8.5 adds Sass 2 support. Stay on 8.4.6 for client work. <a href="https://github.com/vitejs/vite/releases" target="_blank" rel="noopener">Vite releases</a> <span class="ver">Dec 24</span></span></li>
+<li><span class="tag breaking qh-tag">Charges</span><span class="txt">Singapore charged Megaspeed over 576 Nvidia-powered servers worth about $162 million. These are allegations, and the company denies diverting servers. <a href="https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html" target="_blank" rel="noopener">CNBC</a> <span class="ver">Dec 28</span></span></li>
+<li><span class="tag improve qh-tag">Chips</span><span class="txt">Epoch AI estimates Nvidia's AI chips use 6% to 9% of the world's most advanced chip-printing capacity, up from about 1% in 2023. <a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener">Epoch AI</a> <span class="ver">Dec 22</span></span></li>
+</ul></div></div>
+</section>
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

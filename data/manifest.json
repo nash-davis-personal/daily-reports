@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-28",
+    "title": "The US strikes a military site in Havana&#x27;s port",
+    "summary": "The US struck a military site in Havana, New Jersey is under a state of emergency for a nor&#x27;easter, a Georgia river set a record, and markets open the last week of the year lower.",
+    "highlights": 5,
+    "path": "reports/america/2026-12-28.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-28",
+    "title": "Anthropic tested a hidden device check inside Claude Desktop",
+    "summary": "Anthropic confirms a device check in Claude Desktop, a study finds chatbots drop safe medical advice under pressure, Telegram releases tiny speech models, and Baidu closes its agent builder Thursday.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-28.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-28",
+    "title": "Sell owners a simple check of who controls their website and data",
+    "summary": "Five moves for today: a who-holds-the-keys check, health rules for chatbots, a voice-note estimate tool, a plain data page, and first websites for owners already using AI.",
+    "highlights": 5,
+    "path": "reports/money-moves/2026-12-28.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-28",
+    "title": "Mistral says an intruder reached customers&#x27; coding sandboxes",
+    "summary": "Mistral discloses a November breach of its Vibe coding sandboxes, PaperCut fixes are due at 6 p.m. ET, new chip export limits near law, and the University of Arizona has systems offline.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-28.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-27",
     "title": "A nor&#x27;easter hits the East Coast tonight as millions head home",
     "summary": "A nor&#x27;easter brings heavy rain and wind to the East Coast tonight, south Georgia rivers near record levels after a deadly flood, and astronauts retry a space station repair.",
