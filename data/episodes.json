@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-29",
+    "title": "TSD Daily — Tuesday, December 29, 2026",
+    "summary": "OpenAI reportedly misses its targets, Vagaro's breach reaches 16.9 million people, Cuba cuts ties with the US, a storm traps drivers in Virginia, and a Vagaro cleanup you can offer local salons this week.",
+    "file": "audio/2026-12-29.mp3",
+    "durationSec": 336,
+    "bytes": 4034637
+  },
+  {
     "date": "2026-12-28",
     "title": "TSD Daily — Monday, December 28, 2026",
     "summary": "A hidden device check in Claude Desktop, a breach of Mistral's coding sandboxes, a US strike on Cuba, a nor'easter in the Northeast, and a simple who-holds-the-keys check you can sell this week.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-09-02.mp3",
     "durationSec": 378,
     "bytes": 4535469
-  },
-  {
-    "date": "2026-08-31",
-    "title": "TSD Daily — Monday, August 31, 2026",
-    "summary": "Anthropic cancels the Sonnet 5 price increase due tomorrow, Meta's own telemetry kills its plan to replace staff with agents, Tim Cook's last day at Apple, US strikes near the Strait of Hormuz push Brent above $90, and a Claude Code deadline on September 14.",
-    "file": "audio/2026-08-31.mp3",
-    "durationSec": 381,
-    "bytes": 4567725
   }
 ]
