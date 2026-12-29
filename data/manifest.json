@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-29",
+    "title": "Cuba cuts its remaining diplomatic ties with the US after the Havana strike",
+    "summary": "Cuba orders US diplomats out after Monday&#x27;s strike, a storm cuts power from Virginia to Massachusetts, the goods trade gap reaches $162.7 billion, and stocks slip.",
+    "highlights": 6,
+    "path": "reports/america/2026-12-29.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-29",
+    "title": "OpenAI reportedly misses its own targets and puts revenue ahead of user growth",
+    "summary": "The Financial Times reports OpenAI fell short of its fourth-quarter targets, Anthropic explains its Claude Desktop test, seven researchers&#x27; sworn statements become public, and Microsoft tests AI teams with no boss.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-29.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-29",
+    "title": "Help salons and spas that book through Vagaro while the breach notices are going out",
+    "summary": "The Vagaro breach gives you a useful reason to call salons and spas this week, plus a monthly app-alert service, a 2027 tech plan, a connected-app cleanup and a tappable app demo.",
+    "highlights": 5,
+    "path": "reports/money-moves/2026-12-29.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-29",
+    "title": "Vagaro&#x27;s breach reaches 16.9 million accounts, and the password key was taken too",
+    "summary": "Salon and spa booking platform Vagaro says attackers took logins and the key that unlocks them, PaperCut&#x27;s fixes are out, two IT-provider tools have security trouble, and Ansible&#x27;s registry is offline.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-29.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-28",
     "title": "The US strikes a military site in Havana&#x27;s port",
     "summary": "The US struck a military site in Havana, New Jersey is under a state of emergency for a nor&#x27;easter, a Georgia river set a record, and markets open the last week of the year lower.",
