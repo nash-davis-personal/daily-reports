@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-30",
+    "title": "California floods as a multi-day storm heads south for New Year’s",
+    "summary": "Flooding in the Bay Area with Southern California next, limited flight restrictions over Cuba, a drop in one US home-price measure, Fed minutes due today, and a finished repair on the space station.",
+    "highlights": 6,
+    "path": "reports/america/2026-12-30.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-30",
+    "title": "Google says a hacker stole code from two Gemini 4 models over Christmas",
+    "summary": "Google discloses stolen Gemini 4 code, an Amazon health assistant took false admin claims from its own saved notes, a free voice model that can listen while it talks arrives, and five AI chiefs agree to testify.",
+    "highlights": 4,
+    "path": "reports/general-ai/2026-12-30.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-30",
+    "title": "Offer a WordPress update round while the ShortPixel flaw is fresh",
+    "summary": "Five moves for today: a WordPress plugin update round, a sweep for forgotten test sites, a one-page permission sheet for AI assistants, a payment-change rule for small offices, and websites on a monthly plan.",
+    "highlights": 5,
+    "path": "reports/money-moves/2026-12-30.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-30",
+    "title": "Update ShortPixel now if you look after a WordPress site",
+    "summary": "A critical flaw in a WordPress image plugin with more than 300,000 installs, a 26-year-old Linux bug, a Citrix cloud breach, 8.1 million Oscar Health members affected, and a $15.7 billion chip loan.",
+    "highlights": 5,
+    "path": "reports/general-tech/2026-12-30.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-29",
     "title": "Cuba cuts its remaining diplomatic ties with the US after the Havana strike",
     "summary": "Cuba orders US diplomats out after Monday&#x27;s strike, a storm cuts power from Virginia to Massachusetts, the goods trade gap reaches $162.7 billion, and stocks slip.",

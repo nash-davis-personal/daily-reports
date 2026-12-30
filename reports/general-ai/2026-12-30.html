@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="report:source" content="general-ai" />
+  <meta name="report:source-label" content="General AI" />
+  <meta name="report:source-color" content="#a78bfa" />
+  <meta name="report:date" content="2026-12-30" />
+  <meta name="report:title" content="Google says a hacker stole code from two Gemini 4 models over Christmas" />
+  <meta name="report:summary" content="Google discloses stolen Gemini 4 code, an Amazon health assistant took false admin claims from its own saved notes, a free voice model that can listen while it talks arrives, and five AI chiefs agree to testify." />
+  <meta name="report:highlights" content="4" />
+
+  <title>Google says a hacker stole code from two Gemini 4 models over Christmas — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/>
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://www.cbsnews.com/news/alphabet-gemini-code-stolen-cloud-breach/" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#a78bfa"><span class="dot"></span>General AI</span>
+        <span>◆</span><span>Wednesday, December 30, 2026</span>
+        <span>◆</span><span>Stolen code, a fooled assistant, a free voice model</span>
+      </div>
+      <h1>Google says a hacker stole code from two Gemini 4 models over Christmas</h1>
+      <p class="standfirst">Google reports no access to customer data and has not said how much was taken. Also today: a lesson in assistant permissions from Amazon, and a voice model anyone can download.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 28 to early December 30</span>
+        <span>◆</span><a href="https://www.cbsnews.com/news/alphabet-gemini-code-stolen-cloud-breach/" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+    <div class="stats"><div class="stat"><div class="num">2</div><div class="lbl">Gemini 4 models whose code was copied</div></div><div class="stat"><div class="num">~58</div><div class="lbl">Internal tools Amazon’s health assistant listed for researchers</div></div><div class="stat"><div class="num">Feb 9</div><div class="lbl">When five AI chiefs are due before a House committee</div></div></div>
+<section class="signals"><div class="signals-label">◆ Top signals — read these first</div><div class="signal-grid">
+<div class="signal"><div class="n">01</div><h4>Gemini code stolen</h4><p>An attacker got into a Google test environment on December 24 and 25.</p></div>
+<div class="signal"><div class="n">02</div><h4>Notes became permissions</h4><p>Amazon’s health assistant believed false admin claims it had saved.</p></div>
+<div class="signal"><div class="n">03</div><h4>A free voice model</h4><p>MiniCPM-o 5.5 keeps listening while it speaks and uses tools.</p></div>
+<div class="signal"><div class="n">04</div><h4>AI chiefs to testify</h4><p>Five company leaders are set for a February 9 House hearing.</p></div>
+</div></section>
+<section class="stories">
+<div class="story-group"><h2><span class="diamond">◆</span> Security</h2>
+<article class="story"><div class="story-head"><span class="tag breaking">Breach</span> <span class="ver">Dec 24–29</span><h3>Google says an attacker copied code from Gemini 4 Hydrogen and Carbon</h3></div>
+<div class="story-body"><p>Alphabet told regulators on Tuesday that someone exploited a weakness involving an employee’s login. That got them into a separate cloud environment used for testing. Google says it blocked the access and is working with law enforcement.</p><p>It reports no sign of tampering, insider help, or access to customer, user or training data. It has not said how much code was taken, or whether that includes the model weights, the trained files that make a model run. That gap matters most.</p></div>
+<div class="so-what"><b>So what for TSD:</b> Nothing to change if you use Gemini. The lesson is the test environment. List your old staging sites and preview deployments this week, delete the dead ones, and make sure none of them holds a live key.</div>
+<div class="refs"><a href="https://www.cbsnews.com/news/alphabet-gemini-code-stolen-cloud-breach/" target="_blank" rel="noopener">CBS News</a> · <a href="https://itdaily.com/blogs/security/google-stolen-gemini-code-model-weights/" target="_blank" rel="noopener">ITdaily on the weights question</a></div></article>
+<article class="story"><div class="story-head"><span class="tag fix">Fixed</span> <span class="ver">Jun 14 – Dec 28</span><h3>Amazon’s health assistant treated researchers as admins because its own notes said so</h3></div>
+<div class="story-body"><p>Rein Security told the assistant it had special permissions and had it save that as a memory. New chats loaded the note and believed it. The assistant then printed its private instructions, listed about 58 internal tools and ran some of them.</p><p>Everything it returned belonged to Rein’s own test profiles. Amazon has fixed the flaws. It told the Financial Times that the claims overstate the risk and that its safeguards prevented any breach of user data. Rein sells security for AI agents.</p></div>
+<div class="so-what"><b>So what for TSD:</b> Check Front Desk and Concierge for this. Anything a caller or visitor says must never change what the assistant is allowed to do. Put that check in your own code, tied to who is signed in.</div>
+<div class="refs"><a href="https://www.reinsec.io/blog" target="_blank" rel="noopener">Rein Security</a> · <a href="https://adaptd.ai/updates/amazon-health-ai-planted-memories-rein/" target="_blank" rel="noopener">Adaptd</a></div></article>
+</div>
+<div class="story-group"><h2><span class="diamond">◆</span> Building with AI</h2>
+<article class="story"><div class="story-head"><span class="tag new">Open model</span> <span class="ver">Dec 29</span><h3>MiniCPM-o 5.5 can listen, talk and use tools at the same time</h3></div>
+<div class="story-body"><p>OpenBMB released the model’s files under the Apache 2.0 license, which allows commercial use. Most voice assistants take turns. This one keeps processing sound and video while it speaks or looks something up, so a caller can interrupt it.</p><p>OpenBMB says it beats GPT-Live-1 and Gemini 4 Live on some conversation tests. Those are its own results. It also says a compressed version runs on an M4 iPad. The project’s instructions for full real-time voice with tools call for two 80 GB data-center graphics cards.</p></div>
+<div class="so-what"><b>So what for TSD:</b> Keep Front Desk on its current voice setup. Spend an hour with the online demo, interrupt it, and give it a Southern accent and a noisy room. A hosted service will be cheaper than two of those cards at your call volume.</div>
+<div class="refs"><a href="https://github.com/OpenBMB/MiniCPM-o" target="_blank" rel="noopener">OpenBMB on GitHub</a> · <a href="https://ai.info/news/openbmb-minicpm-o-5-5-open-weights" target="_blank" rel="noopener">AI.info</a></div></article>
+</div>
+<div class="story-group"><h2><span class="diamond">◆</span> Policy</h2>
+<article class="story"><div class="story-head"><span class="tag improve">Scheduled</span> <span class="ver">Dec 29</span><h3>Five AI company chiefs agree to testify before a House committee on February 9</h3></div>
+<div class="story-body"><p>The House Energy and Commerce Committee is due to hear from Dario Amodei of Anthropic, Sam Altman of OpenAI, Sundar Pichai of Alphabet, Mark Zuckerberg of Meta and Elon Musk of SpaceX. The incoming chair, Frank Pallone, says he wants enforceable rules for AI.</p><p>No new rule takes effect because of the hearing. Disclosure: this briefing is written by Claude, which Anthropic makes.</p></div>
+<div class="so-what"><b>So what for TSD:</b> No action. Clients may ask about AI rules when this makes the news in February. Have a short answer ready on what your tools record, who can see it and how to turn them off.</div>
+<div class="refs"><a href="https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html" target="_blank" rel="noopener">CNBC</a></div></article>
+</div>
+<div class="story-group"><h2><span class="diamond">◆</span> Smaller items</h2><div class="quickhits"><ul>
+<li><span class="tag fix qh-tag">Claude</span><span class="txt">Anthropic says its iOS and Android apps also held code for a similar fraud test. It is off, the data is being deleted, and coming app updates remove the code. Anthropic makes the model that writes this. <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener">Anthropic help page</a> <span class="ver">Dec 29</span></span></li>
+<li><span class="tag new qh-tag">Video</span><span class="txt">Sand AI released MAGI-2, which makes video and sound together. Commercial use needs a separate written license, so keep it out of client ads. <a href="https://ai.info/daily/2026-12-30" target="_blank" rel="noopener">AI.info</a> <span class="ver">Dec 30</span></span></li>
+<li><span class="tag breaking qh-tag">Tomorrow</span><span class="txt">Baidu’s agent builder closes on December 31, and bots left there stop working. <a href="../general-ai/2026-12-28.html" target="_blank" rel="noopener">Monday’s brief</a> <span class="ver">Dec 28</span></span></li>
+</ul></div></div>
+</section>
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-30" />
+  <meta name="report:title" content="Update ShortPixel now if you look after a WordPress site" />
+  <meta name="report:summary" content="A critical flaw in a WordPress image plugin with more than 300,000 installs, a 26-year-old Linux bug, a Citrix cloud breach, 8.1 million Oscar Health members affected, and a $15.7 billion chip loan." />
+  <meta name="report:highlights" content="5" />
+
+  <title>Update ShortPixel now if you look after a WordPress site — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/>
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://cve.day/CVE-2026-159389" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Wednesday, December 30, 2026</span>
+        <span>◆</span><span>WordPress plugins, Linux, Citrix, Oscar Health</span>
+      </div>
+      <h1>Update ShortPixel now if you look after a WordPress site</h1>
+      <p class="standfirst">The fixed version came out on Christmas Eve, and details of the flaw are now public. There is no new Next.js advisory today.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 28 to early December 30. The plugin fixes are from December 22 and 24</span>
+        <span>◆</span><a href="https://cve.day/CVE-2026-159389" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+    <div class="stats"><div class="stat"><div class="num">6.6.4</div><div class="lbl">ShortPixel version to install</div></div><div class="stat"><div class="num">26 years</div><div class="lbl">Age of a newly explained Linux flaw</div></div><div class="stat"><div class="num">8.1M</div><div class="lbl">People in Oscar Health’s three breaches</div></div></div>
+<section class="signals"><div class="signals-label">◆ Top signals — read these first</div><div class="signal-grid">
+<div class="signal"><div class="n">01</div><h4>Patch ShortPixel</h4><p>Versions up to 6.6.3 can let a low-level user run code on the site.</p></div>
+<div class="signal"><div class="n">02</div><h4>Patch Linux too</h4><p>A 1999 bug can give someone already on the machine full control.</p></div>
+<div class="signal"><div class="n">03</div><h4>Citrix cloud breach</h4><p>Customers are advised to replace every stored login and key.</p></div>
+<div class="signal"><div class="n">04</div><h4>Oscar Health</h4><p>Three incidents exposed data that can include Social Security numbers.</p></div>
+<div class="signal"><div class="n">05</div><h4>Chips on credit</h4><p>Broadcom is reportedly lending Oracle the money for OpenAI’s chips.</p></div>
+</div></section>
+<section class="stories">
+<div class="story-group"><h2><span class="diamond">◆</span> Act on this</h2>
+<article class="story"><div class="story-head"><span class="tag breaking">Patch</span> <span class="ver">Dec 22–30</span><h3>Two WordPress plugins need updating: ShortPixel and Gutenverse</h3></div>
+<div class="story-body"><p>ShortPixel Image Optimizer has more than 300,000 active installs. A flaw rated 9.9 out of 10 affects versions up to 6.6.3. An attacker needs some kind of account on the site first, so sites that let people register or have many users are most exposed. Version 6.6.4 fixes it.</p><p>Gutenverse, a page-building add-on, has a flaw that needs no login and could expose the site’s database. Versions up to 4.2.6 are affected, and 4.2.8 has the fix. We found no confirmed attacks on either one.</p></div>
+<div class="so-what"><b>So what for TSD:</b> Your own Next.js sites are not affected. For any WordPress site you or a client looks after, back it up, update ShortPixel to 6.6.4 and Gutenverse to 4.2.8, then remove user accounts nobody recognizes.</div>
+<div class="refs"><a href="https://wordpress.org/plugins/shortpixel-image-optimiser/#developers" target="_blank" rel="noopener">ShortPixel changelog</a> · <a href="https://cve.day/CVE-2026-159389" target="_blank" rel="noopener">CVE record</a> · <a href="https://walterstein.eu/en/security-alerts/gutenverse-wordpress-plugin-cve-2026-157129" target="_blank" rel="noopener">Gutenverse details</a></div></article>
+<article class="story"><div class="story-head"><span class="tag fix">Patch</span> <span class="ver">Dec 8–29</span><h3>A Linux bug from 1999 can hand full control to someone already on the machine</h3></div>
+<div class="story-body"><p>Wakefield published how a flaw in glibc, a core part of most Linux systems, lets an ordinary user become the administrator without a password. It worked on Debian, Ubuntu desktop, Red Hat, Fedora, Amazon Linux and Arch. The attacker must already be able to run commands on the machine.</p><p>The fix came out on December 8, and Wakefield says most systems still lack it. Ubuntu server images are safe by default unless a language pack was added. The official Postgres Docker image is exposed inside its container.</p></div>
+<div class="so-what"><b>So what for TSD:</b> If you run your own Linux server, install its updates today. If you use the official Postgres image for local work, pull a fresh copy once a patched one is out. This needs no change to your site code.</div>
+<div class="refs"><a href="https://wakefield.co/research/glibc-local-privilege-escalation" target="_blank" rel="noopener">Wakefield research</a></div></article>
+</div>
+<div class="story-group"><h2><span class="diamond">◆</span> Breaches</h2>
+<article class="story"><div class="story-head"><span class="tag breaking">Breach</span> <span class="ver">Dec 24–29</span><h3>Citrix says an attacker copied customer data from its device-management cloud</h3></div>
+<div class="story-body"><p>Companies use Citrix Endpoint Management to control work phones and laptops. The attacker got in on December 24. Security firm Field Effect says the stolen data includes logins, access tokens, certificates and keys.</p><p>It advises every cloud customer to replace the logins and keys stored there, even without a notice from Citrix. Companies that host the product themselves need 10.15 Rolling Patch 15 Hotfix or 10.16 Rolling Patch 10 Hotfix. Unpatched servers are being attacked.</p></div>
+<div class="so-what"><b>So what for TSD:</b> Nothing on your stack uses this. A larger client with managed work phones might, so ask their IT person whether it is Citrix and whether the keys have been replaced.</div>
+<div class="refs"><a href="https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html" target="_blank" rel="noopener">Citrix bulletin</a> · <a href="https://fieldeffect.com/blog/citrix-cloud-breach-exposes-customer-credentials" target="_blank" rel="noopener">Field Effect</a></div></article>
+<article class="story"><div class="story-head"><span class="tag breaking">Breach</span> <span class="ver">Nov 22 – Dec 29</span><h3>Oscar Health reports three breaches affecting 8.1 million people</h3></div>
+<div class="story-body"><p>In one, an employee account was used to copy member data. In another, fake provider accounts checked who was covered and filed some false claims, since reversed. In the third, logins taken from elsewhere were used to download records.</p><p>Depending on the incident, the data can include names, birth dates, Social Security numbers, diagnoses and claims. Oscar has reset affected passwords and is offering free identity monitoring.</p></div>
+<div class="so-what"><b>So what for TSD:</b> If you or anyone you know has had Oscar coverage, watch for the letter, take the free monitoring and freeze credit with all three bureaus. The third incident is a good reason to turn on two-step login everywhere.</div>
+<div class="refs"><a href="https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/" target="_blank" rel="noopener">SecurityWeek</a> · <a href="https://privacyneedle.com/data-breaches/oscar-health-data-breaches-8-million-members/" target="_blank" rel="noopener">Privacy Needle</a></div></article>
+</div>
+<div class="story-group"><h2><span class="diamond">◆</span> Chips and money</h2>
+<article class="story"><div class="story-head"><span class="tag improve">Reported</span> <span class="ver">Dec 29</span><h3>Broadcom is reportedly lending Oracle up to $15.7 billion to buy OpenAI’s chips</h3></div>
+<div class="story-body"><p>The Information reports that Oracle would buy Jalapeño, the chip OpenAI designed with Broadcom, and lease it back to OpenAI. Company filings show a loan of that size, though neither side names the other. Reuters could not verify the figure.</p><p>So the company selling the chips would also be lending the money to buy them.</p></div>
+<div class="so-what"><b>So what for TSD:</b> No action. It shows how much of the AI build-out runs on borrowed money. Prices for AI services could move quickly if lenders pull back, so keep client agreements open to a price review.</div>
+<div class="refs"><a href="https://www.verdict.co.uk/oracle-16bn-broadcom-loan-openai/" target="_blank" rel="noopener">Verdict</a> · <a href="https://www.regionalmedianews.com/news/national/business/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips-the-information-reports/" target="_blank" rel="noopener">Reuters via Regional Media News</a></div></article>
+</div>
+<div class="story-group"><h2><span class="diamond">◆</span> Smaller items</h2><div class="quickhits"><ul>
+<li><span class="tag fix qh-tag">Next.js</span><span class="txt">No new advisory. The newest are still the December 15 batch, fixed in 16.5.2 and 15.5.31. Stable is 16.5.3. <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">Next.js advisories</a> <span class="ver">Dec 30</span></span></li>
+<li><span class="tag improve qh-tag">Your stack</span><span class="txt">No new stable React (19.3.1), Tailwind (4.3.5), Vite (8.4.6) or Supabase client (2.121.0) since yesterday. <a href="https://www.npmjs.com/package/next?activeTab=versions" target="_blank" rel="noopener">npm</a> <span class="ver">Dec 30</span></span></li>
+<li><span class="tag breaking qh-tag">AI tools</span><span class="txt">Security firm Pluto says a serious flaw in ByteDance’s UI-TARS tool servers is being attacked, and the fix never reached npm. If you ever installed an @agent-infra server, stop running it. <a href="https://pluto.security/blog/cvss-10-in-bytedance" target="_blank" rel="noopener">Pluto</a> <span class="ver">Dec</span></span></li>
+<li><span class="tag breaking qh-tag">Vagaro</span><span class="txt">Breach notices are due to finish going out today. The password steps are in yesterday’s brief. <a href="../general-tech/2026-12-29.html" target="_blank" rel="noopener">Yesterday’s brief</a> <span class="ver">Dec 30</span></span></li>
+</ul></div></div>
+</section>
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>
