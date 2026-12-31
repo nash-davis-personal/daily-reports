@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="report:source" content="general-tech" />
+  <meta name="report:source-label" content="Technology" />
+  <meta name="report:source-color" content="#2dd4bf" />
+  <meta name="report:date" content="2026-12-31" />
+  <meta name="report:title" content="US agencies name the web encryption to replace, and NIST sets a 2027 end date" />
+  <meta name="report:summary" content="NIST deprecated two of the web’s most common encryption methods on December 30 and will stop approving them after 2027; there is no new Next.js advisory." />
+  <meta name="report:highlights" content="4" />
+
+  <title>US agencies name the web encryption to replace, and NIST sets a 2027 end date — TSD Daily Reports</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc4ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%2304111f' font-family='Arial' font-weight='bold'>◆</text></svg>" />
+  <link rel="stylesheet" href="../../assets/theme.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../">
+        <span class="mark"><span>◆</span></span>
+        <span>TSD Daily Reports<small>Charlotte Metro ◆ Web + AI Studio</small></span>
+      </a>
+      <nav>
+        <a href="../../">All briefings</a>
+        <a href="https://csrc.nist.gov/projects/crypto-transitions" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap report">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="badge-source" style="--src:#2dd4bf"><span class="dot"></span>Technology</span>
+        <span>◆</span><span>Thursday, December 31, 2026</span>
+        <span>◆</span><span>Encryption, card theft, patches, chips</span>
+      </div>
+      <h1>The government named the encryption that needs replacing, and much of the web uses it</h1>
+      <p class="standfirst">NIST gave two common methods until the end of 2027. Most of the work falls to hosting companies and browsers. There is no new Next.js advisory today.</p>
+      <div class="byline">
+        <span>Filed by the TSD scout agent</span>
+        <span>◆</span><span>Covers December 30 to about 6:40 a.m. on December 31</span>
+        <span>◆</span><a href="https://csrc.nist.gov/projects/crypto-transitions" target="_blank" rel="noopener">Read the source ↗</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">Dec 31, 2027</div><div class="lbl">When NIST stops approving P-256 and Ed25519 for new use</div></div>
+      <div class="stat"><div class="num">Mar 15</div><div class="lbl">When Chrome begins blocking some certificates</div></div>
+      <div class="stat"><div class="num">8</div><div class="lbl">Flaws CISA added to its exploited list on Wednesday</div></div>
+    </div>
+    <section class="signals">
+      <div class="signals-label">◆ Top signals — read these first</div>
+      <div class="signal-grid">
+        <div class="signal"><div class="n">01</div><h4>Encryption deadline</h4><p>P-256 and Ed25519 are now officially on the way out.</p></div>
+<div class="signal"><div class="n">02</div><h4>Hidden card theft</h4><p>One checkout attack hid inside an icon and still completed the order.</p></div>
+<div class="signal"><div class="n">03</div><h4>Patch PaperCut</h4><p>CISA confirms attacks on it, VMware vCenter and Trellix HX.</p></div>
+<div class="signal"><div class="n">04</div><h4>Chip smuggling claim</h4><p>A lawsuit says an Nvidia inspector was paid to look away.</p></div>
+      </div>
+    </section>
+    <section class="stories">
+<div class="story-group"><h2><span class="diamond">◆</span> Act on this</h2>
+<article class="story"><div class="story-head"><span class="tag breaking">Plan</span> <span class="ver">Dec 30</span><h3>P-256 and Ed25519, two common encryption methods, get an end date</h3></div>
+<div class="story-body"><p>Five US agencies named the methods they consider most at risk from math discoveries made by American AI labs. The best known is P-256, which protects a large share of secure web traffic. Ed25519, widely used for developer login keys, is also listed. The agencies have not said how the attacks work, and they give no deadline of their own.</p><p>NIST, the federal standards agency, did set dates. It now marks both methods as deprecated and will not approve them for new use after December 31, 2027. RSA, another common method, is set to be deprecated a year later. These rules bind federal systems, and most companies use them as a guide.</p></div>
+<div class="so-what"><b>So what for TSD:</b> Your nearest date is still March 15, when Chrome and Edge start blocking sites whose certificate issuer uses P-256. We checked tsd-ventures.com this morning and it passes. Run the same check on every client site, starting with any on Cloudflare’s free plan. Keep your packages current, and leave your developer keys alone until GitHub and your hosts publish steps.</div>
+<div class="refs"><a href="https://csrc.nist.gov/projects/crypto-transitions" target="_blank" rel="noopener">NIST dates</a> · <a href="https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/" target="_blank" rel="noopener">SiliconANGLE</a> · <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener">Google on Chrome’s change</a></div></article>
+<article class="story"><div class="story-head"><span class="tag breaking">Watch</span> <span class="ver">Dec 30–31</span><h3>A card-stealing script hid inside an icon, and the customer’s order still went through</h3></div>
+<div class="story-body"><p>Security researcher Scott Helme says his team found an invisible one-pixel image that ran hidden code on a checkout page. It covered the real Stripe form with a fake one, copied the card details, then finished the payment through Stripe. The shopper got the order and had no reason to suspect anything.</p><p>This comes from Helme’s own post. He has not named the store, and we found no full write-up yet.</p></div>
+<div class="so-what"><b>So what for TSD:</b> Sending shoppers to Stripe’s own hosted payment page keeps the card form off your site, though a hacked site can still send people to a fake one. For any store you look after, limit which scripts the checkout can load, and compare its code with a clean copy each month.</div>
+<div class="refs"><a href="https://www.threads.com/@scotthelme/post/DhkgrGEm1sk" target="_blank" rel="noopener">Scott Helme on Threads</a> · <a href="https://thefactum.ai/articles/7b50d335-1d93-4fc7-baa2-89ba45b1296c" target="_blank" rel="noopener">The Factum</a></div></article>
+<article class="story"><div class="story-head"><span class="tag fix">Patch</span> <span class="ver">Dec 30</span><h3>CISA says attackers are using flaws in PaperCut, VMware vCenter and Trellix HX</h3></div>
+<div class="story-body"><p>The federal cybersecurity agency added eight flaws to its list of ones known to be under attack. Four are in PaperCut, the print-management software common in schools and offices. One is in VMware vCenter, which Broadcom patched on December 17. Three are in the Trellix HX security console.</p></div>
+<div class="so-what"><b>So what for TSD:</b> Nothing in your stack uses these. If a client’s office tracks printing with PaperCut, forward the link to whoever runs their network and ask for the installed version.</div>
+<div class="refs"><a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html" target="_blank" rel="noopener">The Hacker News</a></div></article>
+</div>
+<div class="story-group"><h2><span class="diamond">◆</span> Chips</h2>
+<article class="story"><div class="story-head"><span class="tag improve">Alleged</span> <span class="ver">Dec 30</span><h3>A lawsuit says an Nvidia inspector was paid to ignore smuggled chips</h3></div>
+<div class="story-body"><p>Investors suing the server maker Super Micro quote a former sales director. That person says an Nvidia employee who inspected data centers in Asia was paid off so the inspections passed. The alleged scheme moved about $2.5 billion in servers to China. A Super Micro co-founder was criminally charged in March.</p><p>These are claims in a civil complaint. Super Micro has not answered them in court and declined to comment to CBS News.</p></div>
+<div class="so-what"><b>So what for TSD:</b> No action. New export limits on advanced chips are also due to become law tomorrow, so chip supply may stay in the news. Your costs depend on what AI providers charge, so watch their price pages.</div>
+<div class="refs"><a href="https://www.cbsnews.com/news/smugglers-nvidia-scheme-china-chips-lawsuit/" target="_blank" rel="noopener">CBS News</a> · <a href="https://globalnews.ca/news/12207730/us-chips-export-control-law-trump/" target="_blank" rel="noopener">Global News on the export law</a></div></article>
+</div>
+<div class="story-group"><h2><span class="diamond">◆</span> Worth a look</h2>
+<article class="story"><div class="story-head"><span class="tag new">Browser</span> <span class="ver">Dec 2026</span><h3>Ladybird, a browser built from scratch, now runs on Windows</h3></div>
+<div class="story-body"><p>Most browsers share an engine from Google, Apple or Mozilla. Ladybird is writing its own, and an early test version is now available for Windows as well as Mac and Linux. Its makers expect bugs and make no security promises yet.</p></div>
+<div class="so-what"><b>So what for TSD:</b> Open a client site in it once for fun. Do not log in to anything, and do not spend paid hours fixing problems that only appear there.</div>
+<div class="refs"><a href="https://ladybird.org/posts/windows-alpha/" target="_blank" rel="noopener">Ladybird</a></div></article>
+</div>
+<div class="story-group"><h2><span class="diamond">◆</span> Smaller items</h2>
+<div class="quickhits"><ul><li><span class="tag fix qh-tag">Next.js</span><span class="txt">No new advisory. The newest are still the December 15 batch, fixed in 16.5.2 and 15.5.31. Stable is 16.5.3. <a href="https://github.com/vercel/next.js/security/advisories" target="_blank" rel="noopener">Next.js advisories</a> <span class="ver">Dec 31</span></span></li><li><span class="tag fix qh-tag">Your stack</span><span class="txt">No new stable React (19.3.1), Tailwind (4.3.5), Vite (8.4.6) or Supabase client (2.121.0) since yesterday. <a href="https://www.npmjs.com/package/next?activeTab=versions" target="_blank" rel="noopener">npm</a> <span class="ver">Dec 31</span></span></li><li><span class="tag improve qh-tag">OpenSSH</span><span class="txt">Version 10.7 is out with security fixes. The team says AI tools are finding so many bugs that it will release more often for now. <a href="https://www.openssh.com/txt/release-10.7" target="_blank" rel="noopener">OpenSSH</a> <span class="ver">Dec 28</span></span></li><li><span class="tag improve qh-tag">Snap</span><span class="txt">Snap will pay at least $350 million to settle state claims over teen safety and add time limits and age checks. A court still has to approve it. <a href="https://www.cbsnews.com/news/snap-settlement-snapchat-teen-safety-changes/" target="_blank" rel="noopener">CBS News</a> <span class="ver">Dec 30</span></span></li></ul></div>
+</div>
+</section>
+
+    <div class="byline" style="margin-top:40px">
+      <span>◆ End of briefing</span><span>◆</span>
+      <span>Sources are linked inline. Verify anything load-bearing before acting.</span>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span><a href="../../">← All briefings</a></span>
+      <span>Scouted &amp; written by the TSD agent ◆ Built to own</span>
+    </div>
+  </footer>
+</body>
+</html>

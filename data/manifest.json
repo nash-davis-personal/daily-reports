@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2026-12-31",
+    "title": "Los Angeles faces the highest flood risk level as California’s biggest storm arrives",
+    "summary": "Southern California is under the top flood risk level for New Year’s Day, oil jumped on a report about Iran, and Fed notes point to more rate increases.",
+    "highlights": 6,
+    "path": "reports/america/2026-12-31.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2026-12-31",
+    "title": "Anthropic puts security ahead of speed, and Claude’s maker faces new privacy questions",
+    "summary": "Anthropic blocked an attack like the one on Google and says security comes first in 2027, while a researcher and a lawsuit raise separate questions about what Claude Desktop sent out.",
+    "highlights": 5,
+    "path": "reports/general-ai/2026-12-31.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2026-12-31",
+    "title": "Show local businesses what their website quietly sends to other companies",
+    "summary": "Five moves for the first week of January, led by a $200 check of what a business’s website sends to ad and analytics companies.",
+    "highlights": 5,
+    "path": "reports/money-moves/2026-12-31.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2026-12-31",
+    "title": "US agencies name the web encryption to replace, and NIST sets a 2027 end date",
+    "summary": "NIST deprecated two of the web’s most common encryption methods on December 30 and will stop approving them after 2027; there is no new Next.js advisory.",
+    "highlights": 4,
+    "path": "reports/general-tech/2026-12-31.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-30",
     "title": "California floods as a multi-day storm heads south for New Year’s",
     "summary": "Flooding in the Bay Area with Southern California next, limited flight restrictions over Cuba, a drop in one US home-price measure, Fed minutes due today, and a finished repair on the space station.",
