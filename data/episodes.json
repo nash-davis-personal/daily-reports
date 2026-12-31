@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "TSD Daily — Thursday, December 31, 2026",
+    "summary": "The encryption the government wants replaced, a dispute over Claude and Grok, Los Angeles at top flood risk, oil and the Fed, and a $200 website check you could sell.",
+    "file": "audio/2026-12-31.mp3",
+    "durationSec": 329,
+    "bytes": 3944493
+  },
+  {
     "date": "2026-12-30",
     "title": "TSD Daily — Wednesday, December 30, 2026",
     "summary": "Code stolen from two Gemini models, a WordPress plugin to patch today, floods in California, mixed signals on home prices, and a plugin update round you can sell this week.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-09-04.mp3",
     "durationSec": 415,
     "bytes": 4982445
-  },
-  {
-    "date": "2026-09-03",
-    "title": "TSD Daily — Thursday, September 3, 2026",
-    "summary": "Google put a frontier-class agent model at 75 cents a million tokens, three labs shipped cyber models on one day, Texas is auditing 474 gigawatts of ghost data-center demand, and the 10-year hit a 20-month high while private hiring came in at 38,000.",
-    "file": "audio/2026-09-03.mp3",
-    "durationSec": 401,
-    "bytes": 4817709
   }
 ]
