@@ -1,5 +1,13 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "TSD Daily — Friday, January 1, 2027",
+    "summary": "OpenAI's Codex app uploaded unfinished code, website certificates face a February 23 deadline, Los Angeles is under a rare tornado watch, and a Google Workspace check to offer clients before January 12.",
+    "file": "audio/2027-01-01.mp3",
+    "durationSec": 358,
+    "bytes": 4299309
+  },
+  {
     "date": "2026-12-31",
     "title": "TSD Daily — Thursday, December 31, 2026",
     "summary": "The encryption the government wants replaced, a dispute over Claude and Grok, Los Angeles at top flood risk, oil and the Fed, and a $200 website check you could sell.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-09-06.mp3",
     "durationSec": 411,
     "bytes": 4937229
-  },
-  {
-    "date": "2026-09-04",
-    "title": "TSD Daily — Friday, September 4, 2026",
-    "summary": "GPT-6 Astra ships at $10 a million while Meta's Muse Spark undercuts it at $1.25, Nvidia buys Hugging Face for $12.93 billion, Google starts killing Assistant today, and the August jobs report lands at 8:30.",
-    "file": "audio/2026-09-04.mp3",
-    "durationSec": 415,
-    "bytes": 4982445
   }
 ]
