@@ -10,6 +10,16 @@
     "path": "reports/america/2027-01-01.html"
   },
   {
+    "source": "claude-changelog",
+    "sourceLabel": "Claude Code Changelog",
+    "sourceColor": "#4cc4ff",
+    "date": "2027-01-01",
+    "title": "Eighth quiet day: no Claude Code release since December 24",
+    "summary": "2.1.358 is still the newest release; the terminal CLI on this Mac is still on 2.1.316, and four announced dates land from January 4 to 8.",
+    "highlights": 0,
+    "path": "reports/claude-changelog/2027-01-01.html"
+  },
+  {
     "source": "general-ai",
     "sourceLabel": "General AI",
     "sourceColor": "#a78bfa",
