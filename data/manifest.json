@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2027-01-01",
+    "title": "Los Angeles gets its first tornado watch since 2005 as the storm peaks",
+    "summary": "Southern California faces flooding and a rare tornado watch, stocks closed 2026 with a fourth straight monthly loss, and the US ordered a 35% tariff on Canadian vehicles.",
+    "highlights": 6,
+    "path": "reports/america/2027-01-01.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2027-01-01",
+    "title": "OpenAI’s Codex app uploaded unfinished code even with privacy settings off",
+    "summary": "OpenAI confirms its Codex desktop app sent users’ unfinished code to its servers, Grok 5 opens in beta, and a Google setting due January 12 can use staff searches to train AI.",
+    "highlights": 5,
+    "path": "reports/general-ai/2027-01-01.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2027-01-01",
+    "title": "Offer a Google Workspace privacy check before January 12",
+    "summary": "Five moves for the first full week of January, led by a $95 check of a client’s Google Workspace settings before a date reported for January 12.",
+    "highlights": 5,
+    "path": "reports/money-moves/2027-01-01.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2027-01-01",
+    "title": "The first website certificate deadline is February 23, ahead of Chrome’s March date",
+    "summary": "Windows drops some website certificates on February 23, a California law limits one kind of website-tracking lawsuit, and new US chip export limits are set to become law today.",
+    "highlights": 4,
+    "path": "reports/general-tech/2027-01-01.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2026-12-31",
     "title": "Los Angeles faces the highest flood risk level as California’s biggest storm arrives",
     "summary": "Southern California is under the top flood risk level for New Year’s Day, oil jumped on a report about Iran, and Fed notes point to more rate increases.",
