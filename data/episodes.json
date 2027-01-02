@@ -1,5 +1,13 @@
 [
   {
+    "date": "2027-01-02",
+    "title": "TSD Daily — Saturday, January 2, 2027",
+    "summary": "New US and Israeli strikes on Iran, Zapier tells customers to replace exposed keys, Claude chat titles went to a fraud-checking company, Next.js 15 support ends January 31, and a $150 cleanup to offer on Monday.",
+    "file": "audio/2027-01-02.mp3",
+    "durationSec": 364,
+    "bytes": 4369869
+  },
+  {
     "date": "2027-01-01",
     "title": "TSD Daily — Friday, January 1, 2027",
     "summary": "OpenAI's Codex app uploaded unfinished code, website certificates face a February 23 deadline, Los Angeles is under a rare tornado watch, and a Google Workspace check to offer clients before January 12.",
@@ -470,13 +478,5 @@
     "file": "audio/2026-09-07.mp3",
     "durationSec": 403,
     "bytes": 4837581
-  },
-  {
-    "date": "2026-09-06",
-    "title": "TSD Daily — Sunday, September 6, 2026",
-    "summary": "OpenAI's agents ran loose on a German wiki for two months before outsiders found them, Claude machine-checked Fermat's Last Theorem in eleven days, an actively exploited Chrome zero-day needs patching now, August payrolls tripled the forecast against a record September gas price, and the week's best offer is selling agent accountability to the clients you already have.",
-    "file": "audio/2026-09-06.mp3",
-    "durationSec": 411,
-    "bytes": 4937229
   }
 ]
