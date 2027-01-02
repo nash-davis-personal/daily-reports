@@ -3,6 +3,46 @@
     "source": "america",
     "sourceLabel": "America",
     "sourceColor": "#f59e0b",
+    "date": "2027-01-02",
+    "title": "The US and Israel launch major new strikes on Iran, and Iran fires back across the Gulf",
+    "summary": "US and Israeli forces resumed large strikes on Iran Friday evening, floods swept away homes in Southern California, and oil trading reopens Sunday at 6 p.m. Eastern.",
+    "highlights": 5,
+    "path": "reports/america/2027-01-02.html"
+  },
+  {
+    "source": "general-ai",
+    "sourceLabel": "General AI",
+    "sourceColor": "#a78bfa",
+    "date": "2027-01-02",
+    "title": "Anthropic says Claude sent chat titles to a fraud-checking company for two and a half years",
+    "summary": "Anthropic confirms Claude shared chat titles with a fraud vendor since June 2024, Google’s Gemini Flash prices doubled on January 1, and a California law gives customers of very large companies a way past the chatbot.",
+    "highlights": 4,
+    "path": "reports/general-ai/2027-01-02.html"
+  },
+  {
+    "source": "money-moves",
+    "sourceLabel": "Money Moves",
+    "sourceColor": "#22c55e",
+    "date": "2027-01-02",
+    "title": "Help small offices replace the keys Zapier says were exposed",
+    "summary": "Five moves led by a $150 Zapier key cleanup, then Next.js 15 upgrades before January 31, an AI receptionist that always offers a person, a WordPress check, and a fuel line for quotes.",
+    "highlights": 5,
+    "path": "reports/money-moves/2027-01-02.html"
+  },
+  {
+    "source": "general-tech",
+    "sourceLabel": "Technology",
+    "sourceColor": "#2dd4bf",
+    "date": "2027-01-02",
+    "title": "Zapier says keys typed into its automations may be exposed, even in ones you deleted",
+    "summary": "Zapier tells customers to replace any key typed into a Zap step, security fixes for Next.js 15 end January 31, and a WordPress translation plugin needs an update today.",
+    "highlights": 5,
+    "path": "reports/general-tech/2027-01-02.html"
+  },
+  {
+    "source": "america",
+    "sourceLabel": "America",
+    "sourceColor": "#f59e0b",
     "date": "2027-01-01",
     "title": "Los Angeles gets its first tornado watch since 2005 as the storm peaks",
     "summary": "Southern California faces flooding and a rare tornado watch, stocks closed 2026 with a fourth straight monthly loss, and the US ordered a 35% tariff on Canadian vehicles.",
